@@ -7,7 +7,7 @@ A trading-chart candle, rebuilt as 49 printed beads on a brass rod and turned sl
 [![Read the build article](https://img.shields.io/badge/Read-the_build_article-10231b?style=for-the-badge)](https://kebabstick.vercel.app)
 [![Stars](https://img.shields.io/github/stars/hckmstrrahul/kebabstick?style=for-the-badge)](https://github.com/hckmstrrahul/kebabstick/stargazers)
 
-<img src="docs/media/kebabstick-turn.gif" width="360" alt="3D recording of Kebabstick: a colourful stack of beads turning on a gold pedestal, on a grey ribbed box with an orange knob">
+<img src="docs/media/kebabstick-photo.jpg" width="420" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate">
 
 </div>
 
@@ -15,9 +15,11 @@ A trading-chart candle, rebuilt as 49 printed beads on a brass rod and turned sl
 
 Kebabstick is a 180 mm desk sculpture of one candlestick from a stock chart. Each bead stands for part of the chart: the body, the wicks, buy and sell volume, and indicators such as moving averages. A stepper motor in the base turns the candle at 1 to 7 rpm, and a knob on the front sets the speed.
 
-It was Shreya's idea. It began as an [interactive 3D candlestick](https://candlestick-art-1.vercel.app/option-4.html) on screen ([watch a recording](docs/media/original.mp4)). RCB built it as a working object in November and December 2026.
+It was [Shreya](https://x.com/shreyarao123)'s idea. It began as an [interactive 3D candlestick](https://candlestick-art-1.vercel.app/option-4.html) on screen ([watch a recording](docs/media/original.mp4)). I built it as a working object in November and December 2026.
 
 <a href="https://candlestick-art-1.vercel.app/option-4.html"><img src="docs/media/original.jpg" width="640" alt="The original interactive candlestick: a spinning 3D stack of shapes labelled with one day of a stock's prices"></a>
+
+<img src="docs/media/kebabstick-turn.gif" width="300" alt="3D recording of the Kebabstick model turning">
 
 The full story, with diagrams, the parts list and the code, is at **[kebabstick.vercel.app](https://kebabstick.vercel.app)**.
 
@@ -25,7 +27,7 @@ The full story, with diagrams, the parts list and the code, is at **[kebabstick.
 
 You need a 3D printer, a Seeed XIAO ESP32-C3, a 28BYJ-48 stepper with its ULN2003 driver board, a 10k potentiometer and a 3 mm brass rod.
 
-1. **Print.** Open the three projects in `print/` in Bambu Studio. Each plate is one colour and nothing needs supports. Together they take about 7½ hours and 106 g of filament.
+1. **Print.** Open the three projects in `print/` in Bambu Studio. Each plate is one colour and nothing needs supports. The files are set to the colours in the photo: Galaxy Green case, Metallic Gold jacket, Silver knob, and beads in Metallic Green, Bronze, red, orange, blue and yellow. Together they take about 7½ hours and 102 g of filament.
 2. **Wire.** Follow the [wiring diagram](https://kebabstick.vercel.app/wiring).
 
    | From | XIAO pad |
@@ -77,8 +79,8 @@ vercel.json
 | [Wiring diagram](https://kebabstick.vercel.app/wiring) | Every wire, clickable |
 | [Colour builder](https://kebabstick.vercel.app/builder) | Try filament colours on the model |
 | [Motor code](firmware/candlestick_stepper/candlestick_stepper.ino) | One Arduino sketch, with the settings at the top |
-| [Original artwork](https://candlestick-art-1.vercel.app/option-4.html) | Shreya's interactive candlestick |
+| [Original artwork](https://candlestick-art-1.vercel.app/option-4.html) | The interactive candlestick by [Shreya](https://x.com/shreyarao123) |
 
 ## Credits
 
-Idea by Shreya. Designed and built by RCB. Base style inspired by Abstractia Design.
+Idea by [Shreya (@shreyarao123)](https://x.com/shreyarao123). Designed and built by [@hckmstrrahul](https://github.com/hckmstrrahul). Base style inspired by Abstractia Design.

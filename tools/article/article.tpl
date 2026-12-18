@@ -6,7 +6,7 @@
 :root{--bg:#f3f6f5;--ink:#17201f;--muted:#51605c;--line:#cbd6d2;--hero:#a9d8c0;--heroink:#10231b;--card:#fff;--mark:#0078bf;--link:#00609a;--serif:Baskerville,"Libre Baskerville","Times New Roman",serif;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#141a19;--ink:#e8eeec;--muted:#9fb0ab;--line:#33403c;--card:#1c2423;--mark:#4ba6e6;--link:#7cc0f0;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;overflow-wrap:break-word}a{color:var(--link)}
-header{background:var(--hero);color:var(--heroink)}.h{max-width:1080px;margin:0 auto;padding:18px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center}.h>video{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:22px;margin:8px 0 52px;background:#bfe3d0;box-shadow:0 24px 50px -28px #10231b88}
+header{background:var(--hero);color:var(--heroink)}.h{max-width:1080px;margin:0 auto;padding:18px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center}.h>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin:8px 0 52px;background:#bfe3d0;box-shadow:0 24px 50px -28px #10231b88}
 h1,h2{font-family:var(--serif);font-weight:700;text-wrap:balance}h1{font-size:clamp(46px,8vw,92px);line-height:1;margin:0 0 22px;letter-spacing:-.02em}.by{font-size:16px;margin:0 0 30px;line-height:1.5}.lead{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:30em}
 dl{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 44px;margin:0}dt{font-size:14px;opacity:.8}dd{margin:0;font:700 25px/1.25 var(--serif)}
 main{max-width:1080px;margin:0 auto;padding:20px 24px 90px}main>*{max-width:680px;margin-left:auto;margin-right:auto}h2{font-size:36px;line-height:1.15;margin-top:68px;margin-bottom:14px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:12px}h3{font-size:19px;font-weight:600;margin:38px auto 6px;line-height:1.3}p{margin-top:0;margin-bottom:16px}
@@ -17,7 +17,7 @@ ol{padding-left:26px}li{margin-bottom:9px;padding-left:5px}li::marker{font-famil
 #wire{--stage:var(--bg)}#wire text{fill:#fff;font-size:14px}#wire .cap{fill:var(--ink);font-size:17px;font-weight:600}#wire .note{fill:var(--muted);font-size:13.5px}#wire .halo{fill:none;stroke:var(--bg);stroke-width:11}#wire .w{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}#wire .w.edge{stroke-width:7.5}#wire .pad{fill:#e2b64c;stroke:#8a6a1e}
 .ch{position:relative}.ch svg{overflow:visible}.ch text{font-size:15px;fill:var(--muted)}.ch text.k{fill:var(--ink);font-size:16px}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 10px;border-radius:5px;transform:translate(-50%,-130%);white-space:nowrap;display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}main>.two{max-width:900px}.two figure{margin:0}.two h3{margin-top:26px}
-@media(max-width:760px){.h{grid-template-columns:1fr;gap:34px;padding-top:30px}.h>video{max-width:330px;margin:0 auto 40px}.top nav a.x{display:none}.dl{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sc svg{min-width:660px}.sq .sc svg{min-width:0}.sq text{font-size:20px}.ch text,.ch text.k{font-size:25px}figure:not(.sq)>.sc::before{content:'Swipe sideways to see it all';position:sticky;left:0;display:block;color:var(--muted);font-size:14px;margin-bottom:8px}h2{font-size:31px;margin-top:50px;padding-top:24px}body{font-size:16px}}
+@media(max-width:760px){.h{grid-template-columns:1fr;gap:34px;padding-top:30px}.h>img{max-width:330px;margin:0 auto 40px}.top nav a.x{display:none}.dl{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sc svg{min-width:660px}.sq .sc svg{min-width:0}.sq text{font-size:20px}.ch text,.ch text.k{font-size:25px}figure:not(.sq)>.sc::before{content:'Swipe sideways to see it all';position:sticky;left:0;display:block;color:var(--muted);font-size:14px;margin-bottom:8px}h2{font-size:31px;margin-top:50px;padding-top:24px}body{font-size:16px}}
 .top{max-width:1080px;margin:0 auto;padding:18px 24px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:15px}.top a{color:inherit;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font:700 21px var(--serif)}.top nav{display:flex;gap:22px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{display:inline-block;font-weight:600;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:999px;border:1.5px solid var(--heroink);color:var(--heroink)}.btn.p{background:var(--heroink);color:#eafaf1}.btn:hover{transform:translateY(-1px)}main .btn{border-color:var(--ink);color:var(--ink);font-size:15px;padding:9px 18px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}main>.toc{max-width:900px}.toc a{font-size:14.5px;text-decoration:none;color:var(--ink);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.toc a:hover{border-color:var(--ink)}
@@ -31,22 +31,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 </style></head><body>
 <header><div class="top"><a href="./"><b>Kebabstick</b></a><nav><a href="guide.html">3D build guide</a><a class="x" href="wiring.html">Wiring</a><a class="x" href="builder.html">Colours</a><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></nav></div>
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
-<p class="by">Idea by Shreya. Designed and built by RCB.<br>November to December 2026.</p>
+<p class="by"><a href="https://x.com/shreyarao123">Shreya</a>’s idea. I designed and built it.<br>November to December 2026.</p>
 <dl><div><dt>Height</dt><dd>180 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 7 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
 <div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
-<video src="media/kebabstick-turn.mp4" poster="media/kebabstick-turn.jpg" width="720" height="900" autoplay muted loop playsinline aria-label="3D recording of the finished piece: a colourful stack of beads turns on a gold pedestal, on a grey ribbed box with an orange knob, a glowing light bar and a nameplate."></video></div></header>
+<img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
 <nav class="toc" aria-label="On this page"><a href="#origin">The idea</a><a href="#chart">The chart</a><a href="#parts">Parts list</a><a href="#mechanism">Mechanism</a><a href="#printed">Printed parts</a><a href="#printer">Printer</a><a href="#colours">Filament colours</a><a href="#wiring">Wiring</a><a href="#speed">Speed and lights</a><a href="#code">Code</a><a href="#assembly">Assembly</a><a href="#lessons">What went wrong</a><a href="#files">Files</a></nav>
 
 <h2 id="origin">Where it came from</h2>
-<div class="two o"><div><p>Kebabstick was Shreya’s idea. It started on screen, as an interactive candlestick. Slide it from 2D to 3D and a flat chart candle becomes a spinning sculpture, labelled with one day of a stock’s prices, volume and indicators. The more the price swings that day, the faster it spins.</p>
+<div class="two o"><div><p>Kebabstick was <a href="https://x.com/shreyarao123">Shreya</a>’s idea. It started on screen, as an interactive candlestick. Slide it from 2D to 3D and a flat chart candle becomes a spinning sculpture, labelled with one day of a stock’s prices, volume and indicators. The more the price swings that day, the faster it spins.</p>
 <p>I built her whole idea in working 3D form and called it Kebabstick. On the desk, a knob sets the speed.</p>
 <p><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">Open the original</a></p></div>
 <figure><video src="media/original.mp4" poster="media/original.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Screen recording of the original interactive candlestick: a flat red candle turns into a spinning 3D stack of shapes with price labels."></video><figcaption>Screen recording of the original, sliding from 2D to 3D.</figcaption></figure></div>
 
 <h2 id="chart">The candle is a chart</h2>
 <p>On a trading chart, a candlestick sums up one stretch of time. The thick body runs from the opening price to the closing price, and thin wicks reach out to the high and the low. Here, each part of that chart became a bead.</p>
-<figure class="m"><div class="sc">%candle%</div><figcaption>The blue and mint discs show how much was sold and bought at each price: the wider the disc, the higher the volume. The flowers, bars, pearls and cream rings stand for common indicators, such as moving averages.</figcaption></figure>
+<figure class="m"><div class="sc">%candle%</div><figcaption>The red and green discs show how much was sold and bought at each price: the wider the disc, the higher the volume. The flowers, bars, pearls and yellow rings stand for common indicators, such as moving averages.</figcaption></figure>
 
 <h2 id="parts">Parts list</h2>
 <table><thead><tr><th>Part</th><th>Details</th><th>Link</th></tr></thead><tbody>
@@ -59,10 +59,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Tools</th><td>Soldering iron, small saw and file for the rod, small flat screwdriver, flush cutters, fine sandpaper</td><td></td></tr></tbody></table>
 <p class="n">The links show matching parts, not always the exact ones used here. The potentiometer needs the most care: the Bourns one has a 6 mm shaft and a narrower 1 mm slot, so the printed knob would have to be adjusted to fit it.</p>
 
+<figure style="max-width:400px;margin-top:44px"><video style="display:block;width:100%;height:auto;border-radius:18px" src="media/kebabstick-turn.mp4" poster="media/kebabstick-turn.jpg" width="720" height="900" autoplay muted loop playsinline controls aria-label="3D recording of the model: the stack of beads turns on its pedestal above the green box, and the light bar glows."></video><figcaption>The 3D model, turning at 6 rpm.</figcaption></figure>
+
 <h2 id="mechanism">How the mechanism works</h2>
 <p>Turning the knob changes a voltage. The controller turns that into timed pulses, and the driver board passes them to the motor with enough power to move it. Gears inside the motor slow it down about 64 times, which gives a small motor the strength to turn the candle.</p>
 <figure class="w"><div class="sc">%flow%</div><figcaption>From your hand to the candle. At full speed the motor’s inner rotor spins at about 446 rpm, while the candle turns at 7.</figcaption></figure>
-<p>The motor hangs under the lid, held by two printed screws. Its shaft has two flat sides that lock into the pedestal, and the rod pushes 10 mm into the pedestal’s top. The beads fit snugly on the rod, so everything turns together. Only the red tip is glued.</p>
+<p>The motor hangs under the lid, held by two printed screws. Its shaft has two flat sides that lock into the pedestal, and the rod pushes 10 mm into the pedestal’s top. The beads fit snugly on the rod, so everything turns together. Only the tip is glued.</p>
 <figure class="w"><div class="sc">%section%</div><figcaption>A slice through the middle of the base, seen from the side. The front is on the left.</figcaption></figure>
 <p>The lights are the four LEDs already on the driver board. The board lies flat with its LEDs just behind a hollow, clear bar, and white paper inside the bar bounces the light forward.</p>
 <figure class="w"><div class="sc">%exploded%</div><figcaption>The same parts pulled apart. Turn it around yourself in the <a href="guide.html">3D build guide</a>.</figcaption></figure>
@@ -83,17 +85,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Light bar</th><td>1</td><td>29.7 × 10.4 × 10.4</td><td>Hollow, clear, with a 0.8 mm front</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr></tbody></table>
 <p>Three fits matter most: 3.10 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
-<figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and RCB × SHREYA below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
+<figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and our two names below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
-<p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 7½ hours and 106 g of filament, going by Bambu Studio’s estimates. The front half of the jacket uses finer 0.12 mm layers.</p>
+<p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 7½ hours and 102 g of filament, going by Bambu Studio’s estimates. The front half of the jacket uses finer 0.12 mm layers.</p>
 <table class="pr"><thead><tr><th>File</th><th>Plates</th><th>Layers</th><th>Infill</th><th>Time</th><th>Filament</th></tr></thead><tbody>
-<tr><th>Beads</th><td>7</td><td>0.12 mm</td><td>20%</td><td>3 h 6 min</td><td>29 g</td></tr>
-<tr><th>Case</th><td>6</td><td>0.20 mm</td><td>15%</td><td>4 h 12 min</td><td>75 g</td></tr>
-<tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>15 min</td><td>1.4 g</td></tr></tbody></table>
+<tr><th>Beads</th><td>7</td><td>0.12 mm</td><td>20%</td><td>3 h 10 min</td><td>28 g</td></tr>
+<tr><th>Case</th><td>6</td><td>0.20 mm</td><td>15%</td><td>4 h 3 min</td><td>72 g</td></tr>
+<tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
-<p>Each plate is one colour, so there are no filament changes except one on the nameplate. These are the colours set in the print files.</p>
+<p>Each plate is one colour, so there are no filament changes. These are the colours of the finished piece, and the print files are set up the same way.</p>
 <table class="f"><thead><tr><th>Colour</th><th>Filament</th><th>Used for</th></tr></thead><tbody>%fil%</tbody></table>
 <p>To try other colours first, use the <a href="builder.html">colour builder</a>.</p>
 
@@ -120,7 +122,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <li>Connect the wires, upload the code and test everything before closing.</li>
 <li>Fit the jacket, close the lid and push on the knob. Stick on its marker dot last, so it lines up.</li>
 <li>Glue the cover rings to the pedestal, press it onto the motor shaft and add the rod.</li>
-<li>Thread the beads from the bottom up, then glue on the red tip.</li></ol>
+<li>Thread the beads from the bottom up, then glue on the tip.</li></ol>
 <p>The <a href="guide.html">3D build guide</a> shows every step, with each part moving into place.</p>
 
 <h2 id="lessons">What went wrong</h2>
@@ -142,7 +144,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>
 </main>
-<footer><div><span>Kebabstick. Idea by Shreya, built by RCB, November to December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a></span></div></footer>
+<footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a></span></div></footer>
 <script>
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
 document.getElementById('cp').onclick=async e=>{const b=e.target,s=document.getElementById('src');try{await navigator.clipboard.writeText(s.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(s);b.textContent='Selected, press Cmd+C'}setTimeout(()=>b.textContent='Copy code',2500)};

@@ -16,7 +16,7 @@ aside{overflow:auto;padding:22px 26px 36px;border-left:1px solid var(--line)}h1{
 <script type="module">
 import * as THREE from 'three';import{GLTFLoader}from'./vendor/GLTFLoader.js';import{OrbitControls}from'./vendor/OrbitControls.js';import{toCreasedNormals}from'./vendor/BufferGeometryUtils.js';
 const $=i=>document.getElementById(i),J=u=>fetch(u,{cache:'no-store'}).then(x=>x.json()),[N,T,gltf,info]=await Promise.all([J('nameplates.json'),J('themes.json'),new GLTFLoader().loadAsync('model.glb?v='+Date.now()),J('parts.json')]);
-const GREEN='#3B665E',SILVER='#C3C7C9',BASE=.8,UP=.4,d=L=>'M'+L.map(p=>p[0]+' '+-p[1]).join('L')+'Z';
+const GREEN='#8F5E3A',SILVER='#B07A4E',BASE=.8,UP=.4,d=L=>'M'+L.map(p=>p[0]+' '+-p[1]).join('L')+'Z';
 $('opts').innerHTML=N.map(o=>`<button class="o" data-o="${o.id}"><svg viewBox="-23 -15 46 30" role="img" aria-label="${o.name}"><path d="${d(o.plate)}" fill="${GREEN}"/><path fill-rule="evenodd" fill="${SILVER}" d="${o.ink.map(p=>d(p.o)+p.h.map(d).join('')).join('')}"/></svg><b>${o.name}</b><small>${o.note} ${o.size[0]} × ${o.size[1]} mm.</small></button>`).join('');
 const stage=$('stage'),r=new THREE.WebGLRenderer({antialias:true});stage.prepend(r.domElement);const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,1,3000),ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=70;ctl.maxDistance=900;
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a8680,1.5));for(const[c,i,p]of[[0xffffff,2.6,[-320,220,160]],[0xffffff,.7,[160,60,-160]]]){const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
