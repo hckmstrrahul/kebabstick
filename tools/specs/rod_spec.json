@@ -1,0 +1,38 @@
+{
+ "source": "/private/var/folders/c1/jhr9j9md6qx0c577mdlph0wh0000gn/T/solidcraft-mcp-10632-33811ab8/Candlestick_rod_sc.3mf",
+ "template": "/private/tmp/claude-501/s/263602649107/scratchpad/x2d",
+ "profiles": "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL",
+ "process": "0.08mm High Quality @BBL X2D",
+ "title": "Candlestick rod 2 x 106 mm",
+ "overrides": {
+  "enable_support": "0",
+  "brim_type": "no_brim",
+  "wall_loops": "6",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag"
+ },
+ "filaments": [
+  {
+   "colour": "#7A1020"
+  }
+ ],
+ "plate_names": {
+  "1": "Rod"
+ },
+ "objects": [
+  {
+   "name": "Rod",
+   "plate": 1,
+   "parts": [
+    {
+     "name": "Rod",
+     "match": [
+      "Rod"
+     ],
+     "extruder": 1
+    }
+   ]
+  }
+ ],
+ "out": "/private/tmp/claude-501/s/263602649107/scratchpad/rod/Candlestick_rod_2mm_106mm_X2D_0.08mm.3mf"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kebabstick colour builder</title>
+<script>function oops(m){const d=document.createElement("p");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;padding:12px 20px;background:#8c2320;color:#fff;font:15px system-ui";d.textContent="The builder hit a problem: "+m+". Reload with Cmd+Shift+R. If this stays, send this message to Claude.";document.body.append(d)}addEventListener("error",e=>oops(e.message||"a file did not load"),true);addEventListener("unhandledrejection",e=>oops(e.reason&&e.reason.message||e.reason))</script>
+<style>
+:root{--bg:#f4f4f2;--ink:#1c1c1c;--muted:#63635f;--line:#d9d9d5;--stage:#dfe0de;--on:#e6e6e2;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--ink:#f0f0ee;--muted:#a5a5a0;--line:#363636;--stage:#3a3b3c;--on:#2b2b2b;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100vh}
+#stage{position:relative;background:var(--stage);min-height:0}#stage canvas{display:block;position:absolute;inset:0;cursor:grab}
+#hint{position:absolute;left:20px;bottom:14px;font-size:13.5px;color:var(--muted);pointer-events:none;margin:0}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 8px;border-radius:5px;display:none;white-space:nowrap}
+#views{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+aside{overflow:auto;padding:22px 22px 36px;border-left:1px solid var(--line)}h1{font-size:23px;font-weight:600;margin:0 0 2px}h2{font-size:16px;font-weight:600;margin:22px 0 8px}p{margin:0}.sub,.sub a{color:var(--muted);font-size:13.5px}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}button,select{cursor:pointer}button:hover{background:var(--on)}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid #3b82c4;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row select,.row input{flex:1;min-width:0}
+#sel{font-weight:600;font-size:16px}.mode{display:flex;margin:0 0 10px}.mode button{flex:1;border-radius:0}.mode button:first-child{border-radius:6px 0 0 6px}.mode button:last-child{border-radius:0 6px 6px 0;border-left:0}.mode [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pal{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}#pal button{display:flex;gap:9px;align-items:center;text-align:left;border-color:transparent;padding:5px 7px;line-height:1.2}#pal button[aria-pressed=true]{border-color:var(--ink);background:var(--on)}#pal small{display:block;color:var(--muted);font-size:12px}
+i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(128,128,128,.5);flex:none;display:inline-block}i.m{background-image:linear-gradient(135deg,rgba(255,255,255,.5),transparent 45%,rgba(0,0,0,.25))}
+#parts{border:1px solid var(--line);border-radius:6px;max-height:300px;overflow:auto}#parts button{display:flex;width:100%;gap:9px;align-items:center;border:0;border-radius:0;text-align:left;padding:6px 10px}#parts button[aria-pressed=true]{background:var(--on);font-weight:600}#parts span{flex:1}#parts i,#used i{width:16px;height:16px}#parts i+i{margin-left:-13px}
+#used{list-style:none;margin:0;padding:0;font-size:14px}#used li{display:flex;gap:8px;align-items:center;padding:3px 0}#used span{color:var(--muted)}#warn{margin-top:8px;font-size:14px}#warn p{border-left:3px solid #c98a1b;padding-left:9px;margin-top:6px}
+#saved div{display:flex;gap:6px;margin-top:6px}#saved div button:first-child{flex:1;text-align:left}#out{width:100%;height:120px;margin-top:8px;font:12px ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+@media(max-width:860px){body{display:block;height:auto}#stage{height:55vh;position:sticky;top:0;z-index:1}aside{border:0}}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><div id="stage"><div id="views"><button data-v="all">Whole</button><button data-v="candle">Candle</button><button data-v="front">Front</button><button id="spin" aria-pressed="false">Spin</button></div><div id="tip"></div><p id="hint">Click a part to pick it. Drag to turn, scroll to zoom.</p></div>
+<aside><h1>Colour builder</h1><p class="sub">Only filaments you have. Screen colours are approximate. <a href="colours.html">Design options</a>, <a href="guide.html">build guide</a></p>
+<h2>Start from</h2><div class="row"><select id="theme" aria-label="Start from a colour scheme"></select><button id="shuffle">Shuffle</button><button id="undo">Undo</button><button id="redo">Redo</button></div>
+<h2>Paint</h2><div class="mode"><button data-m="group">Matching parts</button><button data-m="one">One piece</button></div><div id="sel" aria-live="polite"></div><div id="pal"></div>
+<h2>Parts</h2><div id="parts"></div>
+<h2>Filaments used</h2><ul id="used"></ul><div id="warn"></div>
+<h2>Keep it</h2><div class="row"><input id="name" placeholder="Name this design" aria-label="Design name" maxlength="40"><button id="save">Save</button></div><div id="saved"></div>
+<div class="row" style="margin-top:12px"><button id="copy">Copy colour list</button><span class="sub" id="said" aria-live="polite"></span></div><textarea id="out" hidden readonly aria-label="Colour list"></textarea><p class="sub" style="margin-top:8px">Paste the list to Claude to have the print files made in these colours.</p></aside>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'./vendor/GLTFLoader.js';import{OrbitControls}from'./vendor/OrbitControls.js';import{toCreasedNormals}from'./vendor/BufferGeometryUtils.js';
+const $=i=>document.getElementById(i),J=u=>fetch(u,{cache:'no-store'}).then(x=>x.json()),V=Date.now();
+const[gltf,info,T]=await Promise.all([new GLTFLoader().loadAsync('model.glb?v='+V),J('parts.json'),J('themes.json')]),F=T.filaments;
+const hit=(n,q)=>q.startsWith('* ')?n.endsWith(q.slice(1)):q.endsWith('*')?n.startsWith(q.slice(0,-1)):n===q,roleOf=n=>Object.keys(T.roles).find(k=>T.roles[k].some(q=>hit(n,q)));
+const clean=s=>s.replace(/ /g,'_').replace(/\./g,''),FRONT={Case:'Case',Lid:'Lid',knob__knob:'Knob',knob__pointer:'Marker dot',marks__marks:'Speed marks'};
+const BEADS=info.parts.map(p=>p.name),NAMES=[...Object.values(FRONT),...BEADS];
+const GROUPS=[['Case',['Case']],['Lid',['Lid']],['Knob',['Knob']],['Speed marks and dot',['Speed marks','Marker dot']],['Pedestal',['Pedestal']]];
+for(const[k,n]of[['body','Candle body'],['buy','Volume discs, buy half'],['sell','Volume discs, sell half'],['spacer','Spacer beads'],['band','Bollinger rings'],['accent','Accent beads'],['trim','Trim beads'],['dome','Domes'],['tip','Top tip']])GROUPS.push([n,BEADS.filter(b=>b!=='Pedestal'&&roleOf(b)===k)]);
+const discs=[...new Set(BEADS.filter(b=>b.startsWith('Flow')).map(b=>b.split(' ')[1]))],label=n=>n.startsWith('Flow')?`Volume disc ${discs.indexOf(n.split(' ')[1])+1}, ${n.split(' ')[2]} half`:n;
+const groupOf=n=>GROUPS.find(g=>g[1].includes(n));
+// scene
+const stage=$('stage'),r=new THREE.WebGLRenderer({antialias:true});stage.prepend(r.domElement);r.domElement.addEventListener('webglcontextlost',()=>oops('the browser ran out of graphics memory'));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,1,4000),ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=120;ctl.maxDistance=1100;ctl.autoRotateSpeed=2.5;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8680,1.7));for(const[c,i,p]of[[0xffffff,1.7,[180,320,260]],[0xffffff,.7,[-260,120,-160]]]){const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);const mesh={},solid=[],found=[];gltf.scene.traverse(o=>{if(o.isMesh)found.push(o)});const byClean=Object.fromEntries(BEADS.map(b=>[clean(b),b]));
+for(const o of found){const n=o.name||o.parent.name,p=FRONT[n]||byClean[clean(n)];if(!p&&!/^(bar|rod|led)__/.test(n))continue;o.geometry=toCreasedNormals(o.geometry,.55);root.add(o);
+ if(p){o.material=new THREE.MeshStandardMaterial({side:2});o.userData.part=p;mesh[p]=o}else{if(o.material.name[0]==='#')o.material.color.set(o.material.name.slice(0,7));o.material.side=2}solid.push(o)}
+const missing=NAMES.filter(n=>!mesh[n]);if(missing.length)oops('missing parts '+missing.join(', '));
+// state
+const light=f=>{const q=new THREE.Color(F[f][2]).getHSL({});return q.l>.4},against=(want,bg)=>want!==bg?want:light(bg)?'black':'bone';
+function fromTheme(t){const s={};for(const b of BEADS)s[b]=t.set?.[b]??t.map[roleOf(b)];s.Case=t.case;s.Lid=t.lid;s.Knob=t.lid!==t.case?t.lid:against('orange',t.case);s['Speed marks']=against('bone',s.Case);s['Marker dot']=against('bone',s.Knob);return s}
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const valid=s=>s&&NAMES.every(n=>F[s[n]]),last=store('cs-now');let S=valid(last)?last:fromTheme(T.themes[0]),mode='group',cur='Case',undo=[],redo=[],saved=(store('cs-saved')||[]).filter(x=>valid(x.s)),flash=0;
+const picked=()=>mode==='group'?groupOf(cur)[1]:[cur];
+function change(n){undo.push(S);if(undo.length>100)undo.shift();redo=[];S=n;draw()}
+function select(n){cur=n;flash=performance.now();draw();document.querySelector('#parts [aria-pressed=true]')?.scrollIntoView({block:'nearest'})}
+const dot=f=>`<i class="${F[f][3]?'m':''}" style="background-color:${F[f][2]}"></i>`;
+const usedBy=L=>{const c={};L.forEach(n=>c[S[n]]=(c[S[n]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+$('theme').innerHTML='<option value="">Choose a scheme</option>'+T.themes.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+$('pal').innerHTML=Object.entries(F).map(([k,f])=>`<button data-f="${k}">${dot(k)}<span>${f[0]}<small>${f[1]}</small></span></button>`).join('');
+function draw(){
+ for(const n of NAMES){const[, ,c,m]=F[S[n]],q=mesh[n].material;q.color.set(c);q.metalness=m?.35:0;q.roughness=m?.35:.65}
+ const P=picked(),on=new Set(P.map(n=>S[n]));$('sel').textContent=mode==='group'?groupOf(cur)[0]+(P.length>1?` (${P.length} pieces)`:''):label(cur);
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.f)));
+ const top=$('parts').scrollTop,foc=document.activeElement?.dataset?.p;$('parts').innerHTML=(mode==='group'?GROUPS.map(([n,L])=>[L[0],n,usedBy(L).map(x=>x[0]),L.includes(cur)]):NAMES.map(n=>[n,label(n),[S[n]],n===cur])).map(([p,n,c,a])=>`<button data-p="${p}" aria-pressed="${a}"><span>${n}</span>${c.map(dot).join('')}</button>`).join('');$('parts').scrollTop=top;if(foc)document.querySelector(`[data-p="${foc}"]`)?.focus({preventScroll:true});
+ const all=usedBy(NAMES),bc=usedBy(BEADS).length;$('used').innerHTML=all.map(([f,c])=>`<li>${dot(f)}${F[f][0]}<span>${F[f][1]}, ${c} ${c>1?'pieces':'piece'}</span></li>`).join('');
+ const w=[];if(bc>7)w.push(`The beads use ${bc} colours, so ${bc} plates. You wanted 7 at most.`);if(S['Speed marks']===S.Case)w.push('The speed marks are the same colour as the case, so they will not show.');if(S['Marker dot']===S.Knob)w.push('The marker dot is the same colour as the knob, so it will not show.');
+ const same=discs.filter(d=>S[`Flow ${d} buy`]===S[`Flow ${d} sell`]).length;if(same)w.push(`${same} volume ${same>1?'discs have':'disc has'} the same colour on both halves.`);
+ $('warn').innerHTML=`<p style="border:0;padding:0">Beads need ${bc} ${bc>1?'plates':'plate'}, one colour each.</p>`+w.map(x=>`<p>${x}</p>`).join('');
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;if(!$('out').hidden)$('out').value=text();store('cs-now',S)}
+const text=()=>'Candlestick colours\n'+usedBy(NAMES).map(([f])=>`${F[f][0]} (${F[f][1]}): ${NAMES.filter(n=>S[n]===f).join(', ')}`).join('\n')+'\nLight bar: Clear PETG';
+function list(){$('saved').replaceChildren(...saved.map((x,i)=>{const d=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');a.textContent=x.n;a.onclick=()=>change({...x.s});b.textContent='Delete';b.setAttribute('aria-label','Delete '+x.n);b.onclick=()=>{saved.splice(i,1);store('cs-saved',saved);list()};d.append(a,b);return d}))}
+// controls
+$('pal').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n={...S};picked().forEach(p=>n[p]=b.dataset.f);change(n)};
+$('parts').onclick=e=>{const b=e.target.closest('[data-p]');if(b)select(b.dataset.p)};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;select(cur)});
+$('theme').onchange=e=>{const t=T.themes.find(x=>x.id===e.target.value);if(t)change(fromTheme(t));e.target.value=''};
+const any=L=>L[Math.floor(Math.random()*L.length)];$('shuffle').onclick=()=>{const p=Object.keys(F).sort(()=>Math.random()-.5).slice(0,6),n={},[body,buy,sell,a,b,c]=p;for(const[g,L]of GROUPS){const f={'Candle body':body,'Volume discs, buy half':buy,'Volume discs, sell half':sell,'Spacer beads':a,Pedestal:b,'Trim beads':b,'Top tip':c}[g];L.forEach(x=>n[x]=f||any([a,b,c,buy,sell]))}
+ n.Case=any(['slate','black','titan','bone','brown','forest','white']);n.Lid=any([n.Case,b]);n.Knob=any(p.filter(x=>x!==n.Case));n['Speed marks']=against(light(n.Case)?'black':'bone',n.Case);n['Marker dot']=against(light(n.Knob)?'black':'bone',n.Knob);change(n)};
+$('undo').onclick=()=>{if(undo.length){redo.push(S);S=undo.pop();draw()}};$('redo').onclick=()=>{if(redo.length){undo.push(S);S=redo.pop();draw()}};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});
+$('save').onclick=()=>{const n=$('name').value.trim()||'Design '+(saved.length+1),i=saved.findIndex(x=>x.n===n),v={n,s:{...S}};i<0?saved.push(v):saved[i]=v;store('cs-saved',saved);$('name').value='';list()};$('name').onkeydown=e=>{if(e.key==='Enter')$('save').click()};
+$('copy').onclick=async()=>{const o=$('out');o.hidden=false;o.value=text();try{await navigator.clipboard.writeText(o.value);$('said').textContent='Copied'}catch{o.select();$('said').textContent='Press Cmd+C to copy'}setTimeout(()=>$('said').textContent='',4000)};
+const VIEW={all:[[150,150,520],[0,88,0]],candle:[[110,200,370],[0,118,0]],front:[[45,75,260],[0,34,20]]};function view(k){const[p,t]=VIEW[k],w=Math.max(1,.62/cam.aspect);ctl.target.set(...t);cam.position.set(...p.map((x,i)=>t[i]+(x-t[i])*w));ctl.update()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));$('spin').onclick=e=>{ctl.autoRotate=!ctl.autoRotate;e.target.setAttribute('aria-pressed',ctl.autoRotate);e.target.textContent=ctl.autoRotate?'Stop':'Spin'};
+// picking on the model
+const ray=new THREE.Raycaster(),at=e=>{const b=r.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);return ray.intersectObjects(solid,false)[0]?.object.userData.part};let down=null,want=null;
+r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];$('tip').style.display='none'});r.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){const p=at(e);if(p)select(p)}down=null});
+r.domElement.addEventListener('pointermove',e=>{if(!down&&e.pointerType==='mouse')want=e});r.domElement.addEventListener('pointerleave',()=>{want=null;$('tip').style.display='none'});
+function hover(){if(!want)return;const e=want,p=at(e),t=$('tip'),b=stage.getBoundingClientRect();want=null;t.style.display=p?'block':'none';r.domElement.style.cursor=p?'pointer':'grab';if(p){t.textContent=`${mode==='group'?groupOf(p)[0]:label(p)}: ${F[S[p]][0]}`;t.style.left=e.clientX-b.left+14+'px';t.style.top=e.clientY-b.top+14+'px'}}
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(stage);size();view('all');
+const dark=matchMedia('(prefers-color-scheme: dark)'),bg=()=>scene.background=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim());dark.addEventListener('change',bg);bg();
+draw();list();
+(function frame(){requestAnimationFrame(frame);hover();ctl.update();const k=Math.max(0,1-(performance.now()-flash)/900),P=new Set(k&&flash?picked():[]);for(const n of NAMES){const m=mesh[n].material;m.emissive.set('#ffffff');m.emissiveIntensity=P.has(n)?.45*k*k:0}r.render(scene,cam)})();
+console.log('ready',Object.keys(mesh).length,GROUPS.flatMap(g=>g[1]).length,NAMES.length);
+</script></body></html>

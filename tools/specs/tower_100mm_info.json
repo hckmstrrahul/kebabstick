@@ -1,0 +1,19 @@
+{
+ "U": 0.21542940320232912,
+ "top": 160.00000000000006,
+ "ZTIP": 155.30000000000007,
+ "rod_len": 99.70000000000007,
+ "sleeves": [
+  "Wick bead 1",
+  "Wick bead 2",
+  "Wick bead 3",
+  "Wick bead 4",
+  "Wick bead 5",
+  "Wick bead 6",
+  "Wick bead 7",
+  "Wick bead 8",
+  "Wick bead 9",
+  "Wick bead 10"
+ ],
+ "nbodies": 52
+}

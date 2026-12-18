@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>function oops(m){const d=document.createElement("p");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;padding:12px 20px;background:#8c2320;color:#fff;font:15px system-ui";d.textContent="The models could not be drawn: "+m+". Reload with Cmd+Shift+R. If this stays, send this message to Claude.";document.body.append(d)}addEventListener("error",e=>oops(e.message||"a file did not load"),true);addEventListener("unhandledrejection",e=>oops(e.reason&&e.reason.message||e.reason))</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Candlestick design options</title>
+<style>
+:root{--bg:#f4f4f2;--ink:#1c1c1c;--muted:#63635f;--line:#d9d9d5;--stage:#dfe0de;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--ink:#f0f0ee;--muted:#a5a5a0;--line:#333;--stage:#3a3b3c;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding:28px clamp(16px,3vw,44px) 48px}
+h1{font-size:25px;font-weight:600;margin:0 0 4px}p{margin:0}.sub{color:var(--muted);max-width:70ch}a{color:inherit}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 20px;background:var(--bg);padding:12px 0;margin-top:14px;border-bottom:1px solid var(--line)}.bar label{font-size:13.5px;color:var(--muted);display:flex;gap:7px;align-items:center}select,section button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;cursor:pointer}section button{margin-top:9px}section button[aria-pressed=true]{border-color:var(--ink);font-weight:600}:focus-visible{outline:2px solid #3b82c4;outline-offset:2px}h3+p{grid-column:1/-1;color:var(--muted);margin-top:-14px;max-width:75ch}main{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:32px 22px;margin-top:22px}canvas{display:block;width:100%;height:560px;background:var(--stage);border-radius:8px;cursor:grab;touch-action:pan-y}
+h3{grid-column:1/-1;font-size:20px;font-weight:600;margin:14px 0 -14px}canvas.z{height:340px}h2{font-size:18px;font-weight:600;margin:12px 0 2px}ul{list-style:none;margin:9px 0 0;padding:0;font-size:13.5px}li{display:flex;gap:8px;align-items:center;padding:2px 0}li span{color:var(--muted)}i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(128,128,128,.5);flex:none}
+@media(min-width:1300px){main{--n:4}}@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){main{grid-template-columns:minmax(0,1fr)}}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><h1>Design options</h1><p class="sub">Mix and match with the menus, or press <b>Use this</b> under anything you like. Every colour is PLA you already have; the light casing is your clear PETG. Drag any model to turn them all and see the sides and back. Screen colours are approximate, and metallic and silk filaments will look shinier in print. <a href="builder.html">Colour each part yourself</a>, or go <a href="./">back to the build guide</a></p><div class="bar" id="bar"></div><main id="m"></main>
+<script type="module">
+import * as THREE from 'three';import{BASES,ABS}from'./bases.js?v=1797456509';import{KNOBS,MARKS,LEDS,plate}from'./front.js?v=1797456509';import{GLTFLoader}from'./vendor/GLTFLoader.js';import{toCreasedNormals}from'./vendor/BufferGeometryUtils.js';
+const $=i=>document.getElementById(i),J=u=>fetch(u,{cache:'no-store'}).then(x=>x.json()),[old,gltf,info,T]=await Promise.all([new GLTFLoader().loadAsync('model_reeded.glb'),new GLTFLoader().loadAsync('model.glb?v=1797456509'),J('parts.json'),J('themes.json')]);
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,1,4000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8680,1.7));for(const[c,i,p]of[[0xffffff,1.7,[180,320,260]],[0xffffff,.7,[-260,120,-160]]]){const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+r.domElement.addEventListener('webglcontextlost',()=>oops('the browser ran out of graphics memory'));const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);const spin=new THREE.Group();root.add(spin);
+const clean=s=>s.replace(/ /g,'_').replace(/\./g,''),by={};info.parts.forEach(p=>by[clean(p.name)]=p);
+const hit=(n,q)=>q.startsWith('* ')?n.endsWith(q.slice(1)):q.endsWith('*')?n.startsWith(q.slice(0,-1)):n===q,roleOf=n=>Object.keys(T.roles).find(k=>T.roles[k].some(q=>hit(n,q)));
+const colOf=(t,n)=>t.set?.[n]??t.map[roleOf(n)];
+const mats={},mat=k=>mats[k]??=(()=>{const[, ,c,m]=T.filaments[k];return new THREE.MeshStandardMaterial({color:c,metalness:m?.35:0,roughness:m?.35:.65,side:2})})();
+// real model
+const beads=[],shell={},all=[];let metal;const oldM={};old.scene.traverse(o=>{const n=o.name||o.parent?.name;if(o.isMesh&&['Case','Lid','knob__knob'].includes(n))oldM[n]=o});gltf.scene.traverse(o=>{if(o.isMesh&&!/^knob/.test(o.name||o.parent.name))all.push(o)});all.push(oldM.knob__knob);for(const n of['Case','Lid'])oldM[n].geometry=toCreasedNormals(oldM[n].geometry,.55);
+for(const o of all){const nm=o.name||o.parent.name,p=by[clean(nm)];if(!p&&!['Case','Lid'].includes(nm)&&!/^(knob|rod)__/.test(nm))continue;o.geometry=toCreasedNormals(o.geometry,.55);
+ if(p){o.userData.bead=p.name;beads.push(o);spin.add(o)}else{if(o.material.name[0]==='#')o.material.color.set(o.material.name.slice(0,7));o.material.side=2;if(nm==='Case'||nm==='Lid')shell[nm]=o;if(nm.startsWith('knob')){metal=o;o.position.y-=1.6}(nm.startsWith('rod')?spin:root).add(o)}}
+// add(geometry, parent) -> mesh
+const add=(g,p=root)=>{const o=new THREE.Mesh(g);p.add(o);return o},ALLB=[...ABS,...BASES],get=(L,i)=>L.find(x=>x.id===i);
+const shells={wave:{case:[shell.Case],lid:[shell.Lid]},reeded:{case:[oldM.Case],lid:[oldM.Lid]}};root.add(oldM.Case,oldM.Lid);for(const b of ALLB)if(b.make){const m=b.make();shells[b.id]={case:m.case.map(g=>add(g)),lid:m.lid.map(g=>add(g))}}
+const plateM=add(plate());
+const knobs={metal:{g:metal}};for(const k of KNOBS)if(k.make){const g=new THREE.Group();g.matrixAutoUpdate=false;g.matrix.makeBasis(new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,-1,0)).setPosition(0,-35.2,36);const t=new THREE.Group();t.rotation.z=-.85;g.add(t);root.add(g);const m=k.make();knobs[k.id]={g,m:Object.fromEntries(Object.entries(m).map(([q,L])=>[q,L.map(x=>add(x,t))]))}}
+const marks={};for(const m of MARKS)for(const R of[14,16])marks[m.id+R]=m.make(R+1.3).map(x=>({o:add(x.g),c:x.c}));
+const ledMat=()=>new THREE.MeshStandardMaterial({color:'#dfe8ea',roughness:.25,emissive:'#ff4a24',side:2});
+const leds={};for(const l of LEDS)leds[l.id]=l.make().map(x=>{const o=add(x.g);if(!x.rim)o.material=ledMat();return{o,...x}});
+// choices
+const pick={base:'wave',theme:'gold-jewel',case:'',lid:'',plate:'',marks:'',knob:'ribbed',knobc:'',mark:'ticks',led:'pill'};
+const colours=[['','Match'],...Object.entries(T.filaments).map(([k,f])=>[k,f[0]])],named=L=>L.map(x=>[x.id,x.name]);
+const MENU=[['base','Base',named(ALLB)],['theme','Beads',named(T.themes)],['knob','Knob',named(KNOBS)],['mark','Speed marks',[['none','None'],...named(MARKS)]],['led','Light casing',named(LEDS)],['case','Case colour',colours],['lid','Lid colour',colours],['plate','Dial colour',colours],['marks','Marks colour',colours],['knobc','Knob colour',colours]];
+for(const[k,n,o]of MENU){const l=document.createElement('label');l.innerHTML=`${n} <select id="s-${k}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;$('bar').append(l);l.lastChild.onchange=e=>{pick[k]=e.target.value;sync()}}
+function sync(){for(const[k]of MENU)$('s-'+k).value=pick[k];document.querySelectorAll('[data-k]').forEach(b=>{const on=pick[b.dataset.k]===b.dataset.v;b.setAttribute('aria-pressed',on);b.textContent=on?'In use':'Use this'})}
+const M=$('m'),cards=[],head=(t,p='')=>M.insertAdjacentHTML('beforeend',`<h3>${t}</h3>${p&&`<p>${p}</p>`}`);
+function card(name,note,k,v,x={}){const s=document.createElement('section');s.innerHTML=`<canvas></canvas><h2>${name}</h2><p>${note}</p>${k?`<button data-k="${k}" data-v="${v}">Use this</button>`:''}${x.html||''}`;M.append(s);if(k)s.querySelector('button').onclick=()=>{pick[k]=v;sync()};cards.push({c:s.querySelector('canvas'),over:k?{[k]:v}:{},...x});if(x.zoom)s.querySelector('canvas').classList.add('z')}
+head('Your mix','Everything you have picked, together.');card('Your mix','Change it with the menus above.',null,null,{mine:1});card('Front view','Knob, speed marks and light casing up close.',null,null,{mine:1,zoom:1});
+head('Bases inspired by Abstractia Design','Original shapes that borrow the style: fat tubes, arches, sweeping ribs and framed clock faces.');ABS.forEach(b=>card(b.name,b.note,'base',b.id));
+head('Printable knobs','All are 28 mm wide, except the 24 mm Ribbed one, which leaves a wider ring for the speed marks than your 32 mm metal knob.');KNOBS.forEach(k=>card(k.name,k.note,'knob',k.id,{zoom:1}));
+head('Speed markers','Stop is at the lower left and full speed is at the lower right.');MARKS.forEach(k=>card(k.name,k.note,'mark',k.id,{zoom:1}));
+head('Light casings','Clear PETG, lined up with the four lights on the driver board.');LEDS.forEach(k=>card(k.name,k.note,'led',k.id,{zoom:1}));
+head('More bases','Shown in cream so the details are easy to see.');BASES.forEach(b=>card(b.name,b.note,'base',b.id,{cream:1}));
+const li=(f,x)=>`<li><i style="background:${T.filaments[f][2]}"></i>${T.filaments[f][0]}<span>${T.filaments[f][1]}, ${x}</span></li>`;let grp='';
+for(const t of T.themes){if(t.group!==grp)head('Beads: '+(grp=t.group).toLowerCase());const n={};info.parts.forEach(p=>{const f=colOf(t,p.name);n[f]=(n[f]||0)+1});card(t.name,t.note,'theme',t.id,{theme:1,html:`<ul>${li(t.case,'case')}${li(t.lid,'lid')}</ul><ul>${Object.entries(n).map(([f,c])=>li(f,c+(c>1?' bead parts':' bead part'))).join('')}</ul>`})}
+sync();
+const still=location.hash.startsWith('#still');let left=still?1:Infinity,a=.35,vis=new Set(cards),drag=null,auto=!still&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const k=cards.find(c=>c.c===e.target);e.isIntersecting?vis.add(k):vis.delete(k)}));
+cards.forEach(k=>{io.observe(k.c);k.c.onpointerdown=e=>{drag=e.clientX;k.c.setPointerCapture(e.pointerId)};k.c.onpointermove=e=>{if(drag!==null){root.rotation.z+=(e.clientX-drag)*.01;drag=e.clientX}};k.c.onpointerup=k.c.onpointercancel=()=>drag=null});
+const bg=()=>getComputedStyle(document.documentElement).getPropertyValue('--stage').trim(),show=(L,m)=>L.forEach(o=>{o.visible=!!m;if(m)o.material=mat(m)});
+function dress(k){const o={...pick,...k.over},b=get(ALLB,o.base),t=get(T.themes,o.theme),L=b.look,w=(key,d)=>pick[key]||d;
+ const own=k.theme||!L,c={case:w('case',k.cream?'bone':own?t.case:L.case),lid:w('lid',own?t.lid:L.lid)};
+ c.plate=w('plate',own?(c.case==='black'?'slate':'black'):L.plate);c.marks=w('marks',own?'bone':L.marks);c.knob=w('knobc',own?c.lid==='black'?'bone':c.lid:L.knob);
+ const light=f=>{const q=new THREE.Color(T.filaments[f][2]);return .3*q.r+.59*q.g+.11*q.b>.35},ptr=c.knob!==c.marks?c.marks:light(c.knob)?'black':'bone',face=b.noPlate?c.case:c.plate;
+ if(c.marks===face)c.marks=light(face)?'black':'bone';
+ beads.forEach(q=>q.material=mat(colOf(t,q.userData.bead)));for(const id in shells)for(const q of['case','lid'])show(shells[id][q],id===o.base&&c[q]);
+ show([plateM],!b.noPlate&&c.plate);
+ for(const id in knobs){const K=knobs[id],on=id===o.knob;K.g.visible=on;if(on&&K.m)for(const[q,G]of Object.entries(K.m))show(G,{body:c.knob,mark:ptr,red:'scarlet',green:'mgreen'}[q])}
+ const R=get(KNOBS,o.knob).r;for(const id in marks)marks[id].forEach(q=>(q.o.position.y=b.noPlate?1.3:0,show)([q.o],id===o.mark+R&&(q.c||c.marks)));
+ const now=performance.now()/1000;for(const id in leds)leds[id].forEach(q=>{q.o.visible=id===o.led;if(!q.o.visible)return;if(q.rim){q.o.material=mat(c.knob);return}const p=.5+.5*Math.cos(6.283*(now*.9-q.i*.25));q.o.material.emissiveIntensity=still?.35+.16*Math.max(0,q.i):q.i<0?.5:.12+.95*p*p})}
+function frame(){if(auto)a+=.006;spin.rotation.z=a;scene.background=new THREE.Color(bg());const d=Math.min(devicePixelRatio,2),z=new THREE.Vector2();
+ for(const k of vis){const w=Math.round(k.c.clientWidth*d),h=Math.round(k.c.clientHeight*d);if(k.c.width!==w||k.c.height!==h){k.c.width=w;k.c.height=h}
+  r.getSize(z);if(z.x!==w||z.y!==h)r.setSize(w,h,false);cam.aspect=w/h;if(k.zoom){cam.position.set(34,62,250*Math.max(1,1.15/cam.aspect));cam.lookAt(0,31,20)}else{cam.position.set(165,200,585);cam.lookAt(0,84,0)}cam.updateProjectionMatrix();dress(k);r.render(scene,cam);k.c.getContext('2d').drawImage(r.domElement,0,0)}
+ if(--left>0)requestAnimationFrame(frame)}frame();console.log('ready',cards.length);
+</script></body></html>

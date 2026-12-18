@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebabstick build guide</title>
+<style>
+:root{--bg:#f3eee4;--panel:#fffdf8;--ink:#1d1c1a;--muted:#6d675d;--line:#e0d8c8;--accent:#b3322f;--stage:#e9e1d2;--btn:#fff;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--panel:#201e1b;--ink:#f1ece2;--muted:#a9a194;--line:#39352e;--accent:#ff8a80;--stage:#2a2723;--btn:#191715;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.stage{position:relative;background:var(--stage);overflow:hidden;min-height:340px}.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:18px;bottom:14px;font-size:12.5px;color:var(--muted)}#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.label{position:absolute;left:0;top:0;font-size:12px;padding:2px 7px;border-radius:4px;background:var(--panel);border:1px solid var(--line);white-space:nowrap;pointer-events:none}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:24px 24px 40px}
+h1{font-size:23px;line-height:1.2;margin:0 0 6px;font-weight:600}h2{font-size:16px;margin:30px 0 8px;font-weight:600}p{margin:0 0 10px}.sub{color:var(--muted)}
+ol.steps{list-style:none;margin:18px 0 12px;padding:0}.steps button{width:100%;display:grid;grid-template-columns:24px 1fr;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer}
+.steps button:hover{background:var(--bg)}.steps .n{color:var(--muted);font-variant-numeric:tabular-nums}.steps .t{font-weight:500}.steps .d{grid-column:2;display:none;font-size:14px;margin-top:3px}
+.steps [aria-current]{background:var(--bg)}.steps [aria-current] .d{display:block}.steps [aria-current] .n{color:var(--accent);font-weight:600}
+.nav{display:flex;gap:8px}.nav button,.orow button{font:inherit;font-weight:500;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}.nav button{flex:1}button:disabled{opacity:.4;cursor:default}
+.opts{display:flex;gap:18px;margin:14px 0 0;font-size:13.5px;color:var(--muted)}.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.orow{display:flex;gap:10px;align-items:center;margin:12px 0 8px}.orow input{flex:1;min-width:0;accent-color:var(--accent)}#cnt{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#olist{position:relative;margin:0;padding:0 0 0 36px;max-height:270px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;font-size:13.5px}#olist li{color:var(--muted)}#olist li.on{color:var(--ink)}#olist li.now{background:var(--bg);font-weight:500}
+#olist button{width:100%;display:flex;gap:8px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:4px 8px 4px 2px;cursor:pointer}#olist small{color:var(--muted);font-weight:400}
+.chip{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(128,120,105,.5);display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th{text-align:left;font-weight:500;color:var(--muted);padding:0 8px 5px 0}td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}td .chip{margin-right:7px;vertical-align:-1px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:860px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:58vh}aside{border-left:0;border-top:1px solid var(--line);padding:18px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><div class="app">
+<div class="stage" id="stage"><canvas id="c"></canvas><div id="load">Loading the model</div><div class="hint">Drag to turn, scroll to zoom, arrow keys to step</div></div>
+<aside>
+<h1>Kebabstick build guide</h1>
+<p class="sub">120 mm candle on a 69 × 68 × 60 mm wave-rib case, turned by a 28BYJ-48 stepper. The front knob sets the speed. It is built and running.</p>
+<ol class="steps" id="steps"></ol>
+<div class="nav"><button id="prev">Back</button><button id="next">Next step</button></div>
+<section id="order" hidden><div class="orow"><button id="play">Play</button><input type="range" id="count" min="0" value="0" aria-label="Beads on the rod"><span id="cnt"></span></div><ol id="olist"></ol></section>
+<div class="opts"><label><input type="checkbox" id="see" checked>See-through case</label><label><input type="checkbox" id="lab" checked>Part names</label></div>
+<p style="margin-top:22px"><a href="./" style="color:inherit">Read how it was built</a></p><h2>Wiring</h2><p><a href="wiring.html" style="color:inherit">Open the interactive wiring diagram</a></p><p>Unplug USB first. The SG90 servo is no longer used.</p>
+<table><tr><th>From</th><th>XIAO pad</th></tr>
+<tr><td>Driver board IN1</td><td>D3</td></tr><tr><td>Driver board IN2</td><td>D4</td></tr><tr><td>Driver board IN3</td><td>D5</td></tr><tr><td>Driver board IN4</td><td>D10</td></tr>
+<tr><td>Driver board +</td><td>5V</td></tr><tr><td>Driver board −</td><td>GND</td></tr><tr><td>Knob, middle leg</td><td>D1</td></tr><tr><td>Knob, one outer leg</td><td>3V3 (never 5V)</td></tr><tr><td>Knob, other outer leg</td><td>D2 (the code makes it the knob's ground)</td></tr></table>
+<p style="margin-top:10px">The motor's white plug goes straight into the driver board. If the knob works backwards, swap its two outer legs.</p>
+<h2>What the lights do</h2><p><b>Turning:</b> a bright spot travels across the four lights, faster as you turn the knob up.<br><b>Moving the knob:</b> a short, soft flare.<br><b>Stopped:</b> all four lights fade softly in and out together.</p><p>They are wired to the motor coils, so they cannot be controlled separately from the motor.</p><h2>Print plates</h2><p><a href="jacket.html">See the slide-on jacket</a>, <a href="nameplate.html">the nameplate options</a>, <a href="builder.html">build your own colours</a> or <a href="colours.html" style="color:inherit">See base designs and colour options</a></p><table id="plates"><tr><th>Plate</th><th>Filament</th><th>Parts</th></tr></table>
+<h2>Print files</h2><p><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf" style="color:inherit">Beads</a>, <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf" style="color:inherit">case</a> and <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf" style="color:inherit">nameplate</a>, as Bambu Studio projects.</p>
+<h2>Optional fit gauge</h2><p>An older test piece, not needed for the build.</p><p>Start at the notched corner. Bottom row: rod holes of 3.00, 3.05, 3.10, 3.15, 3.20 and 3.30 mm. The beads use 3.10. Top row: motor shaft holes with 0.05, 0.15, 0.25 and 0.35 mm of clearance, then the 7.3 mm knob-thread hole. The pedestal uses 0.15. The single hole on the right is 6.1 mm, for the knob shaft.</p>
+<h2>Which knob to use</h2><p>Try the <b>5.5 mm</b> knob first; it matches your measured shaft. If it will not go on, use the <b>6 mm spare</b>, which has a small dimple on its back. Both are 24 mm wide and have a bar inside that drops into the shaft's 1.6 mm slot, so they cannot slip. Never force the knob: the split shaft can snap.</p>
+</aside></div>
+<script type="module">
+import * as THREE from 'three';import{OrbitControls}from'./vendor/OrbitControls.js';import{GLTFLoader}from'./vendor/GLTFLoader.js';import{toCreasedNormals}from'./vendor/BufferGeometryUtils.js';
+const $=i=>document.getElementById(i),stage=$('stage');
+const STEPS=[
+['All the parts','Printed: case, lid, light bar, two motor screws, knob, marker dot, speed marks, pedestal and 49 beads. Other parts: 28BYJ-48 motor, ULN2003 driver board, XIAO ESP32-C3, potentiometer and a 3 mm brass rod.',158,830],
+['Fit the potentiometer','Solder three wires to its legs first. Push it through the front wall from inside, with its small tab in one of the four slots. Tighten the nut inside the round recess.',30,300],
+['Glue on the speed marks and add the knob','With the <a href="jacket.html">slide-on jacket</a>: glue in the groove filler instead of the speed marks, slide its front half on over the shaft, then drop the back half into it from above before the lid goes on. Without it: glue the speed marks into the shallow groove, with the gap at the bottom. Then push the knob onto the shaft; it should turn without rubbing. Leave the marker dot off until everything is wired and tested. Then turn the knob fully down, until the motor stops, and stick the dot on the knob near its edge, pointing at the lower left mark.',30,300],
+['Lay the driver board flat','Keep the four lights at the front. Lift the back edge a little, slide the front edge into the slot in the front wall, then lower the back onto its pads. The slot and the stops hold it in place; add a dot of hot glue if it rattles.',20,300],
+['Push in the light bar','First tape a 19 x 9 mm strip of white paper inside the hollow bar, against its roof, to bounce the light forward. Keep the front window clear. Then slide the bar into the window from the front. Its thin roof goes over the four lights, and its rounded face stands out 0.8 mm from the case. It should hold by friction.',20,270],
+['Fix the XIAO','Do this after the driver board. Use foam tape on the raised platform, with USB-C facing the opening in the back wall. A zip tie can go through the slot under it.',30,300],
+['Screw the motor to the lid','Turn the lid over, with the open side of its rim at the back for the motor wires. Set the motor against it with the shaft through the opening, then drive two of the printed screws up through its 4 mm holes with a small flat screwdriver. Stop as soon as they are snug: printed screws can snap and plastic threads strip easily. If one works loose later, put a tiny drop of glue under its head.',60,330],
+['Wire it and close the lid','Connect everything as in the wiring table and test it before closing. The lid is a push fit.',40,330],
+['Add the pedestal and rod','Cut the brass rod to <b id="rl"></b> mm and smooth the ends. Push it 10 mm into the pedestal. Glue the two cover rings onto the pedestal steps, the wide flat one first, then the narrow rounded one on top. Line up the two flats and press the pedestal onto the motor shaft.',100,430],
+['Thread the beads','Work from the bottom up in this order. Each order-flow disc is two halves: mint first with its hub down, then blue on top. Glue only the red tip.',115,420]];
+// part group -> [step at which it seats, offset before that, label]
+const G={case:[0,[0,0,0],'Case'],pot:[1,[0,38,60],'Potentiometer'],nut:[1,[0,-22,0],'Nut'],knob:[2,[0,-46,0],'Knob'],marks:[2,[0,-24,0],'Speed marks'],xiao:[5,[0,0,72],'XIAO ESP32-C3'],driver:[3,[0,0,62],'ULN2003 driver board'],led:[3,[0,0,62],'Lights'],bar:[4,[0,-34,0],'Light bar'],
+ lid:[7,[0,0,95],'Lid'],motor:[7,[0,0,95],'28BYJ-48 motor'],screws:[7,[0,0,95],'Printed screws'],pedestal:[8,[0,0,135],'Pedestal'],rod:[8,[0,0,150],'3 mm brass rod']};
+const PRE={motor:[6,[0,0,-34]],screws:[6,[0,0,-50]]};
+const r=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,4000),ctl=new OrbitControls(cam,$('c'));ctl.enableDamping=true;ctl.minDistance=90;ctl.maxDistance=1400;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7f70,1.7));const s1=new THREE.DirectionalLight(0xffffff,1.7);s1.position.set(180,320,260);scene.add(s1);const s2=new THREE.DirectionalLight(0xfff1dc,.7);s2.position.set(-260,120,-160);scene.add(s2);
+const bg=()=>scene.background=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim());bg();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bg);
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);
+const [gltf,info]=await Promise.all([new GLTFLoader().loadAsync('model.glb?v=1797462212'),fetch('parts.json',{cache:'no-store'}).then(x=>x.json())]);
+const groups={},beads=[],spin=new THREE.Group();root.add(spin);const byName={};
+info.parts.forEach(p=>byName[p.name.replace(/ /g,'_').replace(/\./g,'')]=p);
+const meshes=[];gltf.scene.updateMatrixWorld(true);gltf.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+for(const o of meshes){let nm=o.name||o.parent.name;o.geometry=toCreasedNormals(o.geometry,.55);o.material.side=THREE.DoubleSide;if(o.material.name[0]==='#')o.material.color.set(o.material.name.slice(0,7));
+ const p=byName[nm.replace(/\./g,'')];const key=nm==='Case'?'case':nm==='Lid'?'lid':nm==='Pedestal'?'pedestal':p?null:nm.split('__')[0];
+ if(key){if(!groups[key]){const g=new THREE.Group();(key==='pedestal'||key==='rod'?spin:root).add(g);groups[key]={g,t:0,t2:0}}groups[key].g.add(o)}
+ else if(p){const g=new THREE.Group();spin.add(g);g.add(o);g.visible=false;beads[info.parts.indexOf(p)-1]={g,t:0,p}}}
+$('load').remove();const caseMat=groups.case.g.children[0].material;
+root.updateMatrixWorld(true);const labels=Object.entries(groups).map(([k,v])=>{const b=new THREE.Box3().setFromObject(v.g),c=b.getCenter(new THREE.Vector3());root.worldToLocal(c);if(k==='case')c.set(33,-10,10);if(k==='lid')c.set(33,0,58);if(k==='pedestal')c.set(20,0,62);if(k==='rod')c.set(2,0,125);if(k==='motor')c.set(14,8,46);if(k==='screws')c.set(20,8,52);if(k==='xiao')c.set(8,20,19);if(k==='driver')c.set(12,0,6);if(k==='led')c.set(7,-24,12);if(k==='bar')c.set(14,-34,11);if(k==='marks')c.set(17,-34,40);const e=document.createElement('div');e.className='label';e.textContent=G[k][2];stage.append(e);return{k,c,e}});
+const cur=document.createElement('div');cur.className='label';stage.append(cur);
+const ledM=groups.led.g.children.map(m=>(m.material=m.material.clone(),m.material)),barM=groups.bar.g.children[0].material;barM.transparent=true;barM.opacity=.72;barM.emissive.set('#ff3a1c');let step=0,k=0,playing=false,focus=0;const N=beads.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+STEPS.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button'),d=s[1].includes('id="rl"')?s[1].replace(/<b id="rl"><\/b>/,info.rod_len):s[1];b.innerHTML=`<span class="n">${i||''}</span><span class="t">${s[0]}</span><span class="d">${d}</span>`;b.onclick=()=>go(i);li.append(b);$('steps').append(li)});
+$('count').max=N;beads.forEach((b,i)=>{const li=document.createElement('li'),x=document.createElement('button');x.innerHTML=`<span class="chip" style="background:${b.p.colour}"></span><span>${b.p.name}${b.p.note?` <small>${b.p.note}</small>`:''}</span>`;x.onclick=()=>{play(false);setK(i+1)};li.append(x);$('olist').append(li)});
+const FIL=[['#DE4343','Scarlet Red, Bambu PLA Matte'],['#A9D8C0','Mint Green, ELEGOO PLA Matte'],['#0078BF','Marine Blue, Bambu PLA Matte'],['#F47A20','Orange, Bambu PLA Lite'],['#E3D3B4','Beige, ELEGOO PLA Matte'],['#D9A83A','Gold, Bambu PLA Silk+']];
+const row=(a,c,f,n)=>$('plates').insertAdjacentHTML('beforeend',`<tr><td>${a}</td><td><span class="chip" style="background:${c}"></span>${f}</td><td>${n}</td></tr>`);
+FIL.forEach(([c,f],i)=>{const n=info.parts.filter(p=>p.colour===c).length;row('Beads '+(i+1),c,f,n+(c==='#D9A83A'?', with pedestal':''))});row('Beads 7','#D9A83A','Same as the pedestal','Two cover rings for the pedestal steps');row('Case 1','#66717A','Slate Grey, ELEGOO PLA Matte','Case, lid');row('Case 2','#F47A20','Orange, Bambu PLA Lite','Two ribbed knobs (use one), six motor screws (use two)');row('Case 3','#EFE9DB','Bone White, 3IDEA PLA+','Speed marks, marker dot (plus two spares)');row('Case 4','#DCE9EE','Clear, Bambu PETG Translucent','Light bar');row('Case 5','#66717A','Slate Grey, ELEGOO PLA Matte (same as the case)','Slide-on jacket: front and back halves');row('Case 6','#66717A','Same as the case','Groove filler, goes under the jacket');
+function setK(n){k=Math.max(0,Math.min(N,n));$('count').value=k;$('cnt').textContent=`${k} / ${N}`;[...$('olist').children].forEach((l,i)=>{l.className=(i<k?'on ':'')+(i===k-1?'now':'')});const l=$('olist').children[Math.max(0,k-1)];$('olist').scrollTop=l.offsetTop-120}
+function play(p){playing=p;$('play').textContent=p?'Pause':k>=N?'Replay':'Play'}
+$('play').onclick=()=>{if(!playing&&k>=N)setK(0);play(!playing)};$('count').oninput=e=>{play(false);setK(+e.target.value)};setInterval(()=>{if(playing){setK(k+1);if(k>=N)play(false)}},380);
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));[...$('steps').querySelectorAll('button')].forEach((b,j)=>j===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('prev').disabled=!step;$('next').disabled=step===STEPS.length-1;$('order').hidden=step!==9;if(step===9){setK(still?N:0);play(!still)}else play(false);focus=80}
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});ctl.addEventListener('start',()=>focus=0);
+const see=()=>{const on=$('see').checked;caseMat.transparent=on;caseMat.opacity=on?.3:1;caseMat.depthWrite=!on;caseMat.needsUpdate=true};$('see').onchange=see;see();
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(stage);
+cam.position.set(330,340,600);ctl.target.set(0,158,0);go(0);focus=0;
+if(location.hash==='#done'){go(9);play(false);setK(N);Object.values(groups).forEach(v=>v.t=v.t2=1);beads.forEach(b=>b.t=1);focus=0;ctl.target.set(0,90,0);cam.position.set(150,170,380);$('see').checked=false;see()}
+const ez=t=>t*t*(3-2*t),v=new THREE.Vector3(),o=new THREE.Vector3(),ap=(a,b)=>still||Math.abs(a-b)<.002?b:a+(b-a)*.11;
+function put(e,p,off){e.style.display=p?'block':'none';if(p)e.style.transform=`translate(${p[0]+off}px,${p[1]-10}px)`}
+function proj(q){q.project(cam);return q.z<1?[(q.x*.5+.5)*stage.clientWidth,(-q.y*.5+.5)*stage.clientHeight]:null}
+(function frame(){for(const key in groups){const g=groups[key],[s,e]=G[key];g.t=ap(g.t,step>=s?1:0);g.g.position.set(...e).multiplyScalar(1-ez(g.t));const q=PRE[key];if(q){g.t2=ap(g.t2,step>=q[0]?1:0);g.g.position.add(o.set(...q[1]).multiplyScalar(1-ez(g.t2)))}}
+ beads.forEach((b,i)=>{b.t=ap(b.t,step===9&&i<k?1:0);b.g.visible=b.t>.01;b.g.position.z=(1-ez(b.t))*(200-b.p.z)});
+ if(step===9&&k>=N&&!still)spin.rotation.z+=.008;else spin.rotation.z=step===9?spin.rotation.z:0;
+ if(focus>0){const s=STEPS[step],m=still?1:.08;o.copy(cam.position).sub(ctl.target);const d=o.length();ctl.target.lerp(v.set(0,s[2],0),m);o.multiplyScalar((d+(s[3]-d)*m)/d);cam.position.copy(ctl.target).add(o);focus--}
+ {const T=performance.now()/1000,live=step>=7;let sum=0;ledM.forEach((m,i)=>{const w=live?Math.pow(.5+.5*Math.sin(T*5-i*1.5),3):.1;sum+=w;m.emissive.set('#ff3a1c');m.emissiveIntensity=w*1.6});barM.emissiveIntensity=live?.12+sum*.16:0}
+ ctl.update();r.render(scene,cam);const on=$('lab').checked&&step<9;labels.forEach(l=>put(l.e,on?proj(groups[l.k].g.localToWorld(v.copy(l.c))):null,10));
+ const b=beads[k-1];put(cur,$('lab').checked&&step===9&&b&&k<N?proj(b.g.localToWorld(v.set(0,0,b.p.z+b.p.h/2))):null,60);if(b)cur.textContent=`${k}. ${b.p.name}`;requestAnimationFrame(frame)})();
+window.ready=true;
+</script></body></html>

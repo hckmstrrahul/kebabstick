@@ -1,0 +1,491 @@
+{
+ "filaments": {
+  "scarlet": [
+   "Scarlet Red",
+   "Bambu PLA Matte",
+   "#DE4343",
+   0
+  ],
+  "mint": [
+   "Mint Green",
+   "ELEGOO PLA Matte",
+   "#A9D8C0",
+   0
+  ],
+  "marine": [
+   "Marine Blue",
+   "Bambu PLA Matte",
+   "#0078BF",
+   0
+  ],
+  "orange": [
+   "Orange",
+   "Bambu PLA Lite",
+   "#F47A20",
+   0
+  ],
+  "beige": [
+   "Beige",
+   "ELEGOO PLA Matte",
+   "#E3D3B4",
+   0
+  ],
+  "gold": [
+   "Gold",
+   "Bambu PLA Silk+",
+   "#D9A83A",
+   1
+  ],
+  "forest": [
+   "Dark Green",
+   "Bambu PLA Matte",
+   "#68724D",
+   0
+  ],
+  "bone": [
+   "Bone White",
+   "3IDEA PLA+ HS",
+   "#EFE9DB",
+   0
+  ],
+  "bronze": [
+   "Bronze",
+   "ELEGOO PLA Metallic",
+   "#8F5E3A",
+   1
+  ],
+  "mgreen": [
+   "Metallic Green",
+   "ELEGOO PLA Metallic",
+   "#2E6B4C",
+   1
+  ],
+  "black": [
+   "Black",
+   "Bambu PLA Lite",
+   "#1B1B1D",
+   0
+  ],
+  "white": [
+   "White",
+   "Bambu PLA Lite",
+   "#F8F8F6",
+   0
+  ],
+  "titan": [
+   "Titan Gray",
+   "Bambu PLA Silk+",
+   "#6C7076",
+   1
+  ],
+  "brown": [
+   "Earth Brown",
+   "ELEGOO PLA Matte",
+   "#7B5A46",
+   0
+  ],
+  "silver": [
+   "Silver",
+   "Bambu PLA Basic",
+   "#A6A9AA",
+   1
+  ],
+  "mblue": [
+   "Metallic Blue",
+   "ELEGOO PLA Metallic",
+   "#2B4F8C",
+   1
+  ],
+  "slate": [
+   "Slate Grey",
+   "ELEGOO PLA Matte",
+   "#66717A",
+   0
+  ]
+ },
+ "roles": {
+  "body": [
+   "Body flare low",
+   "Body flare high",
+   "Body segment *"
+  ],
+  "tip": [
+   "High finial tip"
+  ],
+  "buy": [
+   "* buy"
+  ],
+  "sell": [
+   "* sell"
+  ],
+  "spacer": [
+   "Spacer bead *"
+  ],
+  "band": [
+   "Bollinger lower",
+   "Bollinger upper"
+  ],
+  "trim": [
+   "Pedestal",
+   "Low finial bowl",
+   "Avg price pearls",
+   "EMA 9 bar",
+   "SuperTrend flower",
+   "High finial dome"
+  ],
+  "accent": [
+   "Low test disc",
+   "EMA 21 bar",
+   "SMA 20 flower",
+   "High test bar"
+  ],
+  "dome": [
+   "Low finial dome",
+   "SuperTrend dome",
+   "High finial bowl"
+  ]
+ },
+ "themes": [
+  {
+   "id": "gold-jewel",
+   "name": "10A. Jewel box",
+   "note": "Blue, orange and cream join the red and green. The most colourful of the four.",
+   "map": {
+    "body": "gold",
+    "tip": "scarlet",
+    "buy": "mgreen",
+    "sell": "scarlet",
+    "spacer": "black",
+    "band": "marine",
+    "trim": "gold",
+    "accent": "orange",
+    "dome": "scarlet"
+   },
+   "set": {
+    "Low finial dome": "scarlet",
+    "Low test disc": "orange",
+    "Bollinger lower": "marine",
+    "Avg price pearls": "bone",
+    "EMA 21 bar": "orange",
+    "EMA 9 bar": "marine",
+    "SMA 20 flower": "scarlet",
+    "SuperTrend flower": "bone",
+    "SuperTrend dome": "marine",
+    "Bollinger upper": "orange",
+    "High test bar": "mgreen",
+    "High finial bowl": "marine"
+   },
+   "case": "black",
+   "lid": "gold",
+   "group": "Gold candle with more colours"
+  },
+  {
+   "id": "gold-sunset",
+   "name": "10B. Sunset",
+   "note": "Warm: orange, bronze and cream, with cream spacers in place of black.",
+   "map": {
+    "body": "gold",
+    "tip": "scarlet",
+    "buy": "mgreen",
+    "sell": "scarlet",
+    "spacer": "bone",
+    "band": "bronze",
+    "trim": "gold",
+    "accent": "orange",
+    "dome": "mgreen"
+   },
+   "set": {
+    "Low finial dome": "mgreen",
+    "Low test disc": "orange",
+    "Bollinger lower": "bronze",
+    "Avg price pearls": "bone",
+    "EMA 21 bar": "orange",
+    "EMA 9 bar": "black",
+    "SMA 20 flower": "bronze",
+    "SuperTrend flower": "orange",
+    "SuperTrend dome": "mgreen",
+    "Bollinger upper": "scarlet",
+    "High test bar": "orange",
+    "High finial bowl": "black"
+   },
+   "case": "black",
+   "lid": "gold",
+   "group": "Gold candle with more colours"
+  },
+  {
+   "id": "gold-peacock",
+   "name": "10C. Peacock",
+   "note": "Cool: blue, mint and white against the gold.",
+   "map": {
+    "body": "gold",
+    "tip": "marine",
+    "buy": "mgreen",
+    "sell": "scarlet",
+    "spacer": "black",
+    "band": "mgreen",
+    "trim": "gold",
+    "accent": "mint",
+    "dome": "marine"
+   },
+   "set": {
+    "Low finial dome": "marine",
+    "Low test disc": "mint",
+    "Bollinger lower": "mgreen",
+    "Avg price pearls": "white",
+    "EMA 21 bar": "mint",
+    "EMA 9 bar": "marine",
+    "SMA 20 flower": "white",
+    "SuperTrend flower": "mgreen",
+    "SuperTrend dome": "marine",
+    "Bollinger upper": "mint",
+    "High test bar": "white",
+    "High finial bowl": "marine"
+   },
+   "case": "black",
+   "lid": "gold",
+   "group": "Gold candle with more colours"
+  },
+  {
+   "id": "gold-carnival",
+   "name": "10D. Carnival",
+   "note": "Lighter: mint instead of deep green, with white, orange and blue and no black beads.",
+   "map": {
+    "body": "gold",
+    "tip": "scarlet",
+    "buy": "mint",
+    "sell": "scarlet",
+    "spacer": "white",
+    "band": "mint",
+    "trim": "gold",
+    "accent": "orange",
+    "dome": "marine"
+   },
+   "set": {
+    "Low finial dome": "marine",
+    "Low test disc": "orange",
+    "Bollinger lower": "mint",
+    "Avg price pearls": "white",
+    "EMA 21 bar": "orange",
+    "EMA 9 bar": "marine",
+    "SMA 20 flower": "mint",
+    "SuperTrend flower": "orange",
+    "SuperTrend dome": "scarlet",
+    "Bollinger upper": "marine",
+    "High test bar": "orange",
+    "High finial bowl": "mint"
+   },
+   "case": "black",
+   "lid": "gold",
+   "group": "Gold candle with more colours"
+  },
+  {
+   "id": "classic",
+   "name": "6. Market classic",
+   "note": "White candle with deep green and red discs, black and gold details. White case, black lid.",
+   "map": {
+    "body": "white",
+    "tip": "gold",
+    "buy": "mgreen",
+    "sell": "scarlet",
+    "spacer": "black",
+    "band": "white",
+    "trim": "gold",
+    "accent": "black",
+    "dome": "black"
+   },
+   "case": "white",
+   "lid": "black",
+   "group": "Red and green volume discs"
+  },
+  {
+   "id": "terminal",
+   "name": "7. Trading terminal",
+   "note": "Black candle with mint and red discs, like a dark chart screen. Slate grey case, black lid.",
+   "map": {
+    "body": "black",
+    "tip": "scarlet",
+    "buy": "mint",
+    "sell": "scarlet",
+    "spacer": "titan",
+    "band": "black",
+    "trim": "titan",
+    "accent": "mint",
+    "dome": "black"
+   },
+   "case": "slate",
+   "lid": "black",
+   "group": "Red and green volume discs"
+  },
+  {
+   "id": "bull",
+   "name": "8. Green candle",
+   "note": "Deep green candle with mint and red discs, cream and gold details. Deep green case, cream lid.",
+   "map": {
+    "body": "mgreen",
+    "tip": "gold",
+    "buy": "mint",
+    "sell": "scarlet",
+    "spacer": "bone",
+    "band": "bone",
+    "trim": "gold",
+    "accent": "mint",
+    "dome": "mgreen"
+   },
+   "case": "mgreen",
+   "lid": "bone",
+   "group": "Red and green volume discs"
+  },
+  {
+   "id": "cream",
+   "name": "9. Cream and olive",
+   "note": "Cream candle with olive and red discs, brown and gold details. Beige case, brown lid.",
+   "map": {
+    "body": "bone",
+    "tip": "scarlet",
+    "buy": "forest",
+    "sell": "scarlet",
+    "spacer": "brown",
+    "band": "bone",
+    "trim": "gold",
+    "accent": "forest",
+    "dome": "brown"
+   },
+   "case": "beige",
+   "lid": "brown",
+   "group": "Red and green volume discs"
+  },
+  {
+   "id": "bar",
+   "name": "10. Gold candle",
+   "note": "Shiny gold candle with deep green and red discs, black between. Black case, gold lid.",
+   "map": {
+    "body": "gold",
+    "tip": "gold",
+    "buy": "mgreen",
+    "sell": "scarlet",
+    "spacer": "black",
+    "band": "black",
+    "trim": "gold",
+    "accent": "mgreen",
+    "dome": "black"
+   },
+   "case": "black",
+   "lid": "gold",
+   "group": "Red and green volume discs"
+  },
+  {
+   "id": "ink",
+   "name": "1. Ink and gold",
+   "note": "Black candle with white and grey discs. All-black case, so the gold stands out.",
+   "map": {
+    "body": "black",
+    "tip": "gold",
+    "buy": "white",
+    "sell": "titan",
+    "spacer": "white",
+    "band": "titan",
+    "trim": "gold",
+    "accent": "titan",
+    "dome": "black"
+   },
+   "case": "black",
+   "lid": "black",
+   "group": "Other themes"
+  },
+  {
+   "id": "forest",
+   "name": "2. Forest and brass",
+   "note": "Muted olive green with cream, bronze and gold. Olive case, cream lid.",
+   "map": {
+    "body": "forest",
+    "tip": "mgreen",
+    "buy": "bone",
+    "sell": "bronze",
+    "spacer": "bone",
+    "band": "forest",
+    "trim": "gold",
+    "accent": "bronze",
+    "dome": "mgreen"
+   },
+   "case": "forest",
+   "lid": "bone",
+   "group": "Other themes"
+  },
+  {
+   "id": "clay",
+   "name": "3. Desert clay",
+   "note": "Earth brown and cream with bright orange. Cream case, brown lid.",
+   "map": {
+    "body": "brown",
+    "tip": "orange",
+    "buy": "bone",
+    "sell": "orange",
+    "spacer": "beige",
+    "band": "bone",
+    "trim": "bronze",
+    "accent": "orange",
+    "dome": "brown"
+   },
+   "case": "bone",
+   "lid": "brown",
+   "group": "Other themes"
+  },
+  {
+   "id": "sea",
+   "name": "4. Deep sea",
+   "note": "Two blues, mint, white and silver. White case, blue lid.",
+   "map": {
+    "body": "marine",
+    "tip": "mblue",
+    "buy": "mint",
+    "sell": "mblue",
+    "spacer": "white",
+    "band": "mint",
+    "trim": "silver",
+    "accent": "mint",
+    "dome": "mblue"
+   },
+   "case": "white",
+   "lid": "marine",
+   "group": "Other themes"
+  },
+  {
+   "id": "lacquer",
+   "name": "5. Red lacquer",
+   "note": "Red candle with black, cream and gold. Red case, black lid.",
+   "map": {
+    "body": "scarlet",
+    "tip": "scarlet",
+    "buy": "bone",
+    "sell": "black",
+    "spacer": "black",
+    "band": "bone",
+    "trim": "gold",
+    "accent": "gold",
+    "dome": "black"
+   },
+   "case": "scarlet",
+   "lid": "black",
+   "group": "Other themes"
+  },
+  {
+   "id": "current",
+   "name": "Current theme",
+   "note": "Here for comparison.",
+   "map": {
+    "body": "scarlet",
+    "tip": "scarlet",
+    "buy": "mint",
+    "sell": "marine",
+    "spacer": "beige",
+    "band": "beige",
+    "trim": "gold",
+    "accent": "orange",
+    "dome": "marine"
+   },
+   "case": "beige",
+   "lid": "black",
+   "group": "Other themes"
+  }
+ ]
+}
