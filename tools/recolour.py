@@ -24,7 +24,7 @@ json.dump(d, open(p, 'w'), indent=1)
 
 p = 'tools/specs/case_stepper_spec.json'; d = json.load(open(p))
 d['filaments'] = [{'colour': GALAXY, 'profile': 'Bambu PLA Galaxy @BBL X2D'}, {'colour': SILVER, 'profile': GEN}, {'colour': MGREEN, 'profile': GEN}, {'colour': CLEAR, 'profile': 'Bambu PETG Translucent @BBL X2D'}, {'colour': MGOLD, 'profile': GEN}]
-d['plate_names'] = {'1': 'Case + lid - Galaxy Green', '2': 'Knobs + motor screws - Silver', '3': 'Speed marks + marker dots - Metallic Green', '4': 'Light bar - Clear PETG', '5': 'Jacket - Metallic Gold', '6': 'Groove filler - Galaxy Green'}
+d['plate_names'] = {'1': 'Case + lid - Galaxy Green', '2': 'Knobs + motor screws - Silver', '3': 'Marker dots - Metallic Green', '4': 'Light bar - Clear PETG', '5': 'OPTIONAL jacket - Metallic Gold'}
 for o in d['objects']:
     if o['name'].startswith('Jacket'):
         for q in o['parts']: q['extruder'] = 5
@@ -41,7 +41,7 @@ p = 'docs/parts.json'; info = json.load(open(p)); col = {}
 for q in info['parts']:
     q['colour'] = bead(q['name'])[1]; col[clean(q['name'])] = q['colour']
 json.dump(info, open(p, 'w'))
-col.update({'Case': GALAXY, 'Lid': GALAXY, 'knob__knob': SILVER, 'knob__pointer': MGREEN, 'screws__0': SILVER, 'screws__1': SILVER, 'marks__marks': MGREEN})
+col.update({'Case': GALAXY, 'Lid': GALAXY, 'knob__knob': SILVER, 'knob__pointer': MGREEN, 'screws__0': SILVER, 'screws__1': SILVER})
 b = open('docs/model.glb', 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); rest = b[20 + n:]
 lin = lambda h: [round(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) / 255 > .04045 else int(h[i:i + 2], 16) / 255 / 12.92, 5) for i in (1, 3, 5)] + [1]
 mats = {m['name'][:7].upper(): i for i, m in enumerate(j['materials'])}

@@ -32,9 +32,9 @@ import * as THREE from 'three';import{GLTFLoader}from'./vendor/GLTFLoader.js';im
 const $=i=>document.getElementById(i),J=u=>fetch(u,{cache:'no-store'}).then(x=>x.json()),V=Date.now();
 const[gltf,info,T]=await Promise.all([new GLTFLoader().loadAsync('model.glb?v='+V),J('parts.json'),J('themes.json')]),F=T.filaments;
 const hit=(n,q)=>q.startsWith('* ')?n.endsWith(q.slice(1)):q.endsWith('*')?n.startsWith(q.slice(0,-1)):n===q,roleOf=n=>Object.keys(T.roles).find(k=>T.roles[k].some(q=>hit(n,q)));
-const clean=s=>s.replace(/ /g,'_').replace(/\./g,''),FRONT={Case:'Case',Lid:'Lid',knob__knob:'Knob',knob__pointer:'Marker dot',marks__marks:'Speed marks'};
+const clean=s=>s.replace(/ /g,'_').replace(/\./g,''),FRONT={Case:'Case',Lid:'Lid',knob__knob:'Knob',knob__pointer:'Marker dot'};
 const BEADS=info.parts.map(p=>p.name),NAMES=[...Object.values(FRONT),...BEADS];
-const GROUPS=[['Case',['Case']],['Lid',['Lid']],['Knob',['Knob']],['Speed marks and dot',['Speed marks','Marker dot']],['Pedestal',['Pedestal']]];
+const GROUPS=[['Case',['Case']],['Lid',['Lid']],['Knob',['Knob']],['Marker dot',['Marker dot']],['Pedestal',['Pedestal']]];
 for(const[k,n]of[['body','Candle body'],['buy','Volume discs, buy half'],['sell','Volume discs, sell half'],['spacer','Spacer beads'],['band','Bollinger rings'],['accent','Accent beads'],['trim','Trim beads'],['dome','Domes'],['tip','Top tip']])GROUPS.push([n,BEADS.filter(b=>b!=='Pedestal'&&roleOf(b)===k)]);
 const discs=[...new Set(BEADS.filter(b=>b.startsWith('Flow')).map(b=>b.split(' ')[1]))],label=n=>n.startsWith('Flow')?`Volume disc ${discs.indexOf(n.split(' ')[1])+1}, ${n.split(' ')[2]} half`:n;
 const groupOf=n=>GROUPS.find(g=>g[1].includes(n));
@@ -48,7 +48,7 @@ for(const o of found){const n=o.name||o.parent.name,p=FRONT[n]||byClean[clean(n)
 const missing=NAMES.filter(n=>!mesh[n]);if(missing.length)oops('missing parts '+missing.join(', '));
 // state
 const light=f=>{const q=new THREE.Color(F[f][2]).getHSL({});return q.l>.4},against=(want,bg)=>want!==bg?want:light(bg)?'black':'bone';
-function fromTheme(t){const s={};for(const b of BEADS)s[b]=t.set?.[b]??t.map[roleOf(b)];s.Case=t.case;s.Lid=t.lid;s.Knob=t.lid!==t.case?t.lid:against('orange',t.case);s['Speed marks']=against('bone',s.Case);s['Marker dot']=against('bone',s.Knob);return s}
+function fromTheme(t){const s={};for(const b of BEADS)s[b]=t.set?.[b]??t.map[roleOf(b)];s.Case=t.case;s.Lid=t.lid;s.Knob=t.lid!==t.case?t.lid:against('orange',t.case);s['Marker dot']=against('bone',s.Knob);return s}
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const valid=s=>s&&NAMES.every(n=>F[s[n]]),last=store('cs-now');let S=valid(last)?last:fromTheme(T.themes[0]),mode='group',cur='Case',undo=[],redo=[],saved=(store('cs-saved')||[]).filter(x=>valid(x.s)),flash=0;
 const picked=()=>mode==='group'?groupOf(cur)[1]:[cur];
@@ -64,7 +64,7 @@ function draw(){
  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.f)));
  const top=$('parts').scrollTop,foc=document.activeElement?.dataset?.p;$('parts').innerHTML=(mode==='group'?GROUPS.map(([n,L])=>[L[0],n,usedBy(L).map(x=>x[0]),L.includes(cur)]):NAMES.map(n=>[n,label(n),[S[n]],n===cur])).map(([p,n,c,a])=>`<button data-p="${p}" aria-pressed="${a}"><span>${n}</span>${c.map(dot).join('')}</button>`).join('');$('parts').scrollTop=top;if(foc)document.querySelector(`[data-p="${foc}"]`)?.focus({preventScroll:true});
  const all=usedBy(NAMES),bc=usedBy(BEADS).length;$('used').innerHTML=all.map(([f,c])=>`<li>${dot(f)}${F[f][0]}<span>${F[f][1]}, ${c} ${c>1?'pieces':'piece'}</span></li>`).join('');
- const w=[];if(bc>7)w.push(`The beads use ${bc} colours, so ${bc} plates. You wanted 7 at most.`);if(S['Speed marks']===S.Case)w.push('The speed marks are the same colour as the case, so they will not show.');if(S['Marker dot']===S.Knob)w.push('The marker dot is the same colour as the knob, so it will not show.');
+ const w=[];if(bc>7)w.push(`The beads use ${bc} colours, so ${bc} plates. You wanted 7 at most.`);if(S['Marker dot']===S.Knob)w.push('The marker dot is the same colour as the knob, so it will not show.');
  const same=discs.filter(d=>S[`Flow ${d} buy`]===S[`Flow ${d} sell`]).length;if(same)w.push(`${same} volume ${same>1?'discs have':'disc has'} the same colour on both halves.`);
  $('warn').innerHTML=`<p style="border:0;padding:0">Beads need ${bc} ${bc>1?'plates':'plate'}, one colour each.</p>`+w.map(x=>`<p>${x}</p>`).join('');
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;if(!$('out').hidden)$('out').value=text();store('cs-now',S)}
@@ -75,7 +75,7 @@ $('pal').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n={
 $('parts').onclick=e=>{const b=e.target.closest('[data-p]');if(b)select(b.dataset.p)};document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;select(cur)});
 $('theme').onchange=e=>{const t=T.themes.find(x=>x.id===e.target.value);if(t)change(fromTheme(t));e.target.value=''};
 const any=L=>L[Math.floor(Math.random()*L.length)];$('shuffle').onclick=()=>{const p=Object.keys(F).sort(()=>Math.random()-.5).slice(0,6),n={},[body,buy,sell,a,b,c]=p;for(const[g,L]of GROUPS){const f={'Candle body':body,'Volume discs, buy half':buy,'Volume discs, sell half':sell,'Spacer beads':a,Pedestal:b,'Trim beads':b,'Top tip':c}[g];L.forEach(x=>n[x]=f||any([a,b,c,buy,sell]))}
- n.Case=any(['slate','black','titan','bone','brown','forest','white']);n.Lid=any([n.Case,b]);n.Knob=any(p.filter(x=>x!==n.Case));n['Speed marks']=against(light(n.Case)?'black':'bone',n.Case);n['Marker dot']=against(light(n.Knob)?'black':'bone',n.Knob);change(n)};
+ n.Case=any(['slate','black','titan','bone','brown','forest','white']);n.Lid=any([n.Case,b]);n.Knob=any(p.filter(x=>x!==n.Case));n['Marker dot']=against(light(n.Knob)?'black':'bone',n.Knob);change(n)};
 $('undo').onclick=()=>{if(undo.length){redo.push(S);S=undo.pop();draw()}};$('redo').onclick=()=>{if(redo.length){undo.push(S);S=redo.pop();draw()}};
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});
 $('save').onclick=()=>{const n=$('name').value.trim()||'Design '+(saved.length+1),i=saved.findIndex(x=>x.n===n),v={n,s:{...S}};i<0?saved.push(v):saved[i]=v;store('cs-saved',saved);$('name').value='';list()};$('name').onkeydown=e=>{if(e.key==='Enter')$('save').click()};

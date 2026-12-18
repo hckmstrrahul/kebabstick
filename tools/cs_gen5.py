@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 from shapely import affinity
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 # ---- fits (mm) ----
-ROD = 3.0; ROD_FIT = 0.10          # bead hole = ROD + ROD_FIT (snug after FDM shrink)
+ROD = 3.0; ROD_FIT = 0.25          # bead hole = ROD + ROD_FIT. 3.10 needed a lot of force on the real rod (Dec 19); the 3MF parts were re-bored by tools/rebore.py, not rebuilt
 SH_D, SH_F = 5.0, 3.0; SH_FIT = 0.15   # 28BYJ-48 shaft diameter / across flats
 # ---- heights ----
 ZLID0, ZLID = 55.0, 60.0           # lid slab; motor face sits at ZLID0

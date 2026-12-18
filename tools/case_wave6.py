@@ -1,11 +1,11 @@
-"""Wave-rib stepper case with glue-on speed marks. usage: case_wave6.py OUT.3mf   (needs numpy, trimesh, shapely, manifold3d)
+"""Wave-rib stepper case, ribs on the front too (flat only round the knob and the light bar), snap-lock lid. usage: case_wave6.py OUT.3mf   (needs numpy, trimesh, shapely, manifold3d)
 Same insides as the reeded case in cs_gen5.py. Z=0 table, front = -Y. All parts single colour."""
 import sys, math, numpy as np, trimesh
 from shapely.geometry import box, Point, Polygon, LineString
 from shapely.ops import unary_union
 from shapely.affinity import translate
 from trimesh.creation import extrude_polygon, cylinder
-W, KZ, FT = 33.0, 36.0, 6.0; CAV = 29.6; HC, HL = 55.0, 60.0; RIB = 2.6
+W, KZ, FT = 33.0, 40.0, 6.0; CAV = 29.6; HC, HL = 65.0, 70.0; RIB = 2.6      # Dec 19: 10 mm taller, knob 4 mm higher
 N_RIBS, SWEEP = 36, 3.2
 U = lambda *a: trimesh.boolean.union(list(a), engine='manifold')
 D = lambda a, *b: trimesh.boolean.difference([a] + list(b), engine='manifold')
@@ -50,10 +50,14 @@ if Polygon(p).exterior.is_ccw is False: p = p[::-1]
 t = np.roll(p, -1, 0) - np.roll(p, 1, 0); t /= np.linalg.norm(t, axis=1)[:, None]; nrm = np.c_[t[:, 1], -t[:, 0]]
 k0 = np.argmin(abs(p[:, 0]) + (p[:, 1] < 0)*99); s = (np.arange(n) - k0)/n      # s = 0 at the middle of the back
 wt = np.clip((p[:, 1]+W-.2)/10, 0, 1); wt = wt*wt*(3-2*wt); side = np.sign(p[:, 0])*np.minimum(1, abs(p[:, 0])/14)
-zs = np.unique(np.r_[0, .4, .8, np.linspace(.8, HC, 60)]); V = []
+def amp(z):
+    """rib height 0..1 at height z: full on the sides and back; on the front it fades to flat over 4 mm round the knob and the light bar"""
+    x = p[:, 0]; dk = np.hypot(x, z-KZ) - 13.5; db = np.hypot(np.maximum(abs(x)-9.65, 0), z-11.85) - 6.35
+    m = np.clip(np.minimum(dk, db)/4, 0, 1); return wt + (1-wt)*m*m*(3-2*m)
+zs = np.unique(np.r_[0, .4, .8, np.linspace(.8, HC, 131)]); V = []
 for z in zs:
     u = z/HC; e = u*u*(3-2*u)
-    d = RIB*wt*abs(np.sin(math.pi*(N_RIBS*s + SWEEP*e*side)))**.8 - .4*max(0, 1-z/.8)
+    d = RIB*amp(z)*abs(np.sin(math.pi*(N_RIBS*s + SWEEP*e*side)))**.8 - .4*max(0, 1-z/.8)
     V.append(np.c_[p + nrm*d[:, None], np.full(n, z)])
 V = np.vstack(V + [[[0, 0, 0]], [[0, 0, HC]]]); F = []; R = len(zs); b, c = R*n, R*n+1
 for j in range(R-1):
@@ -62,32 +66,45 @@ for j in range(R-1):
 i = np.arange(n); q = (i+1) % n; F += [np.c_[np.full(n, b), q, i], np.c_[np.full(n, c), (R-1)*n+i, (R-1)*n+q]]
 shell = trimesh.Trimesh(V, np.vstack(F)); assert shell.is_watertight and shell.volume > 0
 
-# ---- speed marks: one arc with ticks, glued into a shallow groove ----
-pt = lambda deg, r: (r*math.sin(math.radians(deg)), KZ + r*math.cos(math.radians(deg)))
-arc = LineString([pt(a, 15.6) for a in np.linspace(-150, 150, 181)]).buffer(.6, cap_style=2)
-ticks = [LineString([pt(a, 15.6), pt(a, 18.2 if k % 5 == 0 else 17.4)]).buffer(.8 if k % 5 == 0 else .5, cap_style=2) for k, a in enumerate(np.linspace(-150, 150, 11))]
-marks = unary_union([arc] + ticks).buffer(0); GROOVE, MARK_T = .6, 1.4
+def side_prism(poly, y0, y1):
+    """polygon in (x, z) -> solid between y0 and y1"""
+    m = ex(poly, 0, y1-y0); v = m.vertices.copy(); m.vertices = np.c_[v[:, 0], y0 + v[:, 2], v[:, 1]]
+    if m.volume < 0: m.invert()
+    return m
 
 # ---- case ----
 cav = rr(-CAV, CAV, -CAV, CAV, 10.6).intersection(box(-40, -W+FT, 40, 40))
 FI = -W+2.8; FWD = 1.7; BX = -2.9; BZ = 4.9; XZ = 18.4; yi = CAV
-case = D(shell, ex(cav, 2.4, 60), bx([-19, FI, 2.4], [19, -W+FT+.5, 16.6]), *[bx([-19, FI+.4*(k+1), 16.5+.4*k], [19, -W+FT+.5, 17.0+.4*k]) for k in range(8)])
+case = D(shell, ex(cav, 2.4, HC+5), bx([-19, FI, 2.4], [19, -W+FT+.5, 16.6]), *[bx([-19, FI+.4*(k+1), 16.5+.4*k], [19, -W+FT+.5, 17.0+.4*k]) for k in range(8)])
 add = [bx([x, y-.01, 2], [x+4, y+4, BZ]) for x, y in ((BX-15.5, FI), (BX+11.5, FI), (BX-15.5, FI+31.2-FWD), (BX+11.5, FI+31.2-FWD))]
 add += [bx([x, FI+24-FWD, 2], [x+1.6, FI+35.4-FWD, BZ+2.4]) for x in (BX-17.35, BX+15.75)] + [bx([BX-15.5, FI+35.4-FWD, 2], [BX-9.5, FI+37-FWD, BZ+2.4])]
 add += [bx([-5.5, yi-23, 2], [5.5, yi+.5, XZ]), bx([-5.5, yi-23.2, 2], [5.5, yi-21.2, XZ+2])]
-case = U(case, *add); Y0 = -W-1
+# potentiometer: two raised pads inside the front wall. The pot body rests on them, 7 mm behind the front face, so 8 mm of its 15 mm shaft
+# comes out (0.7 mm between knob and case) and the thread ends 0.5 mm inside. The nut still goes on from the front, in the round recess.
+PAD = 1.0; add += [bx([-9, -W+FT-.01, KZ+sd*4.6], [9, -W+FT+PAD, KZ+sd*9.5]) if sd > 0 else bx([-9, -W+FT-.01, KZ-9.5], [9, -W+FT+PAD, KZ-4.6]) for sd in (1, -1)]
+case = U(case, *add); Y0 = -W-4
 cut = [bx([BX-15.9, FI-FWD-.05, BZ-.2], [BX+15.9, FI+.5, BZ+1.9]), bx([-9.7, FI-FWD-.05, BZ+1.8], [9.7, FI+.5, 7.6]), front(pill(14, 7.5, 16.2), Y0, FI+.6), front(pill(15, 6.5, 17.2), Y0, -W+1.2),
-       cyl(9.2, [0, Y0, KZ], [0, -W+3.4, KZ]), cyl(3.65, [0, Y0, KZ], [0, -W+11, KZ]), front(marks.buffer(.15, join_style=2), Y0, -W+GROOVE)]
+       cyl(9.2, [0, Y0, KZ], [0, -W+3.4, KZ]), cyl(3.65, [0, Y0, KZ], [0, -W+11, KZ])]
 for x, z in ((7.8, 0), (-7.8, 0), (0, 7.8), (0, -7.8)):
-    a, b_ = (1.0, 1.8) if x else (1.8, 1.0); cut.append(bx([x-a, -W+3, KZ+z-b_], [x+a, -W+FT+1, KZ+z+b_]))
+    a, b_ = (1.0, 1.8) if x else (1.8, 1.0); cut.append(bx([x-a, -W+3, KZ+z-b_], [x+a, -W+FT+PAD+.5, KZ+z+b_]))
 cut += [bx([-7, yi-14, 12], [7, yi-10, 14.5]), bx([-5, yi-1, XZ+.6], [5, W+4, XZ+5.2]), bx([-7, yi+1.5, XZ-1.4], [7, W+4, XZ+7.2])]
-cut += [bx([-11+5*k, yi-2, 34], [-9+5*k, W+4, 48]) for k in range(5)]
+cut += [bx([-11+5*k, yi-2, 40], [-9+5*k, W+4, 58]) for k in range(5)]
+# lid lock: a pocket in each side wall for the hook on the lid's spring tab
+LKY, LX = 5.0, CAV-.2
+cut += [side_prism(Polygon([(sd*(CAV-.1), HC-12.8), (sd*(CAV+1.0), HC-12.8), (sd*(CAV+1.0), HC-11.4), (sd*CAV, HC-10.4), (sd*(CAV-.1), HC-10.4)]), -LKY-.7, LKY+.7) for sd in (1, -1)]
 case = D(case, *cut)
 
 # ---- lid ----
-lo = base.buffer(RIB, quad_segs=24).intersection(box(-50, -W, 50, 50)); steps = 7
+lo = base.buffer(RIB, quad_segs=24); steps = 7
 lid = U(ex(lo, HC, HL-1.4), *[ex(lo.buffer(-.2*(k+1)), HL-1.4+.2*k-.01, HL-1.4+.2*(k+1)) for k in range(steps)])
-lip = cav.buffer(-.2); lid = U(lid, ex(lip.difference(lip.buffer(-1.6)), HC-4, HC+.5))
+lip = cav.buffer(-.2); gaps = unary_union([box(sd*26 if sd > 0 else -31, -LKY-1.2, 31 if sd > 0 else -26, LKY+1.2) for sd in (1, -1)])
+lid = U(lid, *[ex(g, HC-4, HC+.5) for g in lip.difference(lip.buffer(-1.6)).difference(gaps).geoms])
+# spring tabs, one each side: 1.2 mm thick, 14 mm long, with a 0.8 mm hook that clicks into the pocket in the case wall (0.6 mm of bite); pull the lid up firmly to open
+def tab(sd):
+    xo, xi, z0 = LX, LX-1.2, HC-14
+    P = [(xo, HC+.3), (xi-1.5, HC+.3), (xi-1.5, HC), (xi, HC-1.5), (xi, z0+.5), (xi+.4, z0), (xo, z0), (xo, HC-12.8), (xo+.8, HC-11.7), (xo+.8, HC-11.2), (xo, HC-10.4)]
+    return side_prism(Polygon([(sd*x, z) for x, z in P]), -LKY, LKY)
+lid = U(lid, tab(1), tab(-1))
 lid = D(lid, bx([-15, 18, HC-5], [15, 32, HC]), cyl(8.2, [0, 0, HC-1], [0, 0, HL+2]), *[threaded_hole(x, 8, HC) for x in (-17.5, 17.5)])
 
 # ---- light bar, as printed: front face on the bed, y = case height + 60, z = depth ----
@@ -114,19 +131,18 @@ def dot(x):
 screws = {}
 for k in range(6):
     m = screw(); m.apply_translation([80+9*k, 60, 0]); screws['Motor screw %d' % (k+1)] = m
-mk = ex(marks, 0, MARK_T); mk.apply_translation([140, 40, 0])          # symmetrical, either face can go outwards
 # ---- slide-on jacket, a full ring in two halves: the front (petal panel round the knob) slides on from the front, the back drops down from above;
 # they hook together in the middle of each side ----
-JT, JS, JH, DIP, LOW, RND, RH = 3.8, 4.2, 54.8, 2.0, 46.8, 1.3, 12.7      # stand-off from the case outline at the front / sides, top, rib depth inside, lower edge, edge rounding, knob hole
+JT, JS, JH, DIP, LOW, RND, RH = 3.8, 4.2, HC-.2, 2.0, KZ+10.8, 1.3, 12.7      # stand-off from the case outline at the front / sides, top, rib depth inside, lower edge, edge rounding, knob hole
 def ribs_at(z):
-    u = np.clip(z/HC, 0, 1); e = u*u*(3-2*u); return RIB*wt*abs(np.sin(math.pi*(N_RIBS*s + SWEEP*e*side)))**.8
+    u = np.clip(z/HC, 0, 1); e = u*u*(3-2*u); return RIB*amp(z)*abs(np.sin(math.pi*(N_RIBS*s + SWEEP*e*side)))**.8
 _rz = np.linspace(0, HC, 276); _raw = np.array([ribs_at(z) for z in _rz]); _zi = lambda z: int(round(np.clip(z, 0, HC)/HC*275))
 _env = np.maximum.accumulate(_raw[::-1], axis=0)[::-1]      # back half: every rib a point meets on its way down
 def _slide(d):
     """front half: every rib a point meets on its way back; the short arms may click .6 mm into the last grooves"""
     o = d.copy(); X = abs(p[:, 0])+abs(nrm[:, 0])*d
     for sd in (-1, 1):
-        i = np.where((np.sign(p[:, 0]) == sd) & (abs(nrm[:, 0]) > .3) & (p[:, 1] < 12))[0]; i = i[np.argsort(p[i, 1])]
+        i = np.where((np.sign(p[:, 0]) == sd) & (abs(nrm[:, 0]) > .15) & (p[:, 1] < 12))[0]; i = i[np.argsort(p[i, 1])]
         o[i] = np.maximum(d[i], (np.maximum.accumulate(X[i])-.6*np.clip((p[i, 1]+20)/22, 0, 1)**2-abs(p[i, 0]))/abs(nrm[i, 0]))
     return o
 def skin(d):
@@ -151,8 +167,8 @@ def petals(r, a, dip):
     for q in np.linspace(0, 2*math.pi, 960, endpoint=False):
         w = float(np.clip((27-abs(math.degrees(q)-180))/15, 0, 1)); k = r-a+a*abs(math.sin(8*q))-dip*w*w*(3-2*w); P.append((k*math.sin(q), KZ+k*math.cos(q)))
     return Polygon(P)
-hole = lambda r: Point(0, KZ).buffer(r, quad_segs=64); band = rr(-40, 40, LOW, 80, 6); XF = 19.2      # the case front is flat out to here
-bib = unary_union([hole(17.2).intersection(box(-30, 30, 30, 80)), band]).buffer(2.6, quad_segs=24).buffer(-2.6, quad_segs=24).union(petals(18.8, .8, .95)).buffer(.5, quad_segs=24).buffer(-.8, quad_segs=24).buffer(.3, quad_segs=24)
+hole = lambda r: Point(0, KZ).buffer(r, quad_segs=64); band = rr(-40, 40, LOW, 90, 6); XF = 19.2      # the case front is flat out to here
+bib = unary_union([hole(17.2).intersection(box(-30, KZ-6, 30, 90)), band]).buffer(2.6, quad_segs=24).buffer(-2.6, quad_segs=24).union(petals(18.8, .8, .95)).buffer(.5, quad_segs=24).buffer(-.8, quad_segs=24).buffer(.3, quad_segs=24)
 def rounded(poly, hr, y0, y1, r, rh):
     """outline in (x, z) with a round hole, as a solid whose front edges (y0) are rounded; every level uses the same evenly spaced points, so the surface is smooth"""
     from trimesh.creation import triangulate_polygon
@@ -178,23 +194,20 @@ _zz = np.linspace(JH-1.55, JH, 17); _top = Polygon([(-30, 0), (YF-.004, 0)]+[(YF
 _prof = extrude_polygon(_top, 2*XF, engine='earcut'); _prof.vertices = np.c_[_prof.vertices[:, 2]-XF, _prof.vertices[:, 0], _prof.vertices[:, 1]]; _prof.invert() if _prof.volume < 0 else 0
 bib_o = bib; bib = bib.difference(hole(RH))
 sheet = trimesh.boolean.intersection([rounded(bib_o, RH, YF, -W+1.5, RND, .6), _prof], engine='manifold')
-# groove filler, in the case colour: fills the old speed-mark groove flush; its raised arc fits a channel behind the ring and centres it on the knob
-karc = LineString([pt(a, 15.45) for a in np.linspace(-148, 148, 181)]).buffer(.45, cap_style=2)
-ringf = D(U(D(outer(LOW), bx([-XF+.01, -60, 0], [XF-.01, 0, 70])), sheet), inner(lambda z: _slide(_raw[_zi(z)])), front(karc.buffer(.1, join_style=2), -W-.62, -W+1))
-filler = U(ex(marks, 0, .56), ex(karc, .55, 1.04)); filler.apply_translation([180, 40, 0])
+ringf = D(U(D(outer(LOW), bx([-XF+.01, -60, 0], [XF-.01, 0, 90])), sheet), inner(lambda z: _slide(_raw[_zi(z)])))
 ringb = D(outer(LOW), inner(lambda z: _env[_zi(z)]))
 # hook joint, seen from the side: the back half has a tooth that drops into a slot in the front half; V-shaped slot sides stop either half springing outwards
-YJ, TW, PW, ZB, ZP = 0.0, 5.0, 4.0, 49.4, 52.0; XV = 32+(RIB+JS)/2+.1      # middle, tooth and post widths, slot floor, top of the post, middle of the wall
+YJ, TW, PW, ZB, ZP = 0.0, 5.0, 4.0, HC-5.6, HC-3.0; XV = 32+(RIB+JS)/2+.1      # middle, tooth and post widths, slot floor, top of the post, middle of the wall
 def joint(g):
     """the space that belongs to the back half, shrunk by g"""
-    o = [bx([-60, YJ+TW/2+PW+g, 0], [60, 60, 70])]
+    o = [bx([-60, YJ+TW/2+PW+g, 0], [60, 60, 90])]
     for sd in (-1, 1):
         a, b_ = YJ-TW/2+g, YJ+TW/2-g
-        o.append(ex(Polygon([(sd*28, a+.4), (sd*(XV-.6), a+.3), (sd*XV, a-.15), (sd*(XV+.6), a+.3), (sd*40, a+.4), (sd*40, b_-.4), (sd*(XV+.6), b_-.3), (sd*XV, b_+.15), (sd*(XV-.6), b_-.3), (sd*28, b_-.4)]), ZB+g, 70))
-        o.append(bx([min(sd*28, sd*40), YJ, ZP+g], [max(sd*28, sd*40), YJ+TW/2+PW+g+.5, 70]))
+        o.append(ex(Polygon([(sd*28, a+.4), (sd*(XV-.6), a+.3), (sd*XV, a-.15), (sd*(XV+.6), a+.3), (sd*40, a+.4), (sd*40, b_-.4), (sd*(XV+.6), b_-.3), (sd*XV, b_+.15), (sd*(XV-.6), b_-.3), (sd*28, b_-.4)]), ZB+g, 90))
+        o.append(bx([min(sd*28, sd*40), YJ, ZP+g], [max(sd*28, sd*40), YJ+TW/2+PW+g+.5, 90]))
     return U(*o)
 jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joint(.06)], engine='manifold')
-parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Speed marks': mk, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback, 'Groove filler': filler}
+parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback}
 
 def write3mf(path, parts):
     import zipfile

@@ -1,10 +1,10 @@
-"""Dog ears (thin peel-off pads) that hold the two jacket halves to the bed; they print upside down, so the bed is at z = 54.8.
+"""Dog ears (thin peel-off pads) that hold the two jacket halves to the bed; they print upside down, so the bed is at z = 64.8 (top of the 65 mm case).
 usage: jacket_ears.py OUT.3mf     (then pack3.py tools/specs/case_stepper_spec.json). The ears are extra parts of the jacket objects, print only."""
 import sys, trimesh
 from shapely.geometry import Point, box
 from shapely.ops import unary_union
 from mesh3mf import write3mf
-TOP, T = 54.8, .32                         # two layers: 0.2 + 0.12
+TOP, T = 64.8, .32                         # two layers: 0.2 + 0.12
 def pads(L, keep):
     out = []
     for x, y, r in L:

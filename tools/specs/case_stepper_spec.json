@@ -3,7 +3,7 @@
  "profiles": "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL",
  "source": "/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_wave_case_parts.3mf",
  "process": "0.20mm Standard @BBL X2D",
- "title": "Candlestick stepper case - wave ribs",
+ "title": "Kebabstick stepper case - wave ribs all round, snap-lock lid",
  "overrides": {
   "enable_support": "0",
   "brim_type": "no_brim",
@@ -35,10 +35,9 @@
  "plate_names": {
   "1": "Case + lid - Galaxy Green",
   "2": "Knobs + motor screws - Silver",
-  "3": "Speed marks + marker dots - Metallic Green",
+  "3": "Marker dots - Metallic Green",
   "4": "Light bar - Clear PETG",
-  "5": "Jacket - Metallic Gold",
-  "6": "Groove filler - Galaxy Green"
+  "5": "OPTIONAL jacket - Metallic Gold"
  },
  "objects": [
   {
@@ -219,19 +218,6 @@
    }
   },
   {
-   "name": "Speed marks",
-   "plate": 3,
-   "parts": [
-    {
-     "name": "Speed marks",
-     "match": [
-      "Speed marks"
-     ],
-     "extruder": 3
-    }
-   ]
-  },
-  {
    "name": "Marker dot",
    "plate": 3,
    "parts": [
@@ -381,22 +367,6 @@
      -1
     ]
    ]
-  },
-  {
-   "name": "Groove filler",
-   "plate": 6,
-   "parts": [
-    {
-     "name": "Groove filler",
-     "match": [
-      "Groove filler"
-     ],
-     "extruder": 1
-    }
-   ],
-   "settings": {
-    "layer_height": "0.12"
-   }
   }
  ],
  "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_stepper_case_X2D.3mf",
