@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <header><div class="top"><a href="./"><b>Kebabstick</b></a><nav><a href="guide.html">3D build guide</a><a class="x" href="wiring.html">Wiring</a><a class="x" href="builder.html">Colours</a><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></nav></div>
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
 <p class="by"><a href="https://x.com/shreyarao123">Shreya</a>’s idea. I designed and built it.<br>November to December 2026.</p>
-<dl><div><dt>Height</dt><dd>180 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 7 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
+<dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 7 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
 <div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
 <img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
@@ -59,12 +59,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Tools</th><td>Soldering iron, small saw and file for the rod, small flat screwdriver, flush cutters, fine sandpaper</td><td></td></tr></tbody></table>
 <p class="n">The links show matching parts, not always the exact ones used here. The potentiometer needs the most care: the Bourns one has a 6 mm shaft and a narrower 1 mm slot, so the printed knob would have to be adjusted to fit it.</p>
 
-<figure style="max-width:400px;margin-top:44px"><video style="display:block;width:100%;height:auto;border-radius:18px" src="media/kebabstick-turn.mp4" poster="media/kebabstick-turn.jpg" width="720" height="900" autoplay muted loop playsinline controls aria-label="3D recording of the model: the stack of beads turns on its pedestal above the green box, and the light bar glows."></video><figcaption>The 3D model, turning at 6 rpm.</figcaption></figure>
+<figure style="max-width:400px;margin-top:44px"><video style="display:block;width:100%;height:auto;border-radius:18px" src="media/kebabstick-turn.mp4?v=2" poster="media/kebabstick-turn.jpg?v=2" width="720" height="900" autoplay muted loop playsinline controls aria-label="3D recording of the model: the stack of beads turns on its pedestal above the green ribbed box."></video><figcaption>The 3D model of the current files, turning at 6 rpm.</figcaption></figure>
 
 <h2 id="mechanism">How the mechanism works</h2>
 <p>Turning the knob changes a voltage. The controller turns that into timed pulses, and the driver board passes them to the motor with enough power to move it. Gears inside the motor slow it down about 64 times, which gives a small motor the strength to turn the candle.</p>
 <figure class="w"><div class="sc">%flow%</div><figcaption>From your hand to the candle. At full speed the motor’s inner rotor spins at about 446 rpm, while the candle turns at 7.</figcaption></figure>
-<p>The motor hangs under the lid, held by two printed screws. Its shaft has two flat sides that lock into the pedestal, and the rod pushes 10 mm into the pedestal’s top. The beads fit snugly on the rod, so everything turns together. Only the tip is glued.</p>
+<p>The motor hangs under the lid, held by two printed screws. Its shaft has two flat sides that lock into the pedestal, and the rod pushes 10 mm into the pedestal’s top. The beads slide onto the rod and rest on each other, so the whole stack turns together. Only the tip is glued.</p>
 <figure class="w"><div class="sc">%section%</div><figcaption>A slice through the middle of the base, seen from the side. The front is on the left.</figcaption></figure>
 <p>The lights are the four LEDs already on the driver board. The board lies flat with its LEDs just behind a hollow, clear bar, and white paper inside the bar bounces the light forward.</p>
 <figure class="w"><div class="sc">%exploded%</div><figcaption>The same parts pulled apart. Turn it around yourself in the <a href="guide.html">3D build guide</a>.</figcaption></figure>
@@ -75,23 +75,23 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Beads</th><td>49</td><td>6.8 to 34 wide</td><td>The candle: 8 body, 16 volume halves, 8 indicators, 10 spacers, 7 wick shapes</td></tr>
 <tr><th>Pedestal</th><td>1</td><td>40 × 19.4</td><td>Joins the motor shaft to the rod</td></tr>
 <tr><th>Cover rings</th><td>2</td><td>39.4 and 34.7 wide</td><td>Hide the pedestal’s rough steps</td></tr>
-<tr><th>Case</th><td>1</td><td>69.2 × 67.6 × 55</td><td>Holds the electronics; wavy ribs on three sides</td></tr>
-<tr><th>Lid</th><td>1</td><td>69.2 × 67.6 × 9</td><td>Push fit, carries the motor</td></tr>
-<tr><th>Jacket</th><td>2</td><td>72.4 wide, 36.4 tall</td><td>Two halves that hook round the case and frame the knob</td></tr>
-<tr><th>Groove filler</th><td>1</td><td>34.8 × 34.4 × 1</td><td>Sits behind the jacket and centres it on the knob</td></tr>
+<tr><th>Case</th><td>1</td><td>69.2 × 70.2 × 65</td><td>Holds the electronics; wavy ribs all round, flat only at the knob and light bar</td></tr>
+<tr><th>Lid</th><td>1</td><td>69.2 × 70.2 × 5</td><td>Carries the motor; a spring tab on each side clicks into the case</td></tr>
+<tr><th>Jacket (optional)</th><td>2</td><td>72.4 wide, 42.4 tall</td><td>Two halves that hook round the case and frame the knob</td></tr>
 <tr><th>Knob</th><td>1</td><td>24 × 10.5</td><td>An inner bar drops into the shaft’s slot, so it can’t slip</td></tr>
 <tr><th>Marker dot</th><td>1</td><td>3.2 × 1</td><td>Shows where the knob points</td></tr>
 <tr><th>Motor screws</th><td>2</td><td>5.6 × 6.8</td><td>Fix the motor to threads printed in the lid</td></tr>
 <tr><th>Light bar</th><td>1</td><td>29.7 × 10.4 × 10.4</td><td>Hollow, clear, with a 0.8 mm front</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr></tbody></table>
-<p>Three fits matter most: 3.10 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
+<p>Three fits matter most: 3.25 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
 <figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and our two names below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
-<p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 7½ hours and 102 g of filament, going by Bambu Studio’s estimates. The front half of the jacket uses finer 0.12 mm layers.</p>
+<p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 6½ hours and 102 g of filament, going by Bambu Studio’s estimates. The optional jacket adds about 1½ hours and 10 g.</p>
 <table class="pr"><thead><tr><th>File</th><th>Plates</th><th>Layers</th><th>Infill</th><th>Time</th><th>Filament</th></tr></thead><tbody>
-<tr><th>Beads</th><td>7</td><td>0.12 mm</td><td>20%</td><td>3 h 10 min</td><td>28 g</td></tr>
-<tr><th>Case</th><td>6</td><td>0.20 mm</td><td>15%</td><td>4 h 3 min</td><td>72 g</td></tr>
+<tr><th>Beads</th><td>7</td><td>0.12 mm</td><td>20%</td><td>3 h 8 min</td><td>28 g</td></tr>
+<tr><th>Case</th><td>4</td><td>0.20 mm</td><td>15%</td><td>3 h 15 min</td><td>73 g</td></tr>
+<tr><th>Jacket (optional)</th><td>1</td><td>0.20 mm</td><td>15%</td><td>1 h 29 min</td><td>10 g</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
@@ -114,13 +114,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <div class="code"><div><code>candlestick_stepper.ino</code><button id="cp">Copy code</button></div><pre tabindex="0"><code id="src">%code%</code></pre></div>
 
 <h2 id="assembly">Put it together</h2>
-<ol class="st"><li>Solder wires to the knob part, push it through the front wall and tighten its nut.</li>
+<ol class="st"><li>Solder wires to the knob part, push it through the front wall until it rests on the two pads, and tighten its nut.</li>
 <li>Slide the driver board into its slot, with the LEDs at the front.</li>
 <li>Tape white paper inside the light bar and push the bar into the window.</li>
 <li>Stick the controller on its platform, with USB-C facing the back.</li>
 <li>Fix the motor under the lid with two printed screws, just until snug.</li>
 <li>Connect the wires, upload the code and test everything before closing.</li>
-<li>Fit the jacket, close the lid and push on the knob. Stick on its marker dot last, so it lines up.</li>
+<li>Press the lid down until both sides click, and push on the knob. Stick on its marker dot last, so it lines up.</li>
 <li>Glue the cover rings to the pedestal, press it onto the motor shaft and add the rod.</li>
 <li>Thread the beads from the bottom up, then glue on the tip.</li></ol>
 <p>The <a href="guide.html">3D build guide</a> shows every step, with each part moving into place.</p>
@@ -133,13 +133,21 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <figure class="m"><div class="ch" id="c2"></div><figcaption>Recorded from the board, with the knob at full. After about 50 seconds the knob lost contact, and its drifting signal read as a lower setting.</figcaption></figure>
 <p>Now the code checks the contact 100 times a second. It pulls the pin gently down, then up. A connected knob barely moves, but a loose one swings all the way. If it is loose, the motor keeps its last speed.</p>
 <p>This check is <code>knobLoose()</code> in the code above.</p>
+<h3>Fixes after the first build</h3>
+<p>The photo at the top is the first print. Putting it together showed four problems. The files now have the fixes, but I have not printed this version yet.</p>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
+<tr><th>Beads needed a hard push onto the rod</th><td>Holes widened from 3.10 to 3.25 mm</td></tr>
+<tr><th>The knob’s thread stuck out of the front</th><td>Two small pads inside the wall hold the knob part 7 mm back, so only 8 mm of shaft comes out</td></tr>
+<tr><th>The lid only pushed in</th><td>A spring tab on each side clicks into the case wall; pull up firmly to open</td></tr>
+<tr><th>The inside was cramped</th><td>Case made 10 mm taller</td></tr></tbody></table>
+<p>The ribs now run across the front as well, and the speed scale round the knob is gone. The gold jacket in the photo became an <a href="jacket.html">optional extra</a>.</p>
 <div class="two"><div><h3>Rough steps on the pedestal</h3><p>It prints upside down, so two flat steps (red) came out rough. Two glued rings (blue) with flat bottoms hide them.</p><figure>%rings%</figure></div>
-<div><h3>A part that kept falling over</h3><p>The jacket’s front half stands on a strip only 1 to 3 mm wide. Seven thin peel-off pads (blue) now hold it to the bed.</p><figure>%ears%</figure></div></div>
+<div><h3>A part that kept falling over</h3><p>The optional jacket’s front half stands on a strip only 1 to 3 mm wide. Seven thin peel-off pads (blue) now hold it to the bed.</p><figure>%ears%</figure></div></div>
 
 <h2 id="files">The files</h2>
 <p>The print files are Bambu Studio projects, already arranged one colour to a plate. Everything else is in the <a href="https://github.com/hckmstrrahul/kebabstick">GitHub repository</a>.</p>
-<div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 10.3 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
-<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid, knob and jacket</b><span>6 plates, 3.0 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
+<div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 3.0 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
+<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>5 plates (one optional), 4.8 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf"><b>Nameplate</b><span>1 plate, 0.1 MB</span><code>Candlestick_nameplate_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>
