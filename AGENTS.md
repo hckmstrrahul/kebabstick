@@ -8,7 +8,7 @@ A 190 mm desk sculpture of one candlestick from a stock chart: 49 printed beads 
 
 - Idea: [Shreya (@shreyarao123)](https://x.com/shreyarao123), from her [interactive candlestick](https://candlestick-art-1.vercel.app/option-4.html).
 - Designed and built by [@hckmstrrahul](https://github.com/hckmstrrahul), November to December 2026.
-- No licence has been chosen yet. Ask the owner before reusing files.
+- Licence: [CC BY-NC 4.0](LICENSE). Copy, print, build, change and share with credit; no commercial use and no selling of files, prints or built units without written permission. `docs/vendor/` (three.js, MIT) and `tools/x2d_template/` (Bambu Studio settings) keep their own terms.
 
 ## 2. Where things are
 

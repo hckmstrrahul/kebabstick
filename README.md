@@ -122,6 +122,7 @@ tools/                Python scripts that generate the case, jacket, rings and n
   article/            template and build script for the article
   specs/              plate layouts and filaments for each print file
 AGENTS.md             project context for AI agents and contributors
+LICENSE               CC BY-NC 4.0: credit required, no commercial use
 README.md
 vercel.json
 ```
@@ -186,6 +187,14 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy. So far the firmware uses W
 | Code space | With Wi-Fi included, the firmware fills 92% of the board's flash. Wireless updates need room for a second copy, so they would need a different partition layout. |
 | One radio | Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight. |
 | Free pins | Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care. |
+
+## License
+
+[CC BY-NC 4.0](LICENSE). You may copy, print, build, change and share Kebabstick, as long as you give credit and do not use it commercially. Selling the files, prints or built units is not allowed without written permission.
+
+Credit it as: "Kebabstick by [hckmstrrahul](https://github.com/hckmstrrahul/kebabstick), from an idea by [Shreya](https://x.com/shreyarao123). CC BY-NC 4.0."
+
+The three.js files in `docs/vendor/` (MIT) and the Bambu Studio settings in `tools/x2d_template/` keep their own terms.
 
 ## Credits
 

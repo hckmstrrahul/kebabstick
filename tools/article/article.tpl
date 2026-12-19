@@ -194,6 +194,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <div><h3>A part that kept falling over</h3><p>The optional jacket’s front half stands on a strip only 1 to 3 mm wide. Seven thin peel-off pads (blue) now hold it to the bed.</p><figure>%ears%</figure></div></div>
 
 <h2 id="files">The files</h2>
+<p>You are free to copy, print, build and change all of this, as long as you credit it and do not sell it or use it commercially (<a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">CC BY-NC 4.0</a>).</p>
 <p>The print files are Bambu Studio projects, already arranged one colour to a plate. Everything else is in the <a href="https://github.com/hckmstrrahul/kebabstick">GitHub repository</a>.</p>
 <div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 3.0 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>7 plates (three optional), 6.0 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
@@ -234,7 +235,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>One radio</th><td>Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight.</td></tr>
 <tr><th>Free pins</th><td>Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care.</td></tr></tbody></table>
 </main>
-<footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a></span></div></footer>
+<footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a> · <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">CC BY-NC 4.0</a></span></div></footer>
 <script>
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
 document.getElementById('cp').onclick=async e=>{const b=e.target,s=document.getElementById('src');try{await navigator.clipboard.writeText(s.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(s);b.textContent='Selected, press Cmd+C'}setTimeout(()=>b.textContent='Copy code',2500)};
