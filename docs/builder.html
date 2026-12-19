@@ -68,7 +68,7 @@ function draw(){
  const same=discs.filter(d=>S[`Flow ${d} buy`]===S[`Flow ${d} sell`]).length;if(same)w.push(`${same} volume ${same>1?'discs have':'disc has'} the same colour on both halves.`);
  $('warn').innerHTML=`<p style="border:0;padding:0">Beads need ${bc} ${bc>1?'plates':'plate'}, one colour each.</p>`+w.map(x=>`<p>${x}</p>`).join('');
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;if(!$('out').hidden)$('out').value=text();store('cs-now',S)}
-const text=()=>'Candlestick colours\n'+usedBy(NAMES).map(([f])=>`${F[f][0]} (${F[f][1]}): ${NAMES.filter(n=>S[n]===f).join(', ')}`).join('\n')+'\nLight bar: Clear PETG';
+const text=()=>'Kebabstick colours\n'+usedBy(NAMES).map(([f])=>`${F[f][0]} (${F[f][1]}): ${NAMES.filter(n=>S[n]===f).join(', ')}`).join('\n')+'\nLight bar: Clear PETG';
 function list(){$('saved').replaceChildren(...saved.map((x,i)=>{const d=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');a.textContent=x.n;a.onclick=()=>change({...x.s});b.textContent='Delete';b.setAttribute('aria-label','Delete '+x.n);b.onclick=()=>{saved.splice(i,1);store('cs-saved',saved);list()};d.append(a,b);return d}))}
 // controls
 $('pal').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n={...S};picked().forEach(p=>n[p]=b.dataset.f);change(n)};

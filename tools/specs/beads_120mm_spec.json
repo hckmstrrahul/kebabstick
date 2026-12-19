@@ -1,7 +1,7 @@
 {
- "template": "/Users/rcb/Documents/dev-personal/kebabstick/tools/x2d_template",
+ "template": "tools/x2d_template",
  "profiles": "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL",
- "source": "/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_120mm_beads_parts.3mf",
+ "source": "models/source/Candlestick_120mm_beads_parts.3mf",
  "process": "0.12mm High Quality @BBL X2D",
  "title": "Candlestick beads 120 mm, 3 mm rod",
  "overrides": {
@@ -972,8 +972,8 @@
    }
   }
  ],
- "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_120mm_beads_X2D.3mf",
+ "out": "print/Candlestick_120mm_beads_X2D.3mf",
  "extra_sources": [
-  "/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_pedestal_rings_parts.3mf"
+  "models/source/Candlestick_pedestal_rings_parts.3mf"
  ]
 }

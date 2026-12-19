@@ -22,4 +22,4 @@ add(U(cy(8.5,[0,-26.9,36],[0,-18,36]),bx([-19,-25.5,29],[-7,-24,43])),'pot__body
 add(cylinder(5.8,segment=[[0,-31.6,36],[0,-29.65,36]],sections=6),'nut__nut','#AEB6BD',.8,.3)
 add(D(cy(16,[0,-47,36],[0,-34,36]),cy(3.05,[0,-42.1,36],[0,-33,36]),trimesh.creation.icosphere(subdivisions=3,radius=7).apply_translation([0,-52,45])),'knob__knob','#26282B',.6,.42)
 add(cy(1.5,[0,0,66.45],[0,0,66.45+P['rod_len']]),'rod__rod','#D8A94A',.8,.25)
-sc.export('/Users/rcb/Documents/dev-personal/kebabstick/docs/model.glb');json.dump(P,open('/Users/rcb/Documents/dev-personal/kebabstick/docs/parts.json','w'))
+sc.export('docs/model.glb');json.dump(P,open('docs/parts.json','w'))

@@ -1,7 +1,7 @@
 {
- "template": "/Users/rcb/Documents/dev-personal/kebabstick/tools/x2d_template",
+ "template": "tools/x2d_template",
  "profiles": "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL",
- "source": "/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_nameplate_parts.3mf",
+ "source": "models/source/Candlestick_nameplate_parts.3mf",
  "process": "0.08mm High Quality @BBL X2D",
  "title": "Candlestick nameplate 32 mm",
  "overrides": {
@@ -94,5 +94,5 @@
    ]
   }
  ],
- "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_nameplate_X2D.3mf"
+ "out": "print/Candlestick_nameplate_X2D.3mf"
 }

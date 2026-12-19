@@ -47,4 +47,6 @@ def kn(v):
 put('Knob 5.5 mm', 'knob__knob', SILVER, kn); put('Marker dot', 'knob__pointer', MGREEN, lambda v: (lambda x, z: np.c_[x, KF-v[:, 2], z+K])(*rot(v[:, 0]-80, v[:, 1]-40+7.6)))
 for k, x in enumerate((-17.5, 17.5)): put('Motor screw 1', 'screws__%d' % k, SILVER, lambda v, x=x: np.c_[v[:, 0]-80+x, v[:, 1]-60+8, v[:, 2]-2+HC-.8])
 add(cy(1.5, [0, 0, HC+11.45], [0, 0, HC+11.45+P['rod_len']]), 'rod__rod', '#D8A94A', .8, .25)
+# optional legend base: the case stands on its raised text, 2.08 mm above the tray's underside. Only the build guide shows it.
+for n, node, c in (('Legend base', 'legend__tray', GALAXY), ('Legend text', 'legend__text', SILVER)): put(n, node, c, lambda v: np.c_[v[:, 0], v[:, 1]+130, v[:, 2]-2.08])
 sc.export('docs/model.glb'); json.dump(P, open('docs/parts.json', 'w')); print('beads lifted by', dz, 'nodes', len(sc.graph.nodes_geometry))

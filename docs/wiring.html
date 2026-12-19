@@ -24,10 +24,10 @@ text{fill:#fff;font-size:14px;font-family:inherit}.cap{fill:var(--ink);font-size
 <g id="wires"></g><g id="pads"></g><g id="leds"></g></svg></div>
 <div class="sim"><label for="k">Try the knob</label><input id="k" type="range" min="0" max="100" value="0"><output id="o"></output></div></div>
 <aside><h1>Wiring diagram</h1><p class="sub">Click a wire in the diagram or the list. Tick each one off as you connect it. <a href="guide.html">Back to the build guide</a></p>
-<p><b>Unplug USB before you start,</b> and disconnect the SG90 servo.</p>
+<p><b>Unplug USB before you start.</b></p>
 <ol id="l"></ol><div class="nav"><button id="p">Back</button><button id="n">Next wire</button><button id="r">Clear ticks</button></div><p id="prog" style="margin-top:10px"></p>
 <h2>Before you plug in USB</h2><ul><li>Follow the labels printed on your boards. The driver's pins are rearranged here to keep the wires readable.</li><li>If the driver has a small jumper cap beside + and −, leave it on.</li><li>Push the motor's white plug into the white socket. It only fits one way.</li><li>Use a USB charger or port rated for at least 1 A.</li></ul>
-<h2>About the knob preview</h2><p>It follows the same speed and light rules as the stepper code. The real motor has been run with that code; the lights have not been checked yet.</p></aside></div>
+<h2>About the knob preview</h2><p>It follows the same speed and light rules as the code for knob mode, 1 to 8 rpm, and matches the built candle. Stock mode needs no extra wires: it uses the board’s own Wi-Fi. <a href="./#stock">How stock mode works</a>.</p></aside></div>
 <script>
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',W=[
 ['Driver +','5V','#d8342c','M600 200H715V240H760','Powers the motor from USB, through the XIAO.','Never use 3V3 here. The motor needs 5 V.',[[600,200],[760,240]]],

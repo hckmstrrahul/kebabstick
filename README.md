@@ -121,9 +121,14 @@ print/                print-ready Bambu Studio projects (X2D profiles)
 tools/                Python scripts that generate the case, jacket, rings and nameplate
   article/            template and build script for the article
   specs/              plate layouts and filaments for each print file
+AGENTS.md             project context for AI agents and contributors
 README.md
 vercel.json
 ```
+
+## For AI Agents and Contributors
+
+[`AGENTS.md`](AGENTS.md) holds the full project context in one place: where the firmware and every file live, the wiring, how stock mode works, how each print file and web page is generated, and what is and is not tested. Point your coding agent at it first.
 
 ## Documentation
 
@@ -133,6 +138,7 @@ vercel.json
 | [3D build guide](https://kebabstick.vercel.app/guide) | Step-by-step assembly on a model you can turn |
 | [Wiring diagram](https://kebabstick.vercel.app/wiring) | Every wire, clickable |
 | [Colour builder](https://kebabstick.vercel.app/builder) | Try filament colours on the model |
+| [Project context](AGENTS.md) | Everything an agent or new contributor needs: files, firmware, pipelines, test status |
 | [Motor code](firmware/candlestick_stepper/candlestick_stepper.ino) | One Arduino sketch, with the settings at the top |
 | [Original artwork](https://candlestick-art-1.vercel.app/option-4.html) | The interactive candlestick by [Shreya](https://x.com/shreyarao123) |
 

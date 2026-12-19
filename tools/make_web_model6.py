@@ -1,6 +1,6 @@
 import sys,json,numpy as np,trimesh;sys.argv=['x'];src=open('check.py').read().split("B=load(")[0];exec(src)
 from trimesh.creation import cylinder,box
-B=load('g/web_beads.3mf');C=load('/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_wave_case_parts.3mf');P=json.load(open('g/parts.json'))
+B=load('g/web_beads.3mf');C=load('models/source/Candlestick_wave_case_parts.3mf');P=json.load(open('g/parts.json'))
 sc=trimesh.Scene();col={p['name']:p['colour'] for p in P['parts']};col.update({'Case':'#66717A','Lid':'#66717A'})
 def add(m,n,c,metal=0.0,rough=.6):
     rgb=[int(c[i:i+2],16) for i in (1,3,5)];m=m.copy();m.visual=trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(name=c,baseColorFactor=rgb+[255],metallicFactor=metal,roughnessFactor=rough));sc.add_geometry(m,node_name=n,geom_name=n)
@@ -32,4 +32,4 @@ put('Knob 5.5 mm','knob__knob','#F47A20',kn(80,0,-45.2));put('Marker dot','knob_
 for k,x in enumerate((-17.5,17.5)): put('Motor screw 1','screws__%d'%k,'#F47A20',lambda v,x=x:np.c_[v[:,0]-80+x,v[:,1]-60+8,v[:,2]-2+54.2])
 put('Speed marks','marks__marks','#EFE9DB',lambda v:np.c_[v[:,0]-140,-32.4-v[:,2],v[:,1]-40+0])
 add(cy(1.5,[0,0,66.45],[0,0,66.45+P['rod_len']]),'rod__rod','#D8A94A',.8,.25)
-sc.export('/Users/rcb/Documents/dev-personal/kebabstick/docs/model.glb');json.dump(P,open('/Users/rcb/Documents/dev-personal/kebabstick/docs/parts.json','w'))
+sc.export('docs/model.glb');json.dump(P,open('docs/parts.json','w'))

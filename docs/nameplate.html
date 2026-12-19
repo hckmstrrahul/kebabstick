@@ -12,7 +12,7 @@ aside{overflow:auto;padding:22px 26px 36px;border-left:1px solid var(--line)}h1{
 @media(max-width:1000px){body{display:block;height:auto}#stage{height:50vh;position:sticky;top:0;z-index:1}aside{border:0}}@media(max-width:560px){#opts{grid-template-columns:1fr}}
 </style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
 <body><div id="stage"><div id="views"><button data-v="side">Side</button><button data-v="angle">Angle</button><button data-v="close">Close up</button></div><p id="cap"></p></div>
-<aside><h1>Nameplate options</h1><p class="sub">Galaxy Green plate with raised Silver lettering and outline. Same badge with four vintage fonts, shown on the left side with the knob facing you. Click one to see it at true size. <a href="./">Build guide</a></p><div id="opts"></div></aside>
+<aside><h1>Nameplate options</h1><p class="sub">Printed in one colour, Bronze, with raised lettering and outline. The built one uses font B, Baskerville. Same badge with four vintage fonts, shown on the left side with the knob facing you. Click one to see it at true size. <a href="guide.html">Build guide</a></p><div id="opts"></div></aside>
 <script type="module">
 import * as THREE from 'three';import{GLTFLoader}from'./vendor/GLTFLoader.js';import{OrbitControls}from'./vendor/OrbitControls.js';import{toCreasedNormals}from'./vendor/BufferGeometryUtils.js';
 const $=i=>document.getElementById(i),J=u=>fetch(u,{cache:'no-store'}).then(x=>x.json()),[N,T,gltf,info]=await Promise.all([J('nameplates.json'),J('themes.json'),new GLTFLoader().loadAsync('model.glb?v='+Date.now()),J('parts.json')]);
