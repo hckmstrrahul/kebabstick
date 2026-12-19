@@ -229,7 +229,7 @@ jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joi
 # ---- optional legend base (Dec 20, user's request): a flat tray the case stands in. A low rim follows the ribs so the case drops into place;
 # the floor under the case carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it.
 LEGEND = [('KNOB', 1), ('TURN = SPEED', 0), ('HOLD AT 0 FOR 5 S = STOCK MODE', 0),
-          ('SIGNAL', 1), ('1 TWITCH = STOCK MODE ON', 0), ('1 SHAKE = NO WI-FI', 0), ('2 SHAKES = MARKET SHUT', 0),
+          ('SIGNAL', 1), ('1 TWITCH + 3 FLICKERS = STOCK ON', 0), ('1 SHAKE + 2 BLINKS = NO WI-FI', 0), ('2 SHAKES + SWEEP = MARKET SHUT', 0),
           ('STOCK PRICE', 1), ('UP = MOTOR CLOCKWISE', 0), ('DOWN = MOTOR ANTICLOCKWISE', 0), ('BIG MOVE = FASTER', 0)]
 PREVIEW = {}
 ART = [('knob', 'SPEED', 0), ('zero', '0 FOR 5 S = STOCK', 0), ('go', 'STOCK MODE ON', 1), ('shake', 'NO WI-FI', 0), ('shake2', 'MARKET SHUT', 0),
@@ -272,14 +272,17 @@ def legend_base(x0, y0, flat_front=False, art=False):
             y -= GAP if gap else 0
             out += [translate(icon(kind), -21.5, y), translate(sc(word(t), k, k, origin=(0, 0)), -13, y - 1.8)]; y -= PITCH
         rows = []
-    CAP, PITCH, WIDE, GAP = 3.6, 4.95, 55.0, 2.2      # GAP = extra space above the second and third headings
+    CAP, PITCH, WIDE, GAP, BOLD = 3.6, 4.8, 55.6, 2.2, .07      # BOLD = every stroke thickened by twice this, so thin strokes get two full passes of a 0.4 mm nozzle      # GAP = extra space above the second and third headings
     k = min(CAP/capH, WIDE/max([g.bounds[2] for g, _ in rows] + [1])); out = out if art else []; top = (PITCH*(len(rows)-1) + GAP*(sum(h for _, h in rows)-1))/2 - .5 - CAP/2; y = top + GAP
     for i, (g, head) in enumerate(rows):
         y -= GAP if head else 0
         g = translate(sc(g, k, k, origin=(0, 0)), -WIDE/2, y); out.append(g)
         if head: out.append(box(g.bounds[2]+1.6, y + 1.0, WIDE/2, y + 1.6))      # a rule from the heading to the right edge
         y -= PITCH
-    text = unary_union(out)
+    thin = unary_union(out); text = thin.buffer(BOLD, quad_segs=4)
+    holes = lambda g: sum(len(q.interiors) for q in (g.geoms if hasattr(g, 'geoms') else [g]))
+    assert holes(text) == holes(thin), 'bold closed up a letter'
+    print('legend: cap height %.2f mm, letters %d -> %d pieces' % (capH*k, len(thin.geoms), len(text.geoms)))
     foot = Polygon(p + nrm*(RIB*(wt if flat_front else amp(.8))*abs(np.sin(math.pi*N_RIBS*s))**.8)[:, None]).buffer(.35, quad_segs=8)                  # the case outline just above its bottom edge, plus clearance
     assert text.within(Polygon(p).buffer(-.8)), 'legend text too close to the rim'
     PREVIEW[(flat_front, art)] = text
