@@ -228,10 +228,32 @@ def joint(g):
 jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joint(.06)], engine='manifold')
 # ---- optional legend base (Dec 20, user's request): a flat tray the case stands in. A low rim follows the ribs so the case drops into place;
 # the floor under the case carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it.
-LEGEND = [('KNOB', 1), ('TURN = SPEED, 1 TO 7 RPM', 0), ('ZERO FOR 5 S = ASK FOR STOCK', 0),
-          ('ANSWER', 1), ('1 TWITCH, 3 FLASHES = LIVE', 0), ('1 BACK AND FORTH = NO WI-FI', 0), ('2 BACK AND FORTH = NO PRICE', 0),
-          ('STOCK MODE', 1), ('UP = USUAL WAY, DOWN = REVERSE', 0), ('BIG MOVE = FAST', 0), ('KNOB UP = MANUAL AGAIN', 0)]
-def legend_base(x0, y0, flat_front=False):
+LEGEND = [('KNOB', 1), ('TURN = SPEED', 0), ('HOLD AT 0 FOR 5 S = STOCK', 0),
+          ('SIGNAL', 1), ('1 TWITCH = STOCK MODE ON', 0), ('1 SHAKE = NO WI-FI', 0), ('2 SHAKES = MARKET SHUT', 0),
+          ('STOCK PRICE', 1), ('UP = CLOCKWISE', 0), ('DOWN = ANTICLOCKWISE', 0), ('BIG MOVE = FASTER', 0)]
+PREVIEW = {}
+ART = [('knob', 'SPEED', 0), ('zero', '0 FOR 5 S = STOCK', 0), ('go', 'STOCK MODE ON', 1), ('shake', 'NO WI-FI', 0), ('shake2', 'MARKET SHUT', 0),
+       ('cw', 'PRICE UP', 1), ('ccw', 'PRICE DOWN', 0), ('fast', 'BIG MOVE = FASTER', 0)]      # line-art option: picture, words, new group
+def icon(kind):
+    """0.8 mm line drawings, about 11 x 5 mm, centred on (0, 0)"""
+    ln = lambda pts, w=.8: LineString(pts).buffer(w/2, quad_segs=8)
+    def head(tip, ang, sz=1.9):
+        a = math.radians(ang); f = lambda d, r: (tip[0]+r*math.cos(a+math.radians(d)), tip[1]+r*math.sin(a+math.radians(d)))
+        return Polygon([f(0, sz*.55), f(140, sz), f(-140, sz)])
+    def arc(c, r, a0, a1):
+        pts = [(c[0]+r*math.cos(math.radians(a)), c[1]+r*math.sin(math.radians(a))) for a in np.linspace(a0, a1, 40)]
+        return unary_union([ln(pts), head(pts[-1], a1 + (90 if a1 > a0 else -90), 2.1)])
+    ring = lambda c, r: Point(c).buffer(r, quad_segs=24).difference(Point(c).buffer(r-.8, quad_segs=24))
+    arrow = lambda x0, x1, y, both=False: unary_union([ln([(x0+(1 if both else 0), y), (x1-1, y)]), head((x1, y), 0)] + ([head((x0, y), 180)] if both else []))
+    if kind == 'knob':   return unary_union([ring((-2.5, 0), 2.6), ln([(-2.5, 0), (-1.4, 1.4)]), arc((-2.5, 0), 4.3, 38, -30)])
+    if kind == 'zero':   return unary_union([ring((-2.5, 0), 2.6), ln([(-2.5, 0), (-3.8, -1.3)]), ln([(1.6, -2.2), (1.6, 2.2)]), ln([(3.4, -2.2), (3.4, 2.2)])])      # knob at zero, and a pause sign for the wait
+    if kind == 'go':     return arrow(-5, 5, 0)
+    if kind == 'shake':  return arrow(-5, 5, 0, True)
+    if kind == 'shake2': return unary_union([arrow(-5, 5, 1.7, True), arrow(-5, 5, -1.7, True)])
+    if kind == 'cw':     return arc((0, 0), 2.5, 200, -80)
+    if kind == 'ccw':    return arc((0, 0), 2.5, -20, 260)
+    return unary_union([ln([(x-1.6, 2.2), (x+1.2, 0), (x-1.6, -2.2)]) for x in (-2.2, 1.2, 4.6)])
+def legend_base(x0, y0, flat_front=False, art=False):
     """returns (tray, text). The text is its own part so it can print in a second colour. flat_front = the first case, which had no ribs on the front"""
     from matplotlib.textpath import TextPath
     from matplotlib.font_manager import FontProperties
@@ -243,8 +265,15 @@ def legend_base(x0, y0, flat_front=False):
             if len(loop) > 3: g = g.symmetric_difference(Polygon(loop).buffer(0))
         return g
     capH = word('H').bounds[3]; rows = [(word(t), h) for t, h in LEGEND]
-    CAP, PITCH, WIDE, GAP = 3.3, 4.7, 57.0, 2.2      # GAP = extra space above the second and third headings
-    k = min(CAP/capH, WIDE/max(g.bounds[2] for g, _ in rows)); out = []; top = (PITCH*(len(rows)-1) + GAP*(sum(h for _, h in rows)-1))/2 - .5 - CAP/2; y = top + GAP
+    if art:      # pictures down the left, a few words beside each
+        k = 3.6/capH; PITCH, GAP = 6.5, 3.0; out = []; y = (PITCH*(len(ART)-1) + GAP*sum(h for *_, h in ART))/2 - .5
+        for kind, t, gap in ART:
+            if gap: out.append(box(-27.5, y + (PITCH-GAP)/2 - .3, 27.5, y + (PITCH-GAP)/2 + .3))
+            y -= GAP if gap else 0
+            out += [translate(icon(kind), -21.5, y), translate(sc(word(t), k, k, origin=(0, 0)), -13, y - 1.8)]; y -= PITCH
+        rows = []
+    CAP, PITCH, WIDE, GAP = 3.6, 4.95, 55.0, 2.2      # GAP = extra space above the second and third headings
+    k = min(CAP/capH, WIDE/max([g.bounds[2] for g, _ in rows] + [1])); out = out if art else []; top = (PITCH*(len(rows)-1) + GAP*(sum(h for _, h in rows)-1))/2 - .5 - CAP/2; y = top + GAP
     for i, (g, head) in enumerate(rows):
         y -= GAP if head else 0
         g = translate(sc(g, k, k, origin=(0, 0)), -WIDE/2, y); out.append(g)
@@ -252,13 +281,15 @@ def legend_base(x0, y0, flat_front=False):
         y -= PITCH
     text = unary_union(out)
     foot = Polygon(p + nrm*(RIB*(wt if flat_front else amp(.8))*abs(np.sin(math.pi*N_RIBS*s))**.8)[:, None]).buffer(.35, quad_segs=8)                  # the case outline just above its bottom edge, plus clearance
+    assert text.within(Polygon(p).buffer(-.8)), 'legend text too close to the rim'
+    PREVIEW[(flat_front, art)] = text
     outer = base.buffer(RIB+.35+2.4, quad_segs=32); FL, RIM, TXT = 1.6, 1.4, .48
     if flat_front: outer = outer.intersection(box(-60, -W-2.75, 60, 60)).buffer(-6).buffer(6, quad_segs=32)      # same rim width at the flat front
     m = U(ex(outer.buffer(-.4), 0, .21), ex(outer.buffer(-.2), .2, .41), ex(outer, .4, FL),
           *[ex(g, FL-.01, FL+RIM-.4) for g in [outer.difference(foot)]], ex(outer.buffer(-.2).difference(foot), FL+RIM-.41, FL+RIM-.2), ex(outer.buffer(-.4).difference(foot), FL+RIM-.21, FL+RIM))
     tx = trimesh.util.concatenate([ex(g, FL, FL+TXT) for g in (text.geoms if hasattr(text, 'geoms') else [text])])
     m.apply_translation([x0, y0, 0]); tx.apply_translation([x0, y0, 0]); return m, tx
-legend, legend_t = legend_base(0, -130); legend_f, legend_ft = legend_base(90, -130, True)
+legend, legend_t = legend_base(0, -130); legend_f, legend_ft = legend_base(90, -130, True); legend_base(0, 0, False, True)      # the last call only makes the line-art preview
 parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback, **styles, 'Legend base': legend, 'Legend text': legend_t, 'Legend base flat front': legend_f, 'Legend text flat front': legend_ft}
 
 def write3mf(path, parts):
