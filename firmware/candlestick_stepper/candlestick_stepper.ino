@@ -45,7 +45,7 @@
 
 // ---- Adjust these ----
 const float MIN_RPM = 1.0;
-const float MAX_RPM = 7.0;       // with the candle on, 10 rpm stalled after a few seconds (Dec 17)
+const float MAX_RPM = 8.0;       // 8 runs without stalling (Dec 20). With the candle on, 10 rpm stalled after a few seconds (Dec 17)
 const bool  REVERSE = false;     // false = clockwise seen from above in knob mode, and for a rising price
 const float DIM_LOW = 0.78;      // lowest coil power at MIN_RPM, 0..1. 0.40 stalled; 0.92 is proven
 const float DIM_HIGH = 0.92;     // and from half knob up. Raise these if the motor stalls; 1.0 = no chase

@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <header><div class="top"><a href="./"><b>Kebabstick</b></a><nav><a href="guide.html">3D build guide</a><a class="x" href="wiring.html">Wiring</a><a class="x" href="builder.html">Colours</a><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></nav></div>
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
 <p class="by"><a href="https://x.com/shreyarao123">Shreya</a>’s idea. I designed and built it.<br>November to December 2026.</p>
-<dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 7 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
+<dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 8 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
 <div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
 <img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
@@ -113,8 +113,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <figure class="w"><div class="sc">%wire%</div><figcaption>The knob’s second outer leg goes to D2, which the code holds at 0 V. That way no two wires have to share the ground pad. Follow each wire in the <a href="wiring.html">interactive diagram</a>.</figcaption></figure>
 
 <h2 id="speed">Make it turn</h2>
-<p>The motor moves in tiny half-steps, about 4,076 for each turn of the candle. The code reads the knob 100 times a second and sets the time between steps. The bottom 4% of the knob is off, and the rest is spread evenly from 1 to 7 rpm.</p>
-<figure class="m"><div class="ch" id="c1"></div><figcaption>At full knob, one turn takes 8.6 seconds. Just above the stop, it takes a minute.</figcaption></figure>
+<p>The motor moves in tiny half-steps, about 4,076 for each turn of the candle. The code reads the knob 100 times a second and sets the time between steps. The bottom 4% of the knob is off, and the rest is spread evenly from 1 to 8 rpm.</p>
+<figure class="m"><div class="ch" id="c1"></div><figcaption>At full knob, one turn takes 7.5 seconds. Just above the stop, it takes a minute.</figcaption></figure>
 <p>The LEDs are wired to the motor’s coils, so they can’t be controlled separately. To make a spot of light seem to travel, the code varies the power to each coil. Below half knob, it also adds a faint glow to the resting ones.</p>
 <figure class="sq"><div class="sc">%seq%</div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
@@ -124,13 +124,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>1 twitch, 1 sweep: one jerk forward, then one light runs across the four and back</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
 <tr><th>1 shake, 1 blink: one jerk forward and straight back, then all four lights blink once</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
 <tr><th>2 shakes, 2 blinks: forward and back twice, then two blinks</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
-<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns clockwise, seen from above. That is also the way it turns in knob mode. Below the average, it turns anticlockwise. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm.</p>
+<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns clockwise, seen from above. That is also the way it turns in knob mode. Below the average, it turns anticlockwise. A flat price gives 2 rpm, and a move of 0.15% gives the full 8 rpm.</p>
 <p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
 <p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
 
 <h3 id="read">How to read the candle</h3>
 <table class="st"><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody>
-<tr><th>Steady turning, a bright spot travelling across the lights</th><td>Knob mode. The knob sets the speed, 1 to 7 rpm.</td></tr>
+<tr><th>Steady turning, a bright spot travelling across the lights</th><td>Knob mode. The knob sets the speed, 1 to 8 rpm.</td></tr>
 <tr><th>Stopped, all four lights fading in and out together</th><td>The knob is at zero.</td></tr>
 <tr><th>Stopped, lights pulsing quickly</th><td>The knob has been at zero for 5 seconds and the board is fetching a price.</td></tr>
 <tr><th>1 twitch and 1 sweep, then slow turning</th><td>Stock mode has started.</td></tr>
@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 
 <h2 id="lessons">What went wrong</h2>
 <h3>The motor stalled</h3>
-<p>With the candle on, 10 rpm stalled within seconds. The moving light made things worse: dimming a coil to 40% also took away the strength needed to turn. The fix was a 7 rpm limit and never less than 78% power.</p>
+<p>With the candle on, 10 rpm stalled within seconds. The moving light made things worse: dimming a coil to 40% also took away the strength needed to turn. The fix was a 7 rpm limit and never less than 78% power. Later I moved the motor steps onto a timer and raised the limit to 8 rpm, which also runs without stalling.</p>
 <h3>It slowed down by itself</h3>
 <p>At full knob, the candle ran well and then crept. It looked like a weak motor, but a recording showed the board itself asking for less speed.</p>
 <figure class="m"><div class="ch" id="c2"></div><figcaption>Recorded from the board, with the knob at full. After about 50 seconds the knob lost contact, and its drifting signal read as a lower setting.</figcaption></figure>
@@ -228,8 +228,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Wi-Fi type</th><td>2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board.</td></tr>
 <tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick. Stock mode uses one: hold it at zero for 5 seconds. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
 <tr><th>The lights follow the motor</th><td>The four LEDs are wired to the motor coils. They cannot show anything on their own.</td></tr>
-<tr><th>Speed</th><td>The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm.</td></tr>
-<tr><th>Step timing</th><td>Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it.</td></tr>
+<tr><th>Speed</th><td>The candle stalled at 10 rpm, so every idea has to work inside 1 to 8 rpm.</td></tr>
+<tr><th>Step timing</th><td>The motor steps come from a timer, so Wi-Fi does not disturb them. With stock mode running, the candle turned smoothly.</td></tr>
+<tr><th>Code space</th><td>With Wi-Fi included, the code fills 92% of the board’s storage. Wireless code updates need room for a second copy, so they would need the storage divided differently.</td></tr>
 <tr><th>One radio</th><td>Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight.</td></tr>
 <tr><th>Free pins</th><td>Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care.</td></tr></tbody></table>
 </main>
@@ -243,7 +244,7 @@ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><text x="0"
 notes.forEach(([x,y,t,a,dx,dy])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--mark)" stroke="var(--bg)" stroke-width="2"/><text class="k" x="${X(x)+dx}" y="${Y(y)+dy}" text-anchor="${a}">${t}</text>`);
 box.innerHTML=s+`<g class="hv" style="display:none"><path stroke="var(--muted)"/><circle r="5" fill="var(--mark)" stroke="var(--bg)" stroke-width="2"/></g></svg><div class="tip"></div>`;const svg=box.firstChild,g=svg.querySelector('.hv'),tip=box.lastChild;
 svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),v=((e.clientX-b.left)/b.width*W-L)/(W-L-R)*x1,p=pts.reduce((a,c)=>Math.abs(c[0]-v)<Math.abs(a[0]-v)?c:a),x=X(p[0]),y=Y(p[1]);g.style.display='';g.children[0].setAttribute('d',`M${x} ${T}V${H-B}`);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',y);tip.style.display='block';tip.style.left=Math.min(b.width-70,Math.max(70,x/W*b.width))+'px';tip.style.top=y/H*b.height+'px';tip.textContent=p[2]};svg.onpointerleave=()=>{g.style.display='none';tip.style.display='none'}}
-const rpm=k=>k<=4?0:Math.min(7,1+6*(k/100*4095/4000-.04)/.96),sp=[[0,0,'0%: stopped'],[3.9,0,'Below 4%: stopped'],[4,1,'Just above 4%: 1.0 rpm, 60 s a turn']];for(let k=5;k<=100;k++)sp.push([k,rpm(k),`${k}%: ${rpm(k).toFixed(1)} rpm, ${(60/rpm(k)).toFixed(0)} s a turn`]);
-chart('c1',{pts:sp,x1:100,xt:[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],yt:[0,2,4,6,8],xl:'Knob position',yl:'Speed (rpm)',label:'Speed rises evenly from 1 rpm just above 4% of the knob to 7 rpm at full.',notes:[[4,1,'1 rpm','start',14,18],[50,rpm(50),'3.9 rpm','start',14,18],[100,7,'7 rpm','end',-4,-14]]});
+const rpm=k=>k<=4?0:Math.min(8,1+7*(k/100*4095/4000-.04)/.96),sp=[[0,0,'0%: stopped'],[3.9,0,'Below 4%: stopped'],[4,1,'Just above 4%: 1.0 rpm, 60 s a turn']];for(let k=5;k<=100;k++)sp.push([k,rpm(k),`${k}%: ${rpm(k).toFixed(1)} rpm, ${(60/rpm(k)).toFixed(0)} s a turn`]);
+chart('c1',{pts:sp,x1:100,xt:[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],yt:[0,2,4,6,8],xl:'Knob position',yl:'Speed (rpm)',label:'Speed rises evenly from 1 rpm just above 4% of the knob to 8 rpm at full.',notes:[[4,1,'1 rpm','start',14,18],[50,rpm(50),'4.4 rpm','start',14,18],[100,8,'8 rpm','end',-4,18]]});
 const lg=%log%;chart('c2',{pts:lg.map(p=>[p[0],p[2],`${p[0]} s: ${p[2].toFixed(1)} rpm`]),x1:75,xt:[[0,'0 s'],[15,'15 s'],[30,'30 s'],[45,'45 s'],[60,'60 s'],[75,'75 s']],yt:[0,2,4,6,8],xl:'Time at full knob',yl:'Speed the board asked for (rpm)',label:'The board asked for 7 rpm for about 50 seconds, then dropped to about 2.6 rpm within a few seconds.',notes:[[50,7,'Contact lost','start',14,5]]});
 </script></body></html>

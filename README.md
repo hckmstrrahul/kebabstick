@@ -13,7 +13,7 @@ A trading-chart candle, rebuilt as 49 printed beads on a brass rod and turned sl
 
 ## What is this?
 
-Kebabstick is a 190 mm desk sculpture of one candlestick from a stock chart. Each bead stands for part of the chart: the body, the wicks, buy and sell volume, and indicators such as moving averages. A stepper motor in the base turns the candle at 1 to 7 rpm, and a knob on the front sets the speed.
+Kebabstick is a 190 mm desk sculpture of one candlestick from a stock chart. Each bead stands for part of the chart: the body, the wicks, buy and sell volume, and indicators such as moving averages. A stepper motor in the base turns the candle at 1 to 8 rpm, and a knob on the front sets the speed. Hold the knob at zero for 5 seconds and it follows a live share price over Wi-Fi instead ([stock mode](#stock-mode)).
 
 It was [Shreya](https://x.com/shreyarao123)'s idea. It began as an [interactive 3D candlestick](https://candlestick-art-1.vercel.app/option-4.html) on screen ([watch a recording](docs/media/original.mp4)). I built it as a working object in November and December 2026.
 
@@ -76,7 +76,7 @@ To see stock mode when the market is shut, set `TEST_PRICES` to `true`: the boar
 
 | What you see | What it means |
 |--------------|---------------|
-| Steady turning, a bright spot travelling across the lights | Knob mode. The knob sets the speed, 1 to 7 rpm. |
+| Steady turning, a bright spot travelling across the lights | Knob mode. The knob sets the speed, 1 to 8 rpm. |
 | Stopped, all four lights fading in and out together | The knob is at zero. |
 | Stopped, lights pulsing quickly | The knob has been at zero for 5 seconds and the board is fetching a price. |
 | 1 twitch and 1 sweep (one jerk forward, then one light runs across the four and back), then slow turning | Stock mode has started. |
@@ -112,7 +112,8 @@ Plate 7 of the case file is an optional tray that sits under the case. A low rim
 docs/                 the website: article, 3D build guide, wiring, colour builder
   media/              recordings of the device and of the original
 firmware/
-  candlestick_stepper/  motor, knob and light code for the XIAO ESP32-C3
+  candlestick_stepper/  motor, knob, light and stock-mode code for the XIAO ESP32-C3
+    secrets.example.h   template for your Wi-Fi details (copy to secrets.h, which git ignores)
 models/
   source/             printable parts as plain 3MF meshes
   Candlestick_120mm_beads.sc   SolidCraft model of the beads
@@ -174,8 +175,9 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy. So far the firmware uses W
 | Wi-Fi type | 2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board. |
 | The knob only turns | It has no push button and it stops at both ends. Changing modes needs a trick. Stock mode uses one: hold it at zero for 5 seconds. As a volume dial it sends up and down steps, so it can drift from the real volume. |
 | The lights follow the motor | The four LEDs are wired to the motor coils. They cannot show anything on their own. |
-| Speed | The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm. |
-| Step timing | Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it. |
+| Speed | The candle stalled at 10 rpm, so every idea has to work inside 1 to 8 rpm. |
+| Step timing | The motor steps come from a timer, so Wi-Fi does not disturb them. With stock mode running, the candle turned smoothly. |
+| Code space | With Wi-Fi included, the firmware fills 92% of the board's flash. Wireless updates need room for a second copy, so they would need a different partition layout. |
 | One radio | Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight. |
 | Free pins | Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care. |
 
