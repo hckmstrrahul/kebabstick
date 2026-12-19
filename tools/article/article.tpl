@@ -110,8 +110,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <p>The LEDs are wired to the motor’s coils, so they can’t be controlled separately. To make a spot of light seem to travel, the code varies the power to each coil. Below half knob, it also adds a faint glow to the resting ones.</p>
 <figure class="sq"><div class="sc">%seq%</div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
+<h3 id="stock">Stock mode</h3>
+<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have not tested this mode on the real candle yet.</p>
+<table class="st"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
+<tr><th>One twitch forward, three fast flickers</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
+<tr><th>One twitch forward and back, two slow blinks</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
+<tr><th>Two twitches forward and back, one light runs across and back</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
+<p>In stock mode, a new price arrives every 5 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm. The lights flare each time the price changes.</p>
+<p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
+
 <h2 id="code">The code</h2>
-<p>To upload it, install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a> and the <a href="https://github.com/espressif/arduino-esp32">ESP32 boards package</a>, choose <b>XIAO_ESP32C3</b> and press Upload. The speeds and light effects are at the top, ready to adjust.</p>
+<p>To upload it, install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a> and the <a href="https://github.com/espressif/arduino-esp32">ESP32 boards package</a>, choose <b>XIAO_ESP32C3</b> and press Upload. The speeds, the light effects and the share for stock mode are at the top, ready to adjust.</p>
+<p>For stock mode, copy <code>secrets.example.h</code> to <code>secrets.h</code> in the same folder and fill in up to two 2.4 GHz Wi-Fi networks, such as home and a phone hotspot. Without that file, everything else still works.</p>
 <div class="code"><div><code>candlestick_stepper.ino</code><button id="cp">Copy code</button></div><pre tabindex="0"><code id="src">%code%</code></pre></div>
 
 <h2 id="assembly">Put it together</h2>
@@ -154,7 +164,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>
 
 <h2 id="next">Upgrade ideas</h2>
-<p>The board inside has Wi-Fi and Bluetooth, and the code uses neither yet. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
+<p>The board inside has Wi-Fi and Bluetooth. So far the code uses Wi-Fi for one thing, the <a href="#stock">stock mode</a>. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
 <h3>The knob controls other things</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Volume or media dial</th><td>The board pairs with a laptop or phone as a Bluetooth keyboard. Turning the knob changes the volume or moves through a video, and the candle speed follows as it does now.</td></tr>
@@ -163,7 +173,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>A second gadget that follows it</th><td>Another ESP32 board (about $5) listens over ESP-NOW, a direct radio link between two boards. It could be a second Kebabstick turning in step, a desk fan, or a lamp that brightens as the candle speeds up.</td></tr></tbody></table>
 <h3>Other things control the Kebabstick</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
-<tr><th>Live market mode</th><td>The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best.</td></tr>
 <tr><th>Price alert</th><td>The candle stays still until a price crosses a level I set, then spins at full speed.</td></tr>
 <tr><th>Phone remote</th><td>A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects.</td></tr>
 <tr><th>Schedule</th><td>The board gets the time from the internet and turns only during market hours, or stops at night.</td></tr>
@@ -173,13 +182,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <h3>Worth adding first</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Wireless code updates</th><td>New code uploads over Wi-Fi, so the USB port is only needed for power.</td></tr>
-<tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr>
-<tr><th>Reverse</th><td>The motor can turn either way. The code only ever turns it one way today.</td></tr></tbody></table>
+<tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr></tbody></table>
 <h3>Limits to know</h3>
 <table class="st"><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody>
 <tr><th>Bluetooth type</th><td>The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones.</td></tr>
+<tr><th>Unofficial price source</th><td>Stock mode reads a price address on Groww’s website that needs no login. It is not an official service, so it can change or stop without notice.</td></tr>
 <tr><th>Wi-Fi type</th><td>2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board.</td></tr>
-<tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
+<tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick. Stock mode uses one: hold it at zero for 5 seconds. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
 <tr><th>The lights follow the motor</th><td>The four LEDs are wired to the motor coils. They cannot show anything on their own.</td></tr>
 <tr><th>Speed</th><td>The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm.</td></tr>
 <tr><th>Step timing</th><td>Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it.</td></tr>

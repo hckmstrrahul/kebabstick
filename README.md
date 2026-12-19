@@ -44,6 +44,8 @@ You need a 3D printer, a Seeed XIAO ESP32-C3, a 28BYJ-48 stepper with its ULN200
    arduino-cli compile --upload -b esp32:esp32:XIAO_ESP32C3 -p <port> firmware/candlestick_stepper
    ```
 
+   For stock mode, first copy `firmware/candlestick_stepper/secrets.example.h` to `secrets.h` and fill in up to two 2.4 GHz Wi-Fi networks. `secrets.h` is ignored by git.
+
 4. **Assemble.** The [3D build guide](https://kebabstick.vercel.app/guide) shows each step.
 
 To preview the website on your own computer:
@@ -51,6 +53,22 @@ To preview the website on your own computer:
 ```sh
 python3 -m http.server 8420 --directory docs
 ```
+
+## Stock Mode
+
+Hold the knob at zero for 5 seconds. The board fetches the live price of one NSE share (default `GROWW`, set by `STOCK` at the top of the sketch) from Groww's website and answers with a signal. This mode is not tested on the real candle yet.
+
+| Signal | Meaning |
+|--------|---------|
+| One twitch forward, three fast flickers | The price is live. Stock mode starts at 2 rpm. |
+| One twitch forward and back, two slow blinks | No Wi-Fi. The candle stays stopped. |
+| Two twitches forward and back, one light runs across and back | Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped. |
+
+In stock mode, a new price arrives every 5 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way; below it, the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm (`MOVE_FULL`). Turning the knob up takes over at once. To ask again, turn the knob up, then hold it at zero for 5 seconds.
+
+To try it when the market is shut, set `TEST_PRICES` to `true`: the board then uses made-up prices and needs no Wi-Fi.
+
+The price address is not an official Groww service, so it can change or stop without notice.
 
 ## Project Structure
 
@@ -83,7 +101,7 @@ vercel.json
 
 ## Upgrade Ideas
 
-The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy, and the firmware uses neither yet. None of these is built. All of them need only new firmware: the case stays shut and the wiring stays the same.
+The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy. So far the firmware uses Wi-Fi for one thing, [stock mode](#stock-mode). None of these is built. All of them need only new firmware: the case stays shut and the wiring stays the same.
 
 ### The knob controls other things
 
@@ -98,7 +116,6 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy, and the firmware uses neit
 
 | Idea | How it would work |
 |------|------|
-| Live market mode | The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best. |
 | Price alert | The candle stays still until a price crosses a level I set, then spins at full speed. |
 | Phone remote | A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects. |
 | Schedule | The board gets the time from the internet and turns only during market hours, or stops at night. |
@@ -112,7 +129,6 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy, and the firmware uses neit
 |------|------|
 | Wireless code updates | New firmware uploads over Wi-Fi, so the USB port is only needed for power. |
 | Settings page | Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload. |
-| Reverse | The motor can turn either way. The code only ever turns it one way today. |
 
 ### Limits to know
 
@@ -120,7 +136,7 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy, and the firmware uses neit
 |------|------|
 | Bluetooth type | The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones. |
 | Wi-Fi type | 2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board. |
-| The knob only turns | It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume. |
+| The knob only turns | It has no push button and it stops at both ends. Changing modes needs a trick. Stock mode uses one: hold it at zero for 5 seconds. As a volume dial it sends up and down steps, so it can drift from the real volume. |
 | The lights follow the motor | The four LEDs are wired to the motor coils. They cannot show anything on their own. |
 | Speed | The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm. |
 | Step timing | Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it. |

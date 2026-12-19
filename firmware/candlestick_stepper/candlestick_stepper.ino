@@ -1,19 +1,46 @@
-// Candlestick: continuous one-way turning, speed set by the front knob.
+// Candlestick: turning speed set by the front knob, plus a stock mode that follows a live share price.
 // XIAO ESP32-C3 + ULN2003 board + 28BYJ-48 (5 V) + 10k potentiometer.
 //   ULN2003  IN1 -> D3   IN2 -> D4   IN3 -> D5   IN4 -> D10   + -> 5V   - -> GND
 //   Knob     outer leg -> 3V3   middle leg -> D1   other outer leg -> D2
 //            (D2 is held at 0 V as the knob's ground, so no wires share a pad. GND works too.)
 // Knob fully down = stopped.
 //
+// Stock mode: hold the knob at zero for 5 seconds. The board answers with a signal:
+//   one twitch forward, three fast flickers       price is live: stock mode starts, slowly
+//   one twitch forward and back, two slow blinks  no Wi-Fi: stays stopped
+//   two twitches forward and back, lights sweep   Wi-Fi but no live price (market shut): stays stopped
+// In stock mode the candle turns the usual way while the price is above its last-minute average and
+// the other way while it is below, faster for bigger moves. Turning the knob up takes over at once.
+// To ask again, turn the knob up, then hold it at zero for 5 seconds.
+// Wi-Fi names and passwords go in secrets.h (copy secrets.example.h).
+//
 // Lights: the four LEDs on the driver board are wired to the motor coils, so they always
 // show the coil pulses. The effects work around that:
 //   turning        the coil pulses are too fast to see, so a slow wave of coil power runs on top:
-//                  a bright spot travels across the four lights, faster as the knob goes up
-//   knob touched   a short, soft flare
+//                  a bright spot travels across the four lights, faster as the speed goes up,
+//                  and the other way when the candle turns the other way
+//   knob touched   a short, soft flare (in stock mode: each time the price changes)
 //   stopped        all four fade softly in and out together (no chase), too weak to move the motor
 
 #include "driver/gpio.h"
+#include "esp_timer.h"
 #include <Preferences.h>
+#include <WiFi.h>
+#include <WiFiMulti.h>
+#include <WiFiClientSecure.h>
+#include <HTTPClient.h>
+#include <time.h>
+#if __has_include("secrets.h")
+#include "secrets.h"
+#endif
+#ifndef WIFI1_NAME
+#define WIFI1_NAME ""
+#define WIFI1_PASS ""
+#endif
+#ifndef WIFI2_NAME
+#define WIFI2_NAME ""
+#define WIFI2_PASS ""
+#endif
 
 // ---- Adjust these ----
 const float MIN_RPM = 1.0;
@@ -26,6 +53,18 @@ const float FILL = 0.30;         // moving glow in the resting coils at MIN_RPM,
 const float CHASE_MIN = 0.3;     // bright-spot laps per second at MIN_RPM
 const float CHASE_MAX = 5.0;     // and at MAX_RPM; stays slow at the low end, then climbs
 const float IDLE_GLOW = 0.04;    // stopped-glow brightness. Keep at 0.05 or less; 0 = dark when stopped
+
+const char* STOCK = "GROWW";     // NSE ticker, as written on groww.in
+const float STOCK_RPM = 2.0;     // speed while the price is flat
+const float MOVE_FULL = 0.15;    // price move against its last-minute average, in %, that gives MAX_RPM. Lower = livelier
+const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction and STOCK_RPM
+const uint32_t HOLD_MS = 5000;   // knob at zero this long asks for stock mode
+const uint32_t POLL_MS = 5000;   // new price this often
+const uint32_t STALE_S = 180;    // a last trade older than this means the market is shut
+const uint32_t LOST_MS = 30000;  // in stock mode, no live price for this long = stop
+const int   TWITCH = 113;        // signal twitch in half steps, about 10 degrees
+const float SIGNAL_GLOW = 0.35;  // signal light brightness. All four coils are on together, so keep it under 0.5
+const bool  TEST_PRICES = false; // true = made-up prices and no Wi-Fi needed, to try stock mode with the market shut
 // ----------------------
 
 const int COIL[4] = {D3, D4, D5, D10};
@@ -36,19 +75,40 @@ const uint8_t SEQ[8] = {0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 
 
 const int PWM_HZ = 20000, PWM_BITS = 10, FULL = 1023;
 
-float knob = 0, target = 0, rpm = 0, flare = 0, settled = 0;
-float level[4] = {0, 0, 0, 0}, rest[4] = {0, 0, 0, 0}, chase = 0;   // per-coil power when on and when resting, bright-spot position 0..1
-int phase = 0;
-uint32_t lastStep = 0, lastRead = 0, lastPrint = 0;
+float knob = 0, target = 0, flare = 0, settled = 0, chase = 0;   // chase = bright-spot position 0..1
+volatile float rpm = 0;                                          // signed: below zero turns the other way
+volatile float level[4] = {0, 0, 0, 0}, rest[4] = {0, 0, 0, 0};  // per-coil power when on and when resting
+volatile int burst = 0;                                          // signal twitch: half steps still to do, signed
+uint32_t lastRead = 0, lastPrint = 0;
 
-void coils(uint8_t m) {
-  for (int i = 0; i < 4; i++) ledcWrite(COIL[i], ((m >> i) & 1) ? (uint32_t)(FULL * level[i]) : (uint32_t)(FULL * rest[i]));
+// ---- Motor steps. A timer does these, so fetching a price never makes the candle stutter. ----
+// Nothing else writes to the coil pins: the rest of the code only sets rpm, burst, level and rest.
+esp_timer_handle_t stepTimer;
+void stepTick(void*) {
+  static int phase = 0;
+  static int64_t due = 0;
+  static uint32_t last[4] = {9999, 9999, 9999, 9999};
+  float r = rpm;
+  int d = 0;
+  uint32_t gap = 5000;                                   // stopped: only the lights are refreshed
+  bool twitch = burst != 0;
+  if (twitch) { d = burst > 0 ? 1 : -1; burst -= d; gap = 2900; }            // about 5 rpm
+  else if (fabsf(r) > 0.05f) { d = r > 0 ? 1 : -1; gap = min(50000.0f, 60.0e6f / (fabsf(r) * STEPS_PER_REV)); }
+  uint8_t m = 0;
+  if (d) { phase = (phase + (REVERSE ? -d : d)) & 7; m = SEQ[phase]; }
+  for (int i = 0; i < 4; i++) {
+    uint32_t v = (uint32_t)(FULL * (((m >> i) & 1) ? (twitch ? 1.0f : level[i]) : rest[i]));
+    if (v != last[i]) { last[i] = v; ledcWrite(COIL[i], v); }
+  }
+  int64_t now = esp_timer_get_time();
+  due = max(due + gap, now + 100);
+  esp_timer_start_once(stepTimer, due - now);
 }
 
 void updateChase() {             // 100 times a second
-  float s = constrain((rpm - MIN_RPM) / (MAX_RPM - MIN_RPM), 0.0f, 1.0f);
-  chase += (CHASE_MIN + (CHASE_MAX - CHASE_MIN) * s * s) * 0.01f;
-  if (chase >= 1) chase -= 1;
+  float a = fabsf(rpm), s = constrain((a - MIN_RPM) / (MAX_RPM - MIN_RPM), 0.0f, 1.0f);
+  chase += (rpm < 0 ? -1 : 1) * (CHASE_MIN + (CHASE_MAX - CHASE_MIN) * s * s) * 0.01f;
+  chase -= floorf(chase);
   float low = max(0.0f, 1 - 4 * s * s);      // 1 at MIN_RPM, 0 from half knob up
   float dim = DIM_HIGH + (DIM_LOW - DIM_HIGH) * low;
   for (int i = 0; i < 4; i++) {
@@ -57,6 +117,7 @@ void updateChase() {             // 100 times a second
     rest[i] = FILL * low * w * w;
   }
 }
+void allLights(float v) { for (int i = 0; i < 4; i++) rest[i] = v; }
 
 // The knob pulls its pin firmly to one value. If the middle wire is loose, the pin instead follows
 // the chip's own weak pull-down and pull-up, so the two readings come out far apart.
@@ -73,16 +134,115 @@ bool knobLoose() {
   return pullHigh - pullLow > 1500;
 }
 
-void idleGlow(uint32_t ms) {
-  for (int i = 0; i < 4; i++) {
-    float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
-    ledcWrite(COIL[i], (uint32_t)(FULL * IDLE_GLOW * w * w * w));
+// ---- Wi-Fi and prices. This runs as its own task, beside the knob and the motor. ----
+WiFiMulti nets;
+volatile bool fetchNow = false, polling = false, gotOk = false;
+volatile float gotPrice = 0;
+volatile uint32_t gotTrade = 0, gotCount = 0;      // gotCount goes up once for every answer, good or bad
+
+bool online() { return TEST_PRICES || WiFi.status() == WL_CONNECTED; }
+bool live() {                                      // a real price, traded in the last few minutes
+  time_t now = time(nullptr);
+  return gotOk && now > 1700000000 && (uint32_t)now - gotTrade < STALE_S;
+}
+
+void fetchPrice() {
+  static WiFiClientSecure web;
+  static HTTPClient http;
+  bool ok = false;
+  float price = 0;
+  uint32_t trade = 0;
+  if (TEST_PRICES) {                               // a slow swing of 0.2% with small jumps on top
+    float t = millis() / 1000.0f;
+    price = 240.0f * (1 + 0.002f * sinf(t / 25.0f)) + random(-5, 6) * 0.01f;
+    trade = time(nullptr); ok = true;
+  } else {
+    web.setInsecure();                             // the price is public; the site's certificate is not checked
+    http.setReuse(true);
+    http.setConnectTimeout(4000);
+    http.setTimeout(4000);
+    http.setUserAgent("Mozilla/5.0");
+    if (http.begin(web, String("https://groww.in/v1/api/stocks_data/v1/accord_points/exchange/NSE/segment/CASH/latest_prices_ohlc/") + STOCK)) {
+      if (http.GET() == 200) {
+        String s = http.getString();
+        int a = s.indexOf("\"ltp\":"), b = s.indexOf("\"lastTradeTime\":");
+        if (a >= 0 && b >= 0) {
+          price = s.substring(a + 6).toFloat();
+          trade = strtoul(s.c_str() + b + 16, nullptr, 10);
+          ok = price > 0;
+        }
+      }
+      http.end();
+    }
+  }
+  gotPrice = price; gotTrade = trade; gotOk = ok;
+  gotCount = gotCount + 1;
+}
+
+void netTask(void*) {
+  uint32_t lastJoin = 0, lastFetch = 0;
+  bool clock = false;
+  if (TEST_PRICES) { struct timeval tv = {1800000000, 0}; settimeofday(&tv, nullptr); }
+  else {
+    WiFi.mode(WIFI_STA);
+    if (strlen(WIFI1_NAME)) nets.addAP(WIFI1_NAME, WIFI1_PASS);
+    if (strlen(WIFI2_NAME)) nets.addAP(WIFI2_NAME, WIFI2_PASS);
+  }
+  for (;;) {
+    uint32_t ms = millis();
+    if (!online() && (lastJoin == 0 || ms - lastJoin > 15000)) { nets.run(6000); lastJoin = millis(); }
+    if (online() && !clock && !TEST_PRICES) { configTime(19800, 0, "pool.ntp.org", "time.google.com"); clock = true; }
+    if (online() && (fetchNow || (polling && millis() - lastFetch >= POLL_MS))) {
+      fetchNow = false;
+      lastFetch = millis();
+      fetchPrice();
+    }
+    vTaskDelay(pdMS_TO_TICKS(50));
   }
 }
 
+// ---- Modes ----
+enum Mode { BY_KNOB, ASKING, SIGNAL, BY_STOCK };
+enum Sig { S_START, S_NO_WIFI, S_NO_PRICE };
+Mode mode = BY_KNOB;
+Sig sig = S_START;
+bool armed = true, sigRunning = false;
+int sigStage = 0;
+uint32_t zeroSince = 0, modeAt = 0, sigAt = 0, lastGood = 0, seen = 0;
+float avg = 0, movePct = 0, stockTarget = 0;
+
+void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunning = false; sigStage = 0; }
+
+// Twitches first, 450 ms apart, then the lights. Returns true when it is over.
+bool runSignal(uint32_t t) {
+  int n = sig == S_START ? 1 : sig == S_NO_WIFI ? 2 : 4;
+  if (sigStage < n && t >= (uint32_t)sigStage * 450) { burst = (sigStage & 1) ? -TWITCH : TWITCH; sigStage++; }
+  allLights(0);
+  if (t < (uint32_t)n * 450) return false;
+  uint32_t l = t - n * 450;
+  if (sig == S_START)   { if ((l / 70) % 2 == 0) allLights(SIGNAL_GLOW); return l >= 420; }      // three fast flickers
+  if (sig == S_NO_WIFI) { if ((l / 400) % 2 == 0) allLights(SIGNAL_GLOW); return l >= 1600; }    // two slow blinks
+  int i = l / 120;                                                                               // one light runs across and back
+  if (i < 8) rest[i < 4 ? i : 7 - i] = SIGNAL_GLOW;
+  return i >= 8;
+}
+
+void newPrice() {                // stock mode, once for every answer
+  if (!live()) return;
+  float p = gotPrice;
+  lastGood = millis();
+  if (avg <= 0) avg = p;
+  float before = movePct;
+  avg += (p - avg) * (POLL_MS / 60000.0f);               // average of about the last minute
+  movePct = (p - avg) / avg * 100;
+  if (movePct != before) flare = 0.6f;
+  float size = fabsf(movePct);
+  if (size < MOVE_DEAD) stockTarget = stockTarget < 0 ? -STOCK_RPM : STOCK_RPM;
+  else stockTarget = (movePct > 0 ? 1 : -1) * (STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, (size - MOVE_DEAD) / (MOVE_FULL - MOVE_DEAD)));
+}
+
 void setup() {
-  for (int i = 0; i < 4; i++) ledcAttach(COIL[i], PWM_HZ, PWM_BITS);
-  coils(0);
+  for (int i = 0; i < 4; i++) { ledcAttach(COIL[i], PWM_HZ, PWM_BITS); ledcWrite(COIL[i], 0); }
   pinMode(KNOB_GND, OUTPUT);
   digitalWrite(KNOB_GND, LOW);
   delay(5);
@@ -94,31 +254,76 @@ void setup() {
   mem.begin("candle");
   saved = mem.getFloat("knob", 0);
   knob = settled = still = loose ? saved : analogRead(KNOB);      // no contact at power-up: use the last position
+  esp_timer_create_args_t a = {};
+  a.callback = stepTick;
+  a.name = "step";
+  esp_timer_create(&a, &stepTimer);
+  esp_timer_start_once(stepTimer, 5000);
+  if (TEST_PRICES || strlen(WIFI1_NAME) || strlen(WIFI2_NAME)) xTaskCreate(netTask, "net", 12288, nullptr, 1, nullptr);
 }
 
 void loop() {
   uint32_t ms = millis();
-  if (ms - lastRead >= 10) {     // 100 times a second: read the knob, ease the speed
+  if (ms - lastRead >= 10) {     // 100 times a second: read the knob, pick the speed, ease towards it
     lastRead = ms;
     loose = knobLoose();
     if (!loose) knob += (analogRead(KNOB) - knob) * 0.08f;   // loose wire: keep the last speed
     if (fabsf(knob - still) > 60) { still = knob; stillSince = ms; }
     if (!loose && ms - stillSince > 5000 && fabsf(knob - saved) > 100) { saved = knob; mem.putFloat("knob", saved); }
     float k = constrain(knob / 4000.0f, 0.0f, 1.0f);
-    target = k < 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
-    rpm += constrain(target - rpm, -RAMP * 0.01f, RAMP * 0.01f);
+    bool up = k >= (mode == BY_KNOB ? 0.04f : 0.06f);
+    if (up) {                    // the knob always wins
+      if (mode != BY_KNOB) { mode = BY_KNOB; polling = false; burst = 0; }
+      armed = true;
+      zeroSince = ms;
+    }
+    float r = rpm;
+    switch (mode) {
+      case BY_KNOB:
+        target = k < 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
+        if (!up && armed && !loose && r == 0 && ms - zeroSince >= HOLD_MS) {
+          armed = false; mode = ASKING; modeAt = ms; seen = gotCount;
+          if (online()) fetchNow = true;
+        }
+        break;
+      case ASKING:               // waiting for one fresh answer
+        target = 0;
+        if (!online()) startSignal(S_NO_WIFI);
+        else if (gotCount != seen) startSignal(live() ? S_START : S_NO_PRICE);
+        else if (ms - modeAt > 9000) startSignal(S_NO_PRICE);
+        break;
+      case SIGNAL:
+        target = 0;
+        break;
+      case BY_STOCK:
+        if (gotCount != seen) { seen = gotCount; newPrice(); }
+        target = stockTarget;
+        if (ms - lastGood > LOST_MS) startSignal(online() ? S_NO_PRICE : S_NO_WIFI);
+        break;
+    }
+    r += constrain(target - r, -RAMP * 0.01f, RAMP * 0.01f);
+    if (target == 0 && fabsf(r) < MIN_RPM) r = 0;
+    rpm = r;
     if (fabsf(knob - settled) > 200) { settled = knob; flare = 1.0f; }   // the knob really moved
     flare *= 0.96f;                                                     // gone in about a second
     updateChase();
-    if (target == 0 && rpm < MIN_RPM) { rpm = 0; idleGlow(ms); }
-  }
-  if (rpm > 0.05f) {
-    uint32_t gap = (uint32_t)(60.0e6f / (rpm * STEPS_PER_REV)), now = micros();
-    if (now - lastStep >= gap) {
-      lastStep = now;
-      phase = (phase + (REVERSE ? 7 : 1)) & 7;
-      coils(SEQ[phase]);
+    if (r == 0) {                // stopped: the lights are free
+      float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
+      if (mode == ASKING) { w = 0.5f + 0.5f * sinf(ms * 0.02f); allLights(0.12f * w); }      // quick pulse: thinking
+      else if (mode == SIGNAL) {
+        if (!sigRunning) { sigRunning = true; sigAt = ms; }
+        if (runSignal(ms - sigAt)) {
+          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = gotPrice; movePct = 0; stockTarget = STOCK_RPM; lastGood = ms; seen = gotCount; }
+          else mode = BY_KNOB;   // stays stopped until the knob is turned
+        }
+      }
+      else allLights(IDLE_GLOW * w * w * w);
     }
   }
-  if (ms - lastPrint >= 1000) { lastPrint = ms; Serial.printf("knob %4d  speed %.1f rpm  pulls %4d %4d%s\n", (int)knob, rpm, pullLow, pullHigh, loose ? "  NO KNOB CONTACT, holding" : ""); }
+  if (ms - lastPrint >= 1000) {
+    lastPrint = ms;
+    const char* names[] = {"knob", "asking", "signal", "stock"};
+    Serial.printf("knob %4d  speed %+.1f rpm  pulls %4d %4d  mode %s  wifi %s  price %.2f  move %+.3f%%%s\n", (int)knob, (float)rpm, pullLow, pullHigh,
+                  names[mode], online() ? "yes" : "no", (float)gotPrice, movePct, loose ? "  NO KNOB CONTACT, holding" : "");
+  }
 }
