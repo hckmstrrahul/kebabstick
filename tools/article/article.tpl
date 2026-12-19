@@ -239,11 +239,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <p>Kebabstick is shared under <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">Creative Commons Attribution-NonCommercial 4.0</a> (CC BY-NC 4.0). That covers the 3D models, print files, code, scripts and this article.</p>
 <table class="st"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
 <tr><th>You may</th><td>Copy, print, build, change and share it.</td></tr>
-<tr><th>You must</th><td>Give credit: “Kebabstick by <a href="https://github.com/hckmstrrahul/kebabstick">hckmstrrahul</a>, from an idea by <a href="https://x.com/shreyarao123">Shreya</a>. CC BY-NC 4.0.”</td></tr>
+<tr><th>You must</th><td>Give credit: “Kebabstick by <a href="https://github.com/hckmstrrahul">hckmstrrahul</a> × <a href="https://x.com/shreyarao123">shreyarao123</a>. CC BY-NC 4.0.”</td></tr>
 <tr><th>You may not</th><td>Use it commercially. Selling the files, prints made from them, or built units is not allowed without written permission.</td></tr></tbody></table>
 <p>The original interactive candlestick belongs to Shreya. The three.js files used by the 3D pages and the printer settings from Bambu Studio keep their own terms.</p>
 </main>
-<footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a> · <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">CC BY-NC 4.0</a></span></div></footer>
+<footer><div><span>Kebabstick. <a href="https://github.com/hckmstrrahul">hckmstrrahul</a> × <a href="https://x.com/shreyarao123">shreyarao123</a>, Nov–Dec 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a> · <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">CC BY-NC 4.0</a></span></div></footer>
 <script>
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
 document.getElementById('cp').onclick=async e=>{const b=e.target,s=document.getElementById('src');try{await navigator.clipboard.writeText(s.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(s);b.textContent='Selected, press Cmd+C'}setTimeout(()=>b.textContent='Copy code',2500)};

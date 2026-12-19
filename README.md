@@ -192,10 +192,10 @@ The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy. So far the firmware uses W
 
 [CC BY-NC 4.0](LICENSE). You may copy, print, build, change and share Kebabstick, as long as you give credit and do not use it commercially. Selling the files, prints or built units is not allowed without written permission.
 
-Credit it as: "Kebabstick by [hckmstrrahul](https://github.com/hckmstrrahul/kebabstick), from an idea by [Shreya](https://x.com/shreyarao123). CC BY-NC 4.0."
+Credit it as: "Kebabstick by [hckmstrrahul](https://github.com/hckmstrrahul) × [shreyarao123](https://x.com/shreyarao123). CC BY-NC 4.0."
 
 The three.js files in `docs/vendor/` (MIT) and the Bambu Studio settings in `tools/x2d_template/` keep their own terms.
 
 ## Credits
 
-Idea by [Shreya (@shreyarao123)](https://x.com/shreyarao123). Designed and built by [@hckmstrrahul](https://github.com/hckmstrrahul). Base style inspired by Abstractia Design.
+[hckmstrrahul](https://github.com/hckmstrrahul) × [shreyarao123](https://x.com/shreyarao123), Nov–Dec 2026. Base style inspired by Abstractia Design.

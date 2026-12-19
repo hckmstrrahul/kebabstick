@@ -6,8 +6,8 @@ Read this file first. It says what the project is, where everything lives, how e
 
 A 190 mm desk sculpture of one candlestick from a stock chart: 49 printed beads on a 3 mm brass rod, turned by a small stepper motor in a ribbed base. A knob on the front sets the speed. Hold the knob at zero for 5 seconds and the candle follows a live share price over Wi-Fi ("stock mode").
 
-- Idea: [Shreya (@shreyarao123)](https://x.com/shreyarao123), from her [interactive candlestick](https://candlestick-art-1.vercel.app/option-4.html).
-- Designed and built by [@hckmstrrahul](https://github.com/hckmstrrahul), November to December 2026.
+- By [hckmstrrahul](https://github.com/hckmstrrahul) × [shreyarao123](https://x.com/shreyarao123), Nov–Dec 2026. Always credit it this way, as one pair of names.
+- It grew out of this [interactive candlestick](https://candlestick-art-1.vercel.app/option-4.html).
 - Licence: [CC BY-NC 4.0](LICENSE). Copy, print, build, change and share with credit; no commercial use and no selling of files, prints or built units without written permission. `docs/vendor/` (three.js, MIT) and `tools/x2d_template/` (Bambu Studio settings) keep their own terms.
 
 ## 2. Where things are
@@ -193,5 +193,5 @@ Known weak points:
 - Each printed part is one colour, with no filament changes inside a part.
 - No fit gauges or test strips.
 - Plain language in all docs; the article is written in the first person.
-- Shreya is credited and linked wherever the idea is mentioned.
+- Attribution lines always read `hckmstrrahul × shreyarao123`, with both names linked. Do not split them into "idea by" and "built by".
 - Never commit `secrets.h` or any Wi-Fi details.
