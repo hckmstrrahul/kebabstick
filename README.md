@@ -81,6 +81,52 @@ vercel.json
 | [Motor code](firmware/candlestick_stepper/candlestick_stepper.ino) | One Arduino sketch, with the settings at the top |
 | [Original artwork](https://candlestick-art-1.vercel.app/option-4.html) | The interactive candlestick by [Shreya](https://x.com/shreyarao123) |
 
+## Upgrade Ideas
+
+The XIAO ESP32-C3 has Wi-Fi and Bluetooth Low Energy, and the firmware uses neither yet. None of these is built. All of them need only new firmware: the case stays shut and the wiring stays the same.
+
+### The knob controls other things
+
+| Idea | How it would work |
+|------|------|
+| Volume or media dial | The board pairs with a laptop or phone as a Bluetooth keyboard. Turning the knob changes the volume or moves through a video, and the candle speed follows as it does now. |
+| Scroll wheel or brush-size dial | The same pairing, sending scroll steps or shortcut keys instead. |
+| Smart light dimmer | Over Wi-Fi, the knob sets the brightness of a smart bulb or an LED strip, through WLED, Home Assistant or MQTT. |
+| A second gadget that follows it | Another ESP32 board (about $5) listens over ESP-NOW, a direct radio link between two boards. It could be a second Kebabstick turning in step, a desk fan, or a lamp that brightens as the candle speeds up. |
+
+### Other things control the Kebabstick
+
+| Idea | How it would work |
+|------|------|
+| Live market mode | The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best. |
+| Price alert | The candle stays still until a price crosses a level I set, then spins at full speed. |
+| Phone remote | A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects. |
+| Schedule | The board gets the time from the internet and turns only during market hours, or stops at night. |
+| Focus timer | The candle turns for 25 minutes of work and stops for a 5-minute break. This needs no network at all. |
+| Notifications | It spins up briefly for a calendar event, a finished print or a new message. |
+| Smart home device | It appears in Home Assistant, so voice assistants and automations can start and stop it. |
+
+### Worth adding first
+
+| Idea | How it would work |
+|------|------|
+| Wireless code updates | New firmware uploads over Wi-Fi, so the USB port is only needed for power. |
+| Settings page | Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload. |
+| Reverse | The motor can turn either way. The code only ever turns it one way today. |
+
+### Limits to know
+
+| Limit | What it means |
+|------|------|
+| Bluetooth type | The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones. |
+| Wi-Fi type | 2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board. |
+| The knob only turns | It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume. |
+| The lights follow the motor | The four LEDs are wired to the motor coils. They cannot show anything on their own. |
+| Speed | The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm. |
+| Step timing | Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it. |
+| One radio | Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight. |
+| Free pins | Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care. |
+
 ## Credits
 
 Idea by [Shreya (@shreyarao123)](https://x.com/shreyarao123). Designed and built by [@hckmstrrahul](https://github.com/hckmstrrahul). Base style inspired by Abstractia Design.

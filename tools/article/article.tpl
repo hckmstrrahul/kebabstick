@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
 <img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
-<nav class="toc" aria-label="On this page"><a href="#origin">The idea</a><a href="#chart">The chart</a><a href="#parts">Parts list</a><a href="#mechanism">Mechanism</a><a href="#printed">Printed parts</a><a href="#printer">Printer</a><a href="#colours">Filament colours</a><a href="#wiring">Wiring</a><a href="#speed">Speed and lights</a><a href="#code">Code</a><a href="#assembly">Assembly</a><a href="#lessons">What went wrong</a><a href="#files">Files</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#origin">The idea</a><a href="#chart">The chart</a><a href="#parts">Parts list</a><a href="#mechanism">Mechanism</a><a href="#printed">Printed parts</a><a href="#printer">Printer</a><a href="#colours">Filament colours</a><a href="#wiring">Wiring</a><a href="#speed">Speed and lights</a><a href="#code">Code</a><a href="#assembly">Assembly</a><a href="#lessons">What went wrong</a><a href="#files">Files</a><a href="#next">Upgrade ideas</a></nav>
 
 <h2 id="origin">Where it came from</h2>
 <div class="two o"><div><p>Kebabstick was <a href="https://x.com/shreyarao123">Shreya</a>’s idea. It started on screen, as an interactive candlestick. Slide it from 2D to 3D and a flat chart candle becomes a spinning sculpture, labelled with one day of a stock’s prices, volume and indicators. The more the price swings that day, the faster it spins.</p>
@@ -151,6 +151,39 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf"><b>Nameplate</b><span>1 plate, 0.1 MB</span><code>Candlestick_nameplate_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>
+
+<h2 id="next">Upgrade ideas</h2>
+<p>The board inside has Wi-Fi and Bluetooth, and the code uses neither yet. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
+<h3>The knob controls other things</h3>
+<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<tr><th>Volume or media dial</th><td>The board pairs with a laptop or phone as a Bluetooth keyboard. Turning the knob changes the volume or moves through a video, and the candle speed follows as it does now.</td></tr>
+<tr><th>Scroll wheel or brush-size dial</th><td>The same pairing, sending scroll steps or shortcut keys instead.</td></tr>
+<tr><th>Smart light dimmer</th><td>Over Wi-Fi, the knob sets the brightness of a smart bulb or an LED strip, through WLED, Home Assistant or MQTT.</td></tr>
+<tr><th>A second gadget that follows it</th><td>Another ESP32 board (about $5) listens over ESP-NOW, a direct radio link between two boards. It could be a second Kebabstick turning in step, a desk fan, or a lamp that brightens as the candle speeds up.</td></tr></tbody></table>
+<h3>Other things control the Kebabstick</h3>
+<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<tr><th>Live market mode</th><td>The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best.</td></tr>
+<tr><th>Price alert</th><td>The candle stays still until a price crosses a level I set, then spins at full speed.</td></tr>
+<tr><th>Phone remote</th><td>A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects.</td></tr>
+<tr><th>Schedule</th><td>The board gets the time from the internet and turns only during market hours, or stops at night.</td></tr>
+<tr><th>Focus timer</th><td>The candle turns for 25 minutes of work and stops for a 5-minute break. This needs no network at all.</td></tr>
+<tr><th>Notifications</th><td>It spins up briefly for a calendar event, a finished print or a new message.</td></tr>
+<tr><th>Smart home device</th><td>It appears in Home Assistant, so voice assistants and automations can start and stop it.</td></tr></tbody></table>
+<h3>Worth adding first</h3>
+<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<tr><th>Wireless code updates</th><td>New code uploads over Wi-Fi, so the USB port is only needed for power.</td></tr>
+<tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr>
+<tr><th>Reverse</th><td>The motor can turn either way. The code only ever turns it one way today.</td></tr></tbody></table>
+<h3>Limits to know</h3>
+<table><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody>
+<tr><th>Bluetooth type</th><td>The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones.</td></tr>
+<tr><th>Wi-Fi type</th><td>2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board.</td></tr>
+<tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
+<tr><th>The lights follow the motor</th><td>The four LEDs are wired to the motor coils. They cannot show anything on their own.</td></tr>
+<tr><th>Speed</th><td>The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm.</td></tr>
+<tr><th>Step timing</th><td>Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it.</td></tr>
+<tr><th>One radio</th><td>Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight.</td></tr>
+<tr><th>Free pins</th><td>Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care.</td></tr></tbody></table>
 </main>
 <footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a></span></div></footer>
 <script>
