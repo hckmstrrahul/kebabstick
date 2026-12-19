@@ -380,7 +380,12 @@
      ],
      "extruder": 2
     }
-   ]
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
   },
   {
    "name": "Knob fine flutes",
@@ -393,7 +398,12 @@
      ],
      "extruder": 2
     }
-   ]
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
   },
   {
    "name": "Knob ten-sided",
@@ -406,7 +416,66 @@
      ],
      "extruder": 2
     }
-   ]
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
+  },
+  {
+   "name": "Knob fluted 6 mm",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob fluted 6 mm",
+     "match": [
+      "Knob fluted 6 mm"
+     ],
+     "extruder": 2
+    }
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
+  },
+  {
+   "name": "Knob fine flutes 6 mm",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob fine flutes 6 mm",
+     "match": [
+      "Knob fine flutes 6 mm"
+     ],
+     "extruder": 2
+    }
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
+  },
+  {
+   "name": "Knob ten-sided 6 mm",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob ten-sided 6 mm",
+     "match": [
+      "Knob ten-sided 6 mm"
+     ],
+     "extruder": 2
+    }
+   ],
+   "settings": {
+    "layer_height": "0.24",
+    "sparse_infill_density": "10%",
+    "wall_loops": "2"
+   }
   }
  ],
  "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_stepper_case_X2D.3mf",

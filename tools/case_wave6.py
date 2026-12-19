@@ -127,9 +127,9 @@ def knob(shaft, dimple):
     return U(b, bx([-r-.4, -SLOT/2+.12, TIP-.5], [r+.4, SLOT/2-.12, TIP+2.8]))
 k1, k2 = knob(5.5, False), knob(6.0, True); k1.apply_translation([80, 0, 0]); k2.apply_translation([115, 0, 0])
 # ---- optional knob styles (Dec 19, user's reference photo: a drum with wide round-topped flutes and a plain face). Same keyed 5.5 mm bore, no marker on the face.
-# Dimples on the back tell them apart: 2 = fluted, 3 = fine flutes, 4 = ten-sided. Printed face down like the others.
-def knob_style(kind, h, dimples, x):
-    r = (5.5+.18)/2; tip = h - 7.3; c = lambda q, n=48: Point(0, 0).buffer(q, quad_segs=n)
+# Dimples on the back tell them apart: 2 = fluted, 3 = fine flutes, 4 = ten-sided; the 6 mm ones have one more dimple on the opposite side. Printed face down like the others.
+def knob_style(kind, h, dimples, x, shaft=5.5):
+    r = (shaft+.18)/2; tip = h - 7.3; c = lambda q, n=48: Point(0, 0).buffer(q, quad_segs=n)
     if kind == 'ten':
         out = lambda q: Polygon([(q*math.cos(math.radians(36*i)), q*math.sin(math.radians(36*i))) for i in range(10)]).buffer(-1.6).buffer(1.6, quad_segs=16)
         b = U(*[ex(out(12.5-1.0+.2*k), .2*k, .2*k+.21) for k in range(5)], ex(out(12.5), 1.0, h))
@@ -140,10 +140,11 @@ def knob_style(kind, h, dimples, x):
         for i in range(n):
             t = 2*math.pi*(i+.5)/n; q = [d*math.cos(t), d*math.sin(t)]
             b = D(b, U(cyl(rc, q+[zc], q+[h+1], 64), trimesh.creation.icosphere(subdivisions=3, radius=rc).apply_translation(q+[zc])))
-    dm = [cyl(1.0, [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h-.8], [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h+1], 32) for a in [(k-(dimples-1)/2)*24 for k in range(dimples)]]
+    dm = [cyl(1.0, [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h-.8], [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h+1], 32) for a in [(k-(dimples-1)/2)*24 for k in range(dimples)] + ([180] if shaft == 6.0 else [])]      # 6 mm: one more dimple on the opposite side
     b = D(b, ex(c(r, 32), tip, h+1), ex(c(r+.5, 32), h-1.7, h+1), ex(c(4.2, 32), h-1.2, h+1), *dm)
-    b = U(b, bx([-r-.4, -SLOT/2+.12, tip-.5], [r+.4, SLOT/2-.12, tip+2.8])); b.apply_translation([x, -40, 0]); return b
-styles = {'Knob fluted': knob_style('flute', 14.0, 2, 80), 'Knob fine flutes': knob_style('fine', 12.0, 3, 115), 'Knob ten-sided': knob_style('ten', 10.5, 4, 150)}
+    b = U(b, bx([-r-.4, -SLOT/2+.12, tip-.5], [r+.4, SLOT/2-.12, tip+2.8])); b.apply_translation([x, -40 if shaft == 5.5 else -80, 0]); return b
+styles = {'Knob fluted': knob_style('flute', 14.0, 2, 80), 'Knob fine flutes': knob_style('fine', 12.0, 3, 115), 'Knob ten-sided': knob_style('ten', 10.5, 4, 150),
+          'Knob fluted 6 mm': knob_style('flute', 14.0, 2, 80, 6.0), 'Knob fine flutes 6 mm': knob_style('fine', 12.0, 3, 115, 6.0), 'Knob ten-sided 6 mm': knob_style('ten', 10.5, 4, 150, 6.0)}
 def dot(x):
     m = U(ex(Point(0, 0).buffer(1.6, quad_segs=24), 0, .8), ex(Point(0, 0).buffer(1.35, quad_segs=24), .79, 1.0)); m.apply_translation([x, 40, 0]); return m
 screws = {}
