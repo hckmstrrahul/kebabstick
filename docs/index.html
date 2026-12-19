@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <header><div class="top"><a href="./"><b>Kebabstick</b></a><nav><a href="guide.html">3D build guide</a><a class="x" href="wiring.html">Wiring</a><a class="x" href="builder.html">Colours</a><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></nav></div>
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
 <p class="by"><a href="https://x.com/shreyarao123">Shreya</a>’s idea. I designed and built it.<br>November to December 2026.</p>
-<dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 7 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
+<dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 8 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
 <div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
 <img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
@@ -84,9 +84,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Marker dot</th><td>1</td><td>3.2 × 1</td><td>Shows where the knob points</td></tr>
 <tr><th>Motor screws</th><td>2</td><td>5.6 × 6.8</td><td>Fix the motor to threads printed in the lid</td></tr>
 <tr><th>Light bar</th><td>1</td><td>29.7 × 10.4 × 10.4</td><td>Hollow, clear, with a 0.8 mm front</td></tr>
-<tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr></tbody></table>
+<tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr>
+<tr><th>Legend base (optional)</th><td>2 versions</td><td>74.7 × 75.7 × 3</td><td>A tray under the case, with a cheat sheet on its floor</td></tr></tbody></table>
 <p>Three fits matter most: 3.25 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
 <figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and our two names below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
+<h3 id="legend">The legend base</h3>
+<p>This optional tray sits under the case. A low rim follows the ribs, so the case drops into one place, and the whole thing stands 2 mm taller. The floor of the tray carries a short guide to the knob, the signals and stock mode, in bold, widely spaced letters 3.1 mm tall and raised 0.5 mm. On the tray, a twitch is one short jerk forward, a shake is a jerk forward and straight back, and a sweep is one light running across the four and back. The letters are a separate part, set to print in Silver on the Galaxy Green tray. The case covers it. Lift the Kebabstick off to read it.</p>
+<p>The plate holds two versions. One fits the current case, with ribs on the front. The other has a flat front, for the first case in the photo. Print only the one you need: delete the other first. I have not printed either yet.</p>
+<figure class="m"><img src="img/legend.webp?v=6" width="1090" height="530" loading="lazy" alt="Top view of the two legend bases, one with a ribbed front edge and one with a flat front edge. Raised text in three groups. Knob: turn = speed; hold at 0 for 5 s = stock mode. Signal: 1 twitch, 1 sweep = stock on; 1 shake, 1 blink = no Wi-Fi; 2 shakes, 2 blinks = market shut. Stock price: up = motor clockwise; down = motor anticlockwise; big move = faster."><figcaption>Drawing of both versions from above: ribbed front on the left, flat front on the right.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
 <p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 6½ hours and 102 g of filament, going by Bambu Studio’s estimates. The optional jacket adds about 1½ hours and 10 g.</p>
@@ -95,6 +100,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Case</th><td>4</td><td>0.20 mm</td><td>15%</td><td>3 h 15 min</td><td>73 g</td></tr>
 <tr><th>Jacket (optional)</th><td>1</td><td>0.20 mm</td><td>15%</td><td>1 h 29 min</td><td>10 g</td></tr>
 <tr><th>Knob styles (optional)</th><td>1</td><td>0.24 mm</td><td>10%</td><td>43 min</td><td>15 g</td></tr>
+<tr><th>Legend base (optional)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>about 40 min each</td><td>11 g each</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
@@ -113,34 +119,102 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <g><g class="wire"><path d="M600 238H690V272H760" class="halo"></path><path d="M600 238H690V272H760" class="w edge" stroke="#999"></path><path d="M600 238H690V272H760" class="w" stroke="#111"></path></g><g class="wire"><path d="M440 276H335V266H257" class="halo"></path><path d="M440 276H335V266H257" class="w" stroke="#8c9196"></path></g><g class="wire"><path d="M600 276H622V112H335V210H257" class="halo"></path><path d="M600 276H622V112H335V210H257" class="w" stroke="#e05fa0"></path></g><g class="wire"><path d="M440 238H257" class="halo"></path><path d="M440 238H257" class="w edge" stroke="#6f7478"></path><path d="M440 238H257" class="w" stroke="#ffffff"></path></g><g class="wire"><path d="M600 200H715V240H760" class="halo"></path><path d="M600 200H715V240H760" class="w" stroke="#d8342c"></path></g><g class="wire"><path d="M600 314H760" class="halo"></path><path d="M600 314H760" class="w" stroke="#9254c8"></path></g><g class="wire"><path d="M440 390H420V480H639V346H760" class="halo"></path><path d="M440 390H420V480H639V346H760" class="w" stroke="#2477c9"></path></g><g class="wire"><path d="M440 352H405V495H657V378H760" class="halo"></path><path d="M440 352H405V495H657V378H760" class="w" stroke="#2f9e58"></path></g><g class="wire"><path d="M440 314H390V510H675V410H760" class="halo"></path><path d="M440 314H390V510H675V410H760" class="w" stroke="#f0c419"></path></g></g><g><circle cx="440" cy="200" r="8" class="pad" data-p="440,200"></circle><text x="454" y="205" text-anchor="start">D0</text><circle cx="440" cy="238" r="8" class="pad" data-p="440,238"></circle><text x="454" y="243" text-anchor="start">D1</text><circle cx="440" cy="276" r="8" class="pad" data-p="440,276"></circle><text x="454" y="281" text-anchor="start">D2</text><circle cx="440" cy="314" r="8" class="pad" data-p="440,314"></circle><text x="454" y="319" text-anchor="start">D3</text><circle cx="440" cy="352" r="8" class="pad" data-p="440,352"></circle><text x="454" y="357" text-anchor="start">D4</text><circle cx="440" cy="390" r="8" class="pad" data-p="440,390"></circle><text x="454" y="395" text-anchor="start">D5</text><circle cx="440" cy="428" r="8" class="pad" data-p="440,428"></circle><text x="454" y="433" text-anchor="start">D6</text><circle cx="600" cy="200" r="8" class="pad" data-p="600,200"></circle><text x="586" y="205" text-anchor="end">5V</text><circle cx="600" cy="238" r="8" class="pad" data-p="600,238"></circle><text x="586" y="243" text-anchor="end">GND</text><circle cx="600" cy="276" r="8" class="pad" data-p="600,276"></circle><text x="586" y="281" text-anchor="end">3V3</text><circle cx="600" cy="314" r="8" class="pad" data-p="600,314"></circle><text x="586" y="319" text-anchor="end">D10</text><circle cx="600" cy="352" r="8" class="pad" data-p="600,352"></circle><text x="586" y="357" text-anchor="end">D9</text><circle cx="600" cy="390" r="8" class="pad" data-p="600,390"></circle><text x="586" y="395" text-anchor="end">D8</text><circle cx="600" cy="428" r="8" class="pad" data-p="600,428"></circle><text x="586" y="433" text-anchor="end">D7</text><circle cx="760" cy="240" r="8" class="pad" data-p="760,240"></circle><text x="774" y="245" text-anchor="start">+</text><circle cx="760" cy="272" r="8" class="pad" data-p="760,272"></circle><text x="774" y="277" text-anchor="start">−</text><circle cx="760" cy="314" r="8" class="pad" data-p="760,314"></circle><text x="774" y="319" text-anchor="start">IN4</text><circle cx="760" cy="346" r="8" class="pad" data-p="760,346"></circle><text x="774" y="351" text-anchor="start">IN3</text><circle cx="760" cy="378" r="8" class="pad" data-p="760,378"></circle><text x="774" y="383" text-anchor="start">IN2</text><circle cx="760" cy="410" r="8" class="pad" data-p="760,410"></circle><text x="774" y="415" text-anchor="start">IN1</text><circle cx="257" cy="210" r="8" class="pad" data-p="257,210"></circle><text x="243" y="215" text-anchor="end"></text><circle cx="257" cy="238" r="8" class="pad" data-p="257,238"></circle><text x="243" y="243" text-anchor="end"></text><circle cx="257" cy="266" r="8" class="pad" data-p="257,266"></circle><text x="243" y="271" text-anchor="end"></text></g><g><circle cx="790" cy="448" r="17" fill="#ff5a3c" opacity="0.014332621715053838"></circle><circle cx="790" cy="448" r="8" fill="#6b2a22"></circle><circle cx="790" cy="448" r="8" fill="#ff6a48" opacity="0.026059312209188792"></circle><text x="790" y="477" text-anchor="middle" style="font-size:11px">A</text><circle cx="830" cy="448" r="17" fill="#ff5a3c" opacity="0.014332621715053838"></circle><circle cx="830" cy="448" r="8" fill="#6b2a22"></circle><circle cx="830" cy="448" r="8" fill="#ff6a48" opacity="0.026059312209188792"></circle><text x="830" y="477" text-anchor="middle" style="font-size:11px">B</text><circle cx="870" cy="448" r="17" fill="#ff5a3c" opacity="0.014332621715053838"></circle><circle cx="870" cy="448" r="8" fill="#6b2a22"></circle><circle cx="870" cy="448" r="8" fill="#ff6a48" opacity="0.026059312209188792"></circle><text x="870" y="477" text-anchor="middle" style="font-size:11px">C</text><circle cx="910" cy="448" r="17" fill="#ff5a3c" opacity="0.014332621715053838"></circle><circle cx="910" cy="448" r="8" fill="#6b2a22"></circle><circle cx="910" cy="448" r="8" fill="#ff6a48" opacity="0.026059312209188792"></circle><text x="910" y="477" text-anchor="middle" style="font-size:11px">D</text></g></svg></div><figcaption>The knob’s second outer leg goes to D2, which the code holds at 0 V. That way no two wires have to share the ground pad. Follow each wire in the <a href="wiring.html">interactive diagram</a>.</figcaption></figure>
 
 <h2 id="speed">Make it turn</h2>
-<p>The motor moves in tiny half-steps, about 4,076 for each turn of the candle. The code reads the knob 100 times a second and sets the time between steps. The bottom 4% of the knob is off, and the rest is spread evenly from 1 to 7 rpm.</p>
-<figure class="m"><div class="ch" id="c1"></div><figcaption>At full knob, one turn takes 8.6 seconds. Just above the stop, it takes a minute.</figcaption></figure>
+<p>The motor moves in tiny half-steps, about 4,076 for each turn of the candle. The code reads the knob 100 times a second and sets the time between steps. The bottom 4% of the knob is off, and the rest is spread evenly from 1 to 8 rpm.</p>
+<figure class="m"><div class="ch" id="c1"></div><figcaption>At full knob, one turn takes 7.5 seconds. Just above the stop, it takes a minute.</figcaption></figure>
 <p>The LEDs are wired to the motor’s coils, so they can’t be controlled separately. To make a spot of light seem to travel, the code varies the power to each coil. Below half knob, it also adds a faint glow to the resting ones.</p>
 <figure class="sq"><div class="sc"><svg viewBox="0 0 660 212" role="img" aria-label="Eight half-steps. One or two of the four coils are on at each step, and the matching LEDs light with them."><text x="62" y="58" text-anchor="end">LED A</text><rect x="80" y="34" width="66" height="36" rx="4" fill="#e2502f"/><rect x="152" y="34" width="66" height="36" rx="4" fill="#e2502f"/><rect x="224" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="368" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="512" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="34" width="66" height="36" rx="4" fill="#e2502f"/><text x="62" y="102" text-anchor="end">LED B</text><rect x="80" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="224" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="296" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="368" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="512" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><text x="62" y="146" text-anchor="end">LED C</text><rect x="80" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="224" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="368" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="440" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="512" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><text x="62" y="190" text-anchor="end">LED D</text><rect x="80" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="224" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="368" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="166" width="66" height="36" rx="4" fill="#e2502f"/><rect x="512" y="166" width="66" height="36" rx="4" fill="#e2502f"/><rect x="584" y="166" width="66" height="36" rx="4" fill="#e2502f"/><text x="113" y="22" text-anchor="middle">1</text><text x="185" y="22" text-anchor="middle">2</text><text x="257" y="22" text-anchor="middle">3</text><text x="329" y="22" text-anchor="middle">4</text><text x="401" y="22" text-anchor="middle">5</text><text x="473" y="22" text-anchor="middle">6</text><text x="545" y="22" text-anchor="middle">7</text><text x="617" y="22" text-anchor="middle">8</text></svg></div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
+<h3 id="stock">Stock mode</h3>
+<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share, then answers with a signal. The sample share is <code>GROWW</code>, the listed stock of the trading app <a href="https://groww.in">Groww</a>, which is also where the price comes from. Any share on India’s NSE works: change one line. I have tested it on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.</p>
+<table class="st"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
+<tr><th>1 twitch, 1 sweep: one jerk forward, then one light runs across the four and back</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
+<tr><th>1 shake, 1 blink: one jerk forward and straight back, then all four lights blink once</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
+<tr><th>2 shakes, 2 blinks: forward and back twice, then two blinks</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
+<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns clockwise, seen from above. That is also the way it turns in knob mode. Below the average, it turns anticlockwise. A flat price gives 2 rpm, and a move of 0.15% gives the full 8 rpm.</p>
+<p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
+<p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
+
+<h3 id="read">How to read the candle</h3>
+<table class="st"><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody>
+<tr><th>Steady turning, a bright spot travelling across the lights</th><td>Knob mode. The knob sets the speed, 1 to 8 rpm.</td></tr>
+<tr><th>Stopped, all four lights fading in and out together</th><td>The knob is at zero.</td></tr>
+<tr><th>Stopped, lights pulsing quickly</th><td>The knob has been at zero for 5 seconds and the board is fetching a price.</td></tr>
+<tr><th>1 twitch and 1 sweep, then slow turning</th><td>Stock mode has started.</td></tr>
+<tr><th>Turning clockwise, seen from above</th><td>Stock mode: the price is above its average of the last minute.</td></tr>
+<tr><th>Turning anticlockwise, with the light spot running backwards</th><td>Stock mode: the price is below that average.</td></tr>
+<tr><th>Turning faster</th><td>Stock mode: the price is further from the average. A 0.15% gap gives full speed.</td></tr>
+<tr><th>A short burst of speed, or a short slow-down</th><td>Stock mode: a trade just moved the price with the trend (burst) or against it (slow-down).</td></tr>
+<tr><th>A soft flare of all the lights</th><td>The knob was moved or, in stock mode, the price changed.</td></tr>
+<tr><th>The candle stops, then 1 shake and 1 blink</th><td>Wi-Fi is missing, or was lost for 30 seconds.</td></tr>
+<tr><th>The candle stops, then 2 shakes and 2 blinks</th><td>No live price for 30 seconds. The market has usually just shut.</td></tr></tbody></table>
+
+<h3 id="fetch">Where the price comes from</h3>
+<p>Groww’s website loads its prices from a web address that needs no login. The board asks the same address over Wi-Fi every 3 seconds, with the share’s ticker at the end:</p>
+<div class="code"><pre tabindex="0"><code>https://groww.in/v1/api/stocks_data/v1/accord_points/exchange/NSE/segment/CASH/latest_prices_ohlc/GROWW</code></pre></div>
+<p>The answer is a short piece of text. The code reads two numbers from it: <code>ltp</code>, the last traded price, and <code>lastTradeTime</code>, when that trade happened. The board gets the real time from an internet clock. If the last trade is more than 3 minutes old, the price counts as not live. That one test covers nights, weekends and holidays.</p>
+<p>The fetch runs as its own task on the board, and the motor steps come from a timer, so the candle does not pause while a price loads. Prices are only fetched after the 5-second hold and while stock mode is running.</p>
+<p>This address is not an official Groww service. It can change or stop without notice, and the code does not check the website’s security certificate. Nothing private is sent: only the ticker.</p>
+
 <h2 id="code">The code</h2>
-<p>To upload it, install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a> and the <a href="https://github.com/espressif/arduino-esp32">ESP32 boards package</a>, choose <b>XIAO_ESP32C3</b> and press Upload. The speeds and light effects are at the top, ready to adjust.</p>
-<div class="code"><div><code>candlestick_stepper.ino</code><button id="cp">Copy code</button></div><pre tabindex="0"><code id="src">// Candlestick: continuous one-way turning, speed set by the front knob.
+<p>To upload it, install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a> and the <a href="https://github.com/espressif/arduino-esp32">ESP32 boards package</a>, choose <b>XIAO_ESP32C3</b> and press Upload. The speeds, the light effects and the share for stock mode are at the top, ready to adjust.</p>
+<h3 id="wifi">Set up your own Wi-Fi and share</h3>
+<p>The Wi-Fi name and password are not in the published code. They live in a file called <code>secrets.h</code>, which stays on your computer and is never uploaded to GitHub.</p>
+<table class="st"><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody>
+<tr><th>1. Make the file</th><td>In <code>firmware/candlestick_stepper</code>, copy <code>secrets.example.h</code> and name the copy <code>secrets.h</code>.</td></tr>
+<tr><th>2. Fill it in</th><td>Put your network name and password inside the quotes of <code>WIFI1_NAME</code> and <code>WIFI1_PASS</code>. A second network, such as a phone hotspot, goes in <code>WIFI2_NAME</code> and <code>WIFI2_PASS</code>, or leave both empty. The board joins whichever it finds.</td></tr>
+<tr><th>3. Check the network</th><td>It must be 2.4 GHz. On an iPhone hotspot, turn on Maximise Compatibility.</td></tr>
+<tr><th>4. Pick a share</th><td>Change <code>STOCK = "GROWW"</code> near the top of the code to any NSE ticker, written as it appears on groww.in, such as <code>RELIANCE</code>.</td></tr>
+<tr><th>5. Upload</th><td>Upload the code again. Without <code>secrets.h</code>, everything except stock mode still works.</td></tr></tbody></table>
+<p>To see stock mode when the market is shut, set <code>TEST_PRICES</code> to <code>true</code> and upload. The board then uses made-up prices and needs no Wi-Fi.</p>
+<div class="code"><div><code>candlestick_stepper.ino</code><button id="cp">Copy code</button></div><pre tabindex="0"><code id="src">// Candlestick: turning speed set by the front knob, plus a stock mode that follows a live share price.
 // XIAO ESP32-C3 + ULN2003 board + 28BYJ-48 (5 V) + 10k potentiometer.
 //   ULN2003  IN1 -&gt; D3   IN2 -&gt; D4   IN3 -&gt; D5   IN4 -&gt; D10   + -&gt; 5V   - -&gt; GND
 //   Knob     outer leg -&gt; 3V3   middle leg -&gt; D1   other outer leg -&gt; D2
 //            (D2 is held at 0 V as the knob's ground, so no wires share a pad. GND works too.)
 // Knob fully down = stopped.
 //
+// Stock mode: hold the knob at zero for 5 seconds. The board answers with a signal:
+//   1 twitch (a jerk forward), 1 sweep (one light runs across and back)   price is live: stock mode starts, slowly
+//   1 shake (a jerk forward and back), 1 blink                            no Wi-Fi: stays stopped
+//   2 shakes, 2 blinks                                                    Wi-Fi but no live price (market shut): stays stopped
+// In stock mode the candle turns clockwise (seen from above, the same way as knob mode) while the price is
+// above its last-minute average and anticlockwise while it is below, faster for bigger moves. Every new trade also gives a short push:
+// with the trend it speeds up for a couple of seconds, against the trend it slows. Turning the knob up takes over at once.
+// To ask again, turn the knob up, then hold it at zero for 5 seconds.
+// Wi-Fi names and passwords go in secrets.h (copy secrets.example.h).
+//
 // Lights: the four LEDs on the driver board are wired to the motor coils, so they always
 // show the coil pulses. The effects work around that:
 //   turning        the coil pulses are too fast to see, so a slow wave of coil power runs on top:
-//                  a bright spot travels across the four lights, faster as the knob goes up
-//   knob touched   a short, soft flare
+//                  a bright spot travels across the four lights, faster as the speed goes up,
+//                  and the other way when the candle turns the other way
+//   knob touched   a short, soft flare (in stock mode: each time the price changes)
 //   stopped        all four fade softly in and out together (no chase), too weak to move the motor
 
 #include "driver/gpio.h"
+#include "esp_timer.h"
 #include &lt;Preferences.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;WiFiMulti.h&gt;
+#include &lt;WiFiClientSecure.h&gt;
+#include &lt;HTTPClient.h&gt;
+#include &lt;time.h&gt;
+#if __has_include("secrets.h")
+#include "secrets.h"
+#endif
+#ifndef WIFI1_NAME
+#define WIFI1_NAME ""
+#define WIFI1_PASS ""
+#endif
+#ifndef WIFI2_NAME
+#define WIFI2_NAME ""
+#define WIFI2_PASS ""
+#endif
 
 // ---- Adjust these ----
 const float MIN_RPM = 1.0;
-const float MAX_RPM = 7.0;       // with the candle on, 10 rpm stalled after a few seconds (Dec 17)
-const bool  REVERSE = false;     // turn the other way
+const float MAX_RPM = 8.0;       // 8 runs without stalling (Dec 20). With the candle on, 10 rpm stalled after a few seconds (Dec 17)
+const bool  REVERSE = false;     // false = clockwise seen from above in knob mode, and for a rising price
 const float DIM_LOW = 0.78;      // lowest coil power at MIN_RPM, 0..1. 0.40 stalled; 0.92 is proven
 const float DIM_HIGH = 0.92;     // and from half knob up. Raise these if the motor stalls; 1.0 = no chase
 const float RAMP = 3.0;          // speed change, rpm per second. Lower = gentler, less likely to slip
@@ -148,6 +222,20 @@ const float FILL = 0.30;         // moving glow in the resting coils at MIN_RPM,
 const float CHASE_MIN = 0.3;     // bright-spot laps per second at MIN_RPM
 const float CHASE_MAX = 5.0;     // and at MAX_RPM; stays slow at the low end, then climbs
 const float IDLE_GLOW = 0.04;    // stopped-glow brightness. Keep at 0.05 or less; 0 = dark when stopped
+
+const char* STOCK = "GROWW";     // NSE ticker, as written on groww.in
+const float STOCK_RPM = 2.0;     // speed while the price is flat
+const float MOVE_FULL = 0.15;    // price move against its last-minute average, in %, that gives MAX_RPM. Lower = livelier
+const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction
+const float TICK_FULL = 0.05;    // a jump between two prices, in %, that gives a full-size push. Lower = livelier
+const float PUSH_FADE = 2.0;     // seconds for a push to fade
+const uint32_t HOLD_MS = 5000;   // knob at zero this long asks for stock mode
+const uint32_t POLL_MS = 3000;   // new price this often
+const uint32_t STALE_S = 180;    // a last trade older than this means the market is shut
+const uint32_t LOST_MS = 30000;  // in stock mode, no live price for this long = stop
+const int   TWITCH = 113;        // signal twitch in half steps, about 10 degrees
+const float SIGNAL_GLOW = 0.35;  // signal light brightness. All four coils are on together, so keep it under 0.5
+const bool  TEST_PRICES = false; // true = made-up prices and no Wi-Fi needed, to try stock mode with the market shut
 // ----------------------
 
 const int COIL[4] = {D3, D4, D5, D10};
@@ -158,19 +246,40 @@ const uint8_t SEQ[8] = {0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 
 
 const int PWM_HZ = 20000, PWM_BITS = 10, FULL = 1023;
 
-float knob = 0, target = 0, rpm = 0, flare = 0, settled = 0;
-float level[4] = {0, 0, 0, 0}, rest[4] = {0, 0, 0, 0}, chase = 0;   // per-coil power when on and when resting, bright-spot position 0..1
-int phase = 0;
-uint32_t lastStep = 0, lastRead = 0, lastPrint = 0;
+float knob = 0, target = 0, flare = 0, settled = 0, chase = 0;   // chase = bright-spot position 0..1
+volatile float rpm = 0;                                          // signed: below zero turns the other way
+volatile float level[4] = {0, 0, 0, 0}, rest[4] = {0, 0, 0, 0};  // per-coil power when on and when resting
+volatile int burst = 0;                                          // signal twitch: half steps still to do, signed
+uint32_t lastRead = 0, lastPrint = 0;
 
-void coils(uint8_t m) {
-  for (int i = 0; i &lt; 4; i++) ledcWrite(COIL[i], ((m &gt;&gt; i) &amp; 1) ? (uint32_t)(FULL * level[i]) : (uint32_t)(FULL * rest[i]));
+// ---- Motor steps. A timer does these, so fetching a price never makes the candle stutter. ----
+// Nothing else writes to the coil pins: the rest of the code only sets rpm, burst, level and rest.
+esp_timer_handle_t stepTimer;
+void stepTick(void*) {
+  static int phase = 0;
+  static int64_t due = 0;
+  static uint32_t last[4] = {9999, 9999, 9999, 9999};
+  float r = rpm;
+  int d = 0;
+  uint32_t gap = 5000;                                   // stopped: only the lights are refreshed
+  bool twitch = burst != 0;
+  if (twitch) { d = burst &gt; 0 ? 1 : -1; burst -= d; gap = 2900; }            // about 5 rpm
+  else if (fabsf(r) &gt; 0.05f) { d = r &gt; 0 ? 1 : -1; gap = min(50000.0f, 60.0e6f / (fabsf(r) * STEPS_PER_REV)); }
+  uint8_t m = 0;
+  if (d) { phase = (phase + (REVERSE ? -d : d)) &amp; 7; m = SEQ[phase]; }
+  for (int i = 0; i &lt; 4; i++) {
+    uint32_t v = (uint32_t)(FULL * (((m &gt;&gt; i) &amp; 1) ? (twitch ? 1.0f : level[i]) : rest[i]));
+    if (v != last[i]) { last[i] = v; ledcWrite(COIL[i], v); }
+  }
+  int64_t now = esp_timer_get_time();
+  due = max(due + gap, now + 100);
+  esp_timer_start_once(stepTimer, due - now);
 }
 
 void updateChase() {             // 100 times a second
-  float s = constrain((rpm - MIN_RPM) / (MAX_RPM - MIN_RPM), 0.0f, 1.0f);
-  chase += (CHASE_MIN + (CHASE_MAX - CHASE_MIN) * s * s) * 0.01f;
-  if (chase &gt;= 1) chase -= 1;
+  float a = fabsf(rpm), s = constrain((a - MIN_RPM) / (MAX_RPM - MIN_RPM), 0.0f, 1.0f);
+  chase += (rpm &lt; 0 ? -1 : 1) * (CHASE_MIN + (CHASE_MAX - CHASE_MIN) * s * s) * 0.01f;
+  chase -= floorf(chase);
   float low = max(0.0f, 1 - 4 * s * s);      // 1 at MIN_RPM, 0 from half knob up
   float dim = DIM_HIGH + (DIM_LOW - DIM_HIGH) * low;
   for (int i = 0; i &lt; 4; i++) {
@@ -179,6 +288,7 @@ void updateChase() {             // 100 times a second
     rest[i] = FILL * low * w * w;
   }
 }
+void allLights(float v) { for (int i = 0; i &lt; 4; i++) rest[i] = v; }
 
 // The knob pulls its pin firmly to one value. If the middle wire is loose, the pin instead follows
 // the chip's own weak pull-down and pull-up, so the two readings come out far apart.
@@ -195,16 +305,125 @@ bool knobLoose() {
   return pullHigh - pullLow &gt; 1500;
 }
 
-void idleGlow(uint32_t ms) {
-  for (int i = 0; i &lt; 4; i++) {
-    float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
-    ledcWrite(COIL[i], (uint32_t)(FULL * IDLE_GLOW * w * w * w));
+// ---- Wi-Fi and prices. This runs as its own task, beside the knob and the motor. ----
+WiFiMulti nets;
+volatile bool fetchNow = false, polling = false, gotOk = false;
+volatile float gotPrice = 0;
+volatile uint32_t gotTrade = 0, gotCount = 0;      // gotCount goes up once for every answer, good or bad
+
+bool online() { return TEST_PRICES || WiFi.status() == WL_CONNECTED; }
+bool live() {                                      // a real price, traded in the last few minutes
+  time_t now = time(nullptr);
+  return gotOk &amp;&amp; now &gt; 1700000000 &amp;&amp; (uint32_t)now - gotTrade &lt; STALE_S;
+}
+
+void fetchPrice() {
+  static WiFiClientSecure web;
+  static HTTPClient http;
+  bool ok = false;
+  float price = 0;
+  uint32_t trade = 0;
+  if (TEST_PRICES) {                               // a slow swing of 0.2% with small jumps on top
+    float t = millis() / 1000.0f;
+    static float walk = 0;
+    walk = constrain(walk + random(-8, 9) * 0.01f, -0.4f, 0.4f);                    // jumps of up to 0.03%, like real trades
+    price = roundf((240.0f * (1 + 0.0015f * sinf(t / 25.0f)) + walk) * 100) / 100;
+    trade = time(nullptr); ok = true;
+  } else {
+    web.setInsecure();                             // the price is public; the site's certificate is not checked
+    http.setReuse(true);
+    http.setConnectTimeout(4000);
+    http.setTimeout(4000);
+    http.setUserAgent("Mozilla/5.0");
+    if (http.begin(web, String("https://groww.in/v1/api/stocks_data/v1/accord_points/exchange/NSE/segment/CASH/latest_prices_ohlc/") + STOCK)) {
+      if (http.GET() == 200) {
+        String s = http.getString();
+        int a = s.indexOf("\"ltp\":"), b = s.indexOf("\"lastTradeTime\":");
+        if (a &gt;= 0 &amp;&amp; b &gt;= 0) {
+          price = s.substring(a + 6).toFloat();
+          trade = strtoul(s.c_str() + b + 16, nullptr, 10);
+          ok = price &gt; 0;
+        }
+      }
+      http.end();
+    }
+  }
+  gotPrice = price; gotTrade = trade; gotOk = ok;
+  gotCount = gotCount + 1;
+}
+
+void netTask(void*) {
+  uint32_t lastJoin = 0, lastFetch = 0;
+  bool clock = false;
+  if (TEST_PRICES) { struct timeval tv = {1800000000, 0}; settimeofday(&amp;tv, nullptr); }
+  else {
+    WiFi.mode(WIFI_STA);
+    if (strlen(WIFI1_NAME)) nets.addAP(WIFI1_NAME, WIFI1_PASS);
+    if (strlen(WIFI2_NAME)) nets.addAP(WIFI2_NAME, WIFI2_PASS);
+  }
+  for (;;) {
+    uint32_t ms = millis();
+    if (!online() &amp;&amp; (lastJoin == 0 || ms - lastJoin &gt; 15000)) { nets.run(6000); lastJoin = millis(); }
+    if (online() &amp;&amp; !clock &amp;&amp; !TEST_PRICES) { configTime(19800, 0, "pool.ntp.org", "time.google.com"); clock = true; }
+    if (online() &amp;&amp; (fetchNow || (polling &amp;&amp; millis() - lastFetch &gt;= POLL_MS))) {
+      fetchNow = false;
+      lastFetch = millis();
+      fetchPrice();
+    }
+    vTaskDelay(pdMS_TO_TICKS(50));
   }
 }
 
+// ---- Modes ----
+enum Mode { BY_KNOB, ASKING, SIGNAL, BY_STOCK };
+enum Sig { S_START, S_NO_WIFI, S_NO_PRICE };
+Mode mode = BY_KNOB;
+Sig sig = S_START;
+bool armed = true, sigRunning = false;
+int sigStage = 0;
+uint32_t zeroSince = 0, modeAt = 0, sigAt = 0, lastGood = 0, seen = 0;
+float avg = 0, movePct = 0, lastPrice = 0, push = 0, stockDir = 1;
+
+void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunning = false; sigStage = 0; }
+
+// Twitches first, 450 ms apart, then the lights. Returns true when it is over.
+bool runSignal(uint32_t t) {
+  int n = sig == S_START ? 1 : sig == S_NO_WIFI ? 2 : 4;
+  if (sigStage &lt; n &amp;&amp; t &gt;= (uint32_t)sigStage * 450) { burst = (sigStage &amp; 1) ? -TWITCH : TWITCH; sigStage++; }
+  if (t &lt; (uint32_t)n * 450) { allLights(0); return false; }
+  uint32_t l = t - n * 450;
+  if (sig != S_START) {                                                        // one blink for no Wi-Fi, two for no price
+    uint32_t end = sig == S_NO_WIFI ? 800 : 1600;
+    allLights((l / 400) % 2 == 0 &amp;&amp; l &lt; end ? SIGNAL_GLOW : 0);
+    return l &gt;= end;
+  }
+  int i = l / 120, on = i &lt; 4 ? i : 7 - i;                                     // start: one light runs across and back
+  for (int k = 0; k &lt; 4; k++) rest[k] = (i &lt; 8 &amp;&amp; k == on) ? SIGNAL_GLOW : 0;
+  return i &gt;= 8;
+}
+
+void newPrice() {                // stock mode, once for every answer
+  if (!live()) return;
+  float p = gotPrice;
+  lastGood = millis();
+  if (avg &lt;= 0) avg = lastPrice = p;
+  avg += (p - avg) * (POLL_MS / 60000.0f);               // average of about the last minute
+  movePct = (p - avg) / avg * 100;
+  if (p != lastPrice) {                                  // a new trade: flare, and a push that fades
+    flare = 0.6f;
+    push = constrain(push + (p - lastPrice) / lastPrice * 100 / TICK_FULL, -1.0f, 1.0f);
+    lastPrice = p;
+  }
+  if (fabsf(movePct) &gt;= MOVE_DEAD) stockDir = movePct &gt; 0 ? 1 : -1;
+}
+float stockSpeed() {             // 100 times a second. Direction from the trend; speed from the trend plus the latest pushes
+  push *= 1 - 0.01f / PUSH_FADE;
+  float a = min(1.0f, fabsf(movePct) / MOVE_FULL) + stockDir * push;      // a tick with the trend speeds it up, one against slows it
+  return stockDir * max(MIN_RPM, STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, a));
+}
+
 void setup() {
-  for (int i = 0; i &lt; 4; i++) ledcAttach(COIL[i], PWM_HZ, PWM_BITS);
-  coils(0);
+  for (int i = 0; i &lt; 4; i++) { ledcAttach(COIL[i], PWM_HZ, PWM_BITS); ledcWrite(COIL[i], 0); }
   pinMode(KNOB_GND, OUTPUT);
   digitalWrite(KNOB_GND, LOW);
   delay(5);
@@ -216,33 +435,78 @@ void setup() {
   mem.begin("candle");
   saved = mem.getFloat("knob", 0);
   knob = settled = still = loose ? saved : analogRead(KNOB);      // no contact at power-up: use the last position
+  esp_timer_create_args_t a = {};
+  a.callback = stepTick;
+  a.name = "step";
+  esp_timer_create(&amp;a, &amp;stepTimer);
+  esp_timer_start_once(stepTimer, 5000);
+  if (TEST_PRICES || strlen(WIFI1_NAME) || strlen(WIFI2_NAME)) xTaskCreate(netTask, "net", 12288, nullptr, 1, nullptr);
 }
 
 void loop() {
   uint32_t ms = millis();
-  if (ms - lastRead &gt;= 10) {     // 100 times a second: read the knob, ease the speed
+  if (ms - lastRead &gt;= 10) {     // 100 times a second: read the knob, pick the speed, ease towards it
     lastRead = ms;
     loose = knobLoose();
     if (!loose) knob += (analogRead(KNOB) - knob) * 0.08f;   // loose wire: keep the last speed
     if (fabsf(knob - still) &gt; 60) { still = knob; stillSince = ms; }
     if (!loose &amp;&amp; ms - stillSince &gt; 5000 &amp;&amp; fabsf(knob - saved) &gt; 100) { saved = knob; mem.putFloat("knob", saved); }
     float k = constrain(knob / 4000.0f, 0.0f, 1.0f);
-    target = k &lt; 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
-    rpm += constrain(target - rpm, -RAMP * 0.01f, RAMP * 0.01f);
+    bool up = k &gt;= (mode == BY_KNOB ? 0.04f : 0.06f);
+    if (up) {                    // the knob always wins
+      if (mode != BY_KNOB) { mode = BY_KNOB; polling = false; burst = 0; }
+      armed = true;
+      zeroSince = ms;
+    }
+    float r = rpm;
+    switch (mode) {
+      case BY_KNOB:
+        target = k &lt; 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
+        if (!up &amp;&amp; armed &amp;&amp; r == 0 &amp;&amp; ms - zeroSince &gt;= HOLD_MS) {   // also with a loose knob wire, as long as it last read zero
+          armed = false; mode = ASKING; modeAt = ms; seen = gotCount;
+          if (online()) fetchNow = true;
+        }
+        break;
+      case ASKING:               // waiting for one fresh answer
+        target = 0;
+        if (!online()) startSignal(S_NO_WIFI);
+        else if (gotCount != seen) startSignal(live() ? S_START : S_NO_PRICE);
+        else if (ms - modeAt &gt; 9000) startSignal(S_NO_PRICE);
+        break;
+      case SIGNAL:
+        target = 0;
+        break;
+      case BY_STOCK:
+        if (gotCount != seen) { seen = gotCount; newPrice(); }
+        target = stockSpeed();
+        if (ms - lastGood &gt; LOST_MS) startSignal(online() ? S_NO_PRICE : S_NO_WIFI);
+        break;
+    }
+    r += constrain(target - r, -RAMP * 0.01f, RAMP * 0.01f);
+    if (target == 0 &amp;&amp; fabsf(r) &lt; MIN_RPM) r = 0;
+    rpm = r;
     if (fabsf(knob - settled) &gt; 200) { settled = knob; flare = 1.0f; }   // the knob really moved
     flare *= 0.96f;                                                     // gone in about a second
-    updateChase();
-    if (target == 0 &amp;&amp; rpm &lt; MIN_RPM) { rpm = 0; idleGlow(ms); }
-  }
-  if (rpm &gt; 0.05f) {
-    uint32_t gap = (uint32_t)(60.0e6f / (rpm * STEPS_PER_REV)), now = micros();
-    if (now - lastStep &gt;= gap) {
-      lastStep = now;
-      phase = (phase + (REVERSE ? 7 : 1)) &amp; 7;
-      coils(SEQ[phase]);
+    if (r != 0) updateChase();   // (never both: the step timer could show the chase for an instant in between)
+    else {                       // stopped: the lights are free
+      float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
+      if (mode == ASKING) { w = 0.5f + 0.5f * sinf(ms * 0.02f); allLights(0.12f * w); }      // quick pulse: thinking
+      else if (mode == SIGNAL) {
+        if (!sigRunning) { sigRunning = true; sigAt = ms; }
+        if (runSignal(ms - sigAt)) {
+          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = lastPrice = gotPrice; movePct = 0; push = 0; stockDir = 1; lastGood = ms; seen = gotCount; }
+          else mode = BY_KNOB;   // stays stopped until the knob is turned
+        }
+      }
+      else allLights(IDLE_GLOW * w * w * w);
     }
   }
-  if (ms - lastPrint &gt;= 1000) { lastPrint = ms; Serial.printf("knob %4d  speed %.1f rpm  pulls %4d %4d%s\n", (int)knob, rpm, pullLow, pullHigh, loose ? "  NO KNOB CONTACT, holding" : ""); }
+  if (ms - lastPrint &gt;= 1000) {
+    lastPrint = ms;
+    const char* names[] = {"knob", "asking", "signal", "stock"};
+    Serial.printf("knob %4d  speed %+.1f rpm  pulls %4d %4d  mode %s  wifi %s  price %.2f  move %+.3f%%%s\n", (int)knob, (float)rpm, pullLow, pullHigh,
+                  names[mode], online() ? "yes" : "no", (float)gotPrice, movePct, loose ? "  NO KNOB CONTACT, holding" : "");
+  }
 }</code></pre></div>
 
 <h2 id="assembly">Put it together</h2>
@@ -259,7 +523,7 @@ void loop() {
 
 <h2 id="lessons">What went wrong</h2>
 <h3>The motor stalled</h3>
-<p>With the candle on, 10 rpm stalled within seconds. The moving light made things worse: dimming a coil to 40% also took away the strength needed to turn. The fix was a 7 rpm limit and never less than 78% power.</p>
+<p>With the candle on, 10 rpm stalled within seconds. The moving light made things worse: dimming a coil to 40% also took away the strength needed to turn. The fix was a 7 rpm limit and never less than 78% power. Later I moved the motor steps onto a timer and raised the limit to 8 rpm, which also runs without stalling.</p>
 <h3>It slowed down by itself</h3>
 <p>At full knob, the candle ran well and then crept. It looked like a weak motor, but a recording showed the board itself asking for less speed.</p>
 <figure class="m"><div class="ch" id="c2"></div><figcaption>Recorded from the board, with the knob at full. After about 50 seconds the knob lost contact, and its drifting signal read as a lower setting.</figcaption></figure>
@@ -279,13 +543,13 @@ void loop() {
 <h2 id="files">The files</h2>
 <p>The print files are Bambu Studio projects, already arranged one colour to a plate. Everything else is in the <a href="https://github.com/hckmstrrahul/kebabstick">GitHub repository</a>.</p>
 <div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 3.0 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
-<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>6 plates (two optional), 5.3 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
+<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>7 plates (three optional), 6.0 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf"><b>Nameplate</b><span>1 plate, 0.1 MB</span><code>Candlestick_nameplate_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>
 
 <h2 id="next">Upgrade ideas</h2>
-<p>The board inside has Wi-Fi and Bluetooth, and the code uses neither yet. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
+<p>The board inside has Wi-Fi and Bluetooth. So far the code uses Wi-Fi for one thing, the <a href="#stock">stock mode</a>. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
 <h3>The knob controls other things</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Volume or media dial</th><td>The board pairs with a laptop or phone as a Bluetooth keyboard. Turning the knob changes the volume or moves through a video, and the candle speed follows as it does now.</td></tr>
@@ -294,7 +558,6 @@ void loop() {
 <tr><th>A second gadget that follows it</th><td>Another ESP32 board (about $5) listens over ESP-NOW, a direct radio link between two boards. It could be a second Kebabstick turning in step, a desk fan, or a lamp that brightens as the candle speeds up.</td></tr></tbody></table>
 <h3>Other things control the Kebabstick</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
-<tr><th>Live market mode</th><td>The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best.</td></tr>
 <tr><th>Price alert</th><td>The candle stays still until a price crosses a level I set, then spins at full speed.</td></tr>
 <tr><th>Phone remote</th><td>A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects.</td></tr>
 <tr><th>Schedule</th><td>The board gets the time from the internet and turns only during market hours, or stops at night.</td></tr>
@@ -304,16 +567,17 @@ void loop() {
 <h3>Worth adding first</h3>
 <table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Wireless code updates</th><td>New code uploads over Wi-Fi, so the USB port is only needed for power.</td></tr>
-<tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr>
-<tr><th>Reverse</th><td>The motor can turn either way. The code only ever turns it one way today.</td></tr></tbody></table>
+<tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr></tbody></table>
 <h3>Limits to know</h3>
 <table class="st"><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody>
 <tr><th>Bluetooth type</th><td>The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones.</td></tr>
+<tr><th>Unofficial price source</th><td>Stock mode reads a price address on Groww’s website that needs no login. It is not an official service, so it can change or stop without notice.</td></tr>
 <tr><th>Wi-Fi type</th><td>2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board.</td></tr>
-<tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
+<tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick. Stock mode uses one: hold it at zero for 5 seconds. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
 <tr><th>The lights follow the motor</th><td>The four LEDs are wired to the motor coils. They cannot show anything on their own.</td></tr>
-<tr><th>Speed</th><td>The candle stalls above 7 rpm, so every idea has to work inside 1 to 7 rpm.</td></tr>
-<tr><th>Step timing</th><td>Wi-Fi can make the motor steps slightly uneven. I expect it not to show at these speeds, but I have not tested it.</td></tr>
+<tr><th>Speed</th><td>The candle stalled at 10 rpm, so every idea has to work inside 1 to 8 rpm.</td></tr>
+<tr><th>Step timing</th><td>The motor steps come from a timer, so Wi-Fi does not disturb them. With stock mode running, the candle turned smoothly.</td></tr>
+<tr><th>Code space</th><td>With Wi-Fi included, the code fills 92% of the board’s storage. Wireless code updates need room for a second copy, so they would need the storage divided differently.</td></tr>
 <tr><th>One radio</th><td>Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight.</td></tr>
 <tr><th>Free pins</th><td>Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care.</td></tr></tbody></table>
 </main>
@@ -327,7 +591,7 @@ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><text x="0"
 notes.forEach(([x,y,t,a,dx,dy])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--mark)" stroke="var(--bg)" stroke-width="2"/><text class="k" x="${X(x)+dx}" y="${Y(y)+dy}" text-anchor="${a}">${t}</text>`);
 box.innerHTML=s+`<g class="hv" style="display:none"><path stroke="var(--muted)"/><circle r="5" fill="var(--mark)" stroke="var(--bg)" stroke-width="2"/></g></svg><div class="tip"></div>`;const svg=box.firstChild,g=svg.querySelector('.hv'),tip=box.lastChild;
 svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),v=((e.clientX-b.left)/b.width*W-L)/(W-L-R)*x1,p=pts.reduce((a,c)=>Math.abs(c[0]-v)<Math.abs(a[0]-v)?c:a),x=X(p[0]),y=Y(p[1]);g.style.display='';g.children[0].setAttribute('d',`M${x} ${T}V${H-B}`);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',y);tip.style.display='block';tip.style.left=Math.min(b.width-70,Math.max(70,x/W*b.width))+'px';tip.style.top=y/H*b.height+'px';tip.textContent=p[2]};svg.onpointerleave=()=>{g.style.display='none';tip.style.display='none'}}
-const rpm=k=>k<=4?0:Math.min(7,1+6*(k/100*4095/4000-.04)/.96),sp=[[0,0,'0%: stopped'],[3.9,0,'Below 4%: stopped'],[4,1,'Just above 4%: 1.0 rpm, 60 s a turn']];for(let k=5;k<=100;k++)sp.push([k,rpm(k),`${k}%: ${rpm(k).toFixed(1)} rpm, ${(60/rpm(k)).toFixed(0)} s a turn`]);
-chart('c1',{pts:sp,x1:100,xt:[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],yt:[0,2,4,6,8],xl:'Knob position',yl:'Speed (rpm)',label:'Speed rises evenly from 1 rpm just above 4% of the knob to 7 rpm at full.',notes:[[4,1,'1 rpm','start',14,18],[50,rpm(50),'3.9 rpm','start',14,18],[100,7,'7 rpm','end',-4,-14]]});
+const rpm=k=>k<=4?0:Math.min(8,1+7*(k/100*4095/4000-.04)/.96),sp=[[0,0,'0%: stopped'],[3.9,0,'Below 4%: stopped'],[4,1,'Just above 4%: 1.0 rpm, 60 s a turn']];for(let k=5;k<=100;k++)sp.push([k,rpm(k),`${k}%: ${rpm(k).toFixed(1)} rpm, ${(60/rpm(k)).toFixed(0)} s a turn`]);
+chart('c1',{pts:sp,x1:100,xt:[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],yt:[0,2,4,6,8],xl:'Knob position',yl:'Speed (rpm)',label:'Speed rises evenly from 1 rpm just above 4% of the knob to 8 rpm at full.',notes:[[4,1,'1 rpm','start',14,18],[50,rpm(50),'4.4 rpm','start',14,18],[100,8,'8 rpm','end',-4,18]]});
 const lg=[[0.0, 4094, 7.0], [1.0, 4094, 7.0], [2.0, 4094, 7.0], [3.0, 4094, 7.0], [4.0, 4094, 7.0], [5.0, 4094, 7.0], [6.0, 4094, 7.0], [7.0, 4094, 7.0], [8.0, 4094, 7.0], [9.0, 4094, 7.0], [10.0, 4094, 7.0], [11.0, 4094, 7.0], [12.0, 4094, 7.0], [13.0, 4094, 7.0], [14.0, 4094, 7.0], [15.0, 4094, 7.0], [16.0, 4094, 7.0], [17.0, 4094, 7.0], [18.0, 4094, 7.0], [19.0, 4094, 7.0], [20.0, 4094, 7.0], [21.0, 4094, 7.0], [22.0, 4094, 7.0], [23.0, 4094, 7.0], [24.0, 4094, 7.0], [25.0, 4094, 7.0], [26.0, 4094, 7.0], [27.0, 4094, 7.0], [28.0, 4094, 7.0], [29.0, 4094, 7.0], [30.0, 4094, 7.0], [31.0, 4094, 7.0], [32.0, 4094, 7.0], [33.0, 4094, 7.0], [34.0, 4094, 7.0], [35.0, 4094, 7.0], [36.0, 4094, 7.0], [37.0, 4094, 7.0], [38.0, 4094, 7.0], [39.0, 4094, 7.0], [40.0, 4094, 7.0], [41.0, 4094, 7.0], [42.0, 4094, 7.0], [43.0, 4094, 7.0], [44.0, 4094, 7.0], [45.0, 4094, 7.0], [46.0, 4094, 7.0], [47.0, 4094, 7.0], [48.0, 4094, 7.0], [49.0, 4094, 7.0], [50.0, 4094, 7.0], [51.0, 2101, 5.7], [52.0, 1480, 3.1], [53.0, 1363, 2.9], [54.0, 1342, 2.8], [55.0, 1276, 2.7], [56.0, 1235, 2.7], [57.0, 1246, 2.7], [58.0, 1231, 2.7], [59.0, 1197, 2.6], [60.0, 1217, 2.7], [61.0, 1225, 2.7], [62.0, 1186, 2.6], [63.0, 1208, 2.6], [64.0, 1189, 2.6], [65.0, 1176, 2.6], [66.0, 1182, 2.6], [67.0, 1136, 2.5], [68.0, 1129, 2.5], [69.0, 1173, 2.6], [70.0, 1132, 2.5], [71.0, 1167, 2.6], [72.0, 1147, 2.5], [73.0, 1134, 2.5], [74.0, 1174, 2.6]];chart('c2',{pts:lg.map(p=>[p[0],p[2],`${p[0]} s: ${p[2].toFixed(1)} rpm`]),x1:75,xt:[[0,'0 s'],[15,'15 s'],[30,'30 s'],[45,'45 s'],[60,'60 s'],[75,'75 s']],yt:[0,2,4,6,8],xl:'Time at full knob',yl:'Speed the board asked for (rpm)',label:'The board asked for 7 rpm for about 50 seconds, then dropped to about 2.6 rpm within a few seconds.',notes:[[50,7,'Contact lost','start',14,5]]});
 </script></body></html>

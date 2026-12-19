@@ -38,7 +38,8 @@
   "3": "Marker dots - Metallic Green",
   "4": "Light bar - Clear PETG",
   "5": "OPTIONAL jacket - Metallic Gold",
-  "6": "OPTIONAL knob styles - Silver"
+  "6": "OPTIONAL knob styles - Silver",
+  "7": "OPTIONAL legend base - Galaxy Green, Silver text"
  },
  "objects": [
   {
@@ -476,10 +477,84 @@
     "sparse_infill_density": "10%",
     "wall_loops": "2"
    }
+  },
+  {
+   "name": "Legend base",
+   "plate": 7,
+   "settings": {
+    "layer_height": "0.12"
+   },
+   "parts": [
+    {
+     "name": "Legend base",
+     "match": [
+      "Legend base"
+     ],
+     "extruder": 1
+    },
+    {
+     "name": "Legend text",
+     "match": [
+      "Legend text"
+     ],
+     "extruder": 2
+    }
+   ],
+   "pos": [
+    88,
+    100
+   ]
+  },
+  {
+   "name": "Legend base flat front",
+   "plate": 7,
+   "settings": {
+    "layer_height": "0.12"
+   },
+   "parts": [
+    {
+     "name": "Legend base flat front",
+     "match": [
+      "Legend base flat front"
+     ],
+     "extruder": 1
+    },
+    {
+     "name": "Legend text flat front",
+     "match": [
+      "Legend text flat front"
+     ],
+     "extruder": 2
+    }
+   ],
+   "pos": [
+    170,
+    100
+   ]
   }
  ],
  "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_stepper_case_X2D.3mf",
  "extra_sources": [
   "/Users/rcb/Documents/dev-personal/kebabstick/models/source/Candlestick_jacket_ears_parts.3mf"
- ]
+ ],
+ "raw": {
+  "wipe_tower_x": [
+   "128",
+   "128",
+   "128",
+   "128",
+   "128",
+   "128",
+   "128"
+  ],
+  "wipe_tower_y": [
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200"
+  ]
+ }
 }
