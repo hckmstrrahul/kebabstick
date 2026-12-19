@@ -34,10 +34,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
 <p class="by"><a href="https://x.com/shreyarao123">Shreya</a>’s idea. I designed and built it.<br>November to December 2026.</p>
 <dl><div><dt>Height</dt><dd>190 mm</dd></div><div><dt>Beads</dt><dd>49</dd></div><div><dt>Speed</dt><dd>1 to 8 rpm</dd></div><div><dt>Power</dt><dd>5 V USB</dd></div></dl>
-<div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a></div></div>
+<div class="btns"><a class="btn p" href="#files">Get the files</a><a class="btn" href="https://candlestick-art-1.vercel.app/option-4.html">See the original</a><a class="btn" href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></div></div>
 <img src="media/kebabstick-photo.jpg" width="1200" height="1500" alt="The finished Kebabstick held in a hand: a stack of red, green, orange, blue, yellow and bronze beads on a green pedestal, above a dark green ribbed box with a gold band, a silver knob and a bronze nameplate."></div></header>
 <main>
-<nav class="toc" aria-label="On this page"><a href="#origin">The idea</a><a href="#chart">The chart</a><a href="#parts">Parts list</a><a href="#mechanism">Mechanism</a><a href="#printed">Printed parts</a><a href="#printer">Printer</a><a href="#colours">Filament colours</a><a href="#wiring">Wiring</a><a href="#speed">Speed and lights</a><a href="#code">Code</a><a href="#assembly">Assembly</a><a href="#lessons">What went wrong</a><a href="#files">Files</a><a href="#next">Upgrade ideas</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#origin">The idea</a><a href="#chart">The chart</a><a href="#parts">Parts list</a><a href="#mechanism">Mechanism</a><a href="#printed">Printed parts</a><a href="#printer">Printer</a><a href="#colours">Filament colours</a><a href="#wiring">Wiring</a><a href="#speed">Speed and lights</a><a href="#code">Code</a><a href="#assembly">Assembly</a><a href="#lessons">What went wrong</a><a href="#files">Files</a><a href="#next">Upgrade ideas</a><a href="#licence">Licence</a></nav>
 
 <h2 id="origin">Where it came from</h2>
 <div class="two o"><div><p>Kebabstick was <a href="https://x.com/shreyarao123">Shreya</a>’s idea. It started on screen, as an interactive candlestick. Slide it from 2D to 3D and a flat chart candle becomes a spinning sculpture, labelled with one day of a stock’s prices, volume and indicators. The more the price swings that day, the faster it spins.</p>
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Case</th><td>4</td><td>0.20 mm</td><td>15%</td><td>3 h 15 min</td><td>73 g</td></tr>
 <tr><th>Jacket (optional)</th><td>1</td><td>0.20 mm</td><td>15%</td><td>1 h 29 min</td><td>10 g</td></tr>
 <tr><th>Knob styles (optional)</th><td>1</td><td>0.24 mm</td><td>10%</td><td>43 min</td><td>15 g</td></tr>
-<tr><th>Legend base (optional)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>about 40 min each</td><td>11 g each</td></tr>
+<tr><th>Legend base (optional, one tray)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>40 min</td><td>11 g</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
@@ -581,6 +581,14 @@ void loop() {
 <tr><th>Code space</th><td>With Wi-Fi included, the code fills 92% of the board’s storage. Wireless code updates need room for a second copy, so they would need the storage divided differently.</td></tr>
 <tr><th>One radio</th><td>Wi-Fi and Bluetooth share one antenna and a small memory. One at a time is safe. Both together may be tight.</td></tr>
 <tr><th>Free pins</th><td>Five pins are free (D0, D6, D7, D8, D9) for a button or a small screen. D8 and D9 also have a job at start-up, so they need care.</td></tr></tbody></table>
+
+<h2 id="licence">Licence</h2>
+<p>Kebabstick is shared under <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">Creative Commons Attribution-NonCommercial 4.0</a> (CC BY-NC 4.0). That covers the 3D models, print files, code, scripts and this article.</p>
+<table class="st"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><th>You may</th><td>Copy, print, build, change and share it.</td></tr>
+<tr><th>You must</th><td>Give credit: “Kebabstick by <a href="https://github.com/hckmstrrahul/kebabstick">hckmstrrahul</a>, from an idea by <a href="https://x.com/shreyarao123">Shreya</a>. CC BY-NC 4.0.”</td></tr>
+<tr><th>You may not</th><td>Use it commercially. Selling the files, prints made from them, or built units is not allowed without written permission.</td></tr></tbody></table>
+<p>The original interactive candlestick belongs to Shreya. The three.js files used by the 3D pages and the printer settings from Bambu Studio keep their own terms.</p>
 </main>
 <footer><div><span>Kebabstick. An idea by <a href="https://x.com/shreyarao123">Shreya</a>, built in November and December 2026.</span><span><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a> · <a href="https://candlestick-art-1.vercel.app/option-4.html">Original artwork</a> · <a href="https://github.com/hckmstrrahul/kebabstick/blob/main/LICENSE">CC BY-NC 4.0</a></span></div></footer>
 <script>
