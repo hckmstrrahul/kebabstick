@@ -126,6 +126,24 @@ def knob(shaft, dimple):
     b = D(b, ex(c(r), TIP, KH+1), ex(c(r+.5), KH-1.7, KH+1), ex(c(4.2), KH-1.2, KH+1), *([cyl(1.1, [0, 7.6, KH-.8], [0, 7.6, KH+1], 32)] if dimple else []))
     return U(b, bx([-r-.4, -SLOT/2+.12, TIP-.5], [r+.4, SLOT/2-.12, TIP+2.8]))
 k1, k2 = knob(5.5, False), knob(6.0, True); k1.apply_translation([80, 0, 0]); k2.apply_translation([115, 0, 0])
+# ---- optional knob styles (Dec 19, user's reference photo: a drum with wide round-topped flutes and a plain face). Same keyed 5.5 mm bore, no marker on the face.
+# Dimples on the back tell them apart: 2 = fluted, 3 = fine flutes, 4 = ten-sided. Printed face down like the others.
+def knob_style(kind, h, dimples, x):
+    r = (5.5+.18)/2; tip = h - 7.3; c = lambda q, n=48: Point(0, 0).buffer(q, quad_segs=n)
+    if kind == 'ten':
+        out = lambda q: Polygon([(q*math.cos(math.radians(36*i)), q*math.sin(math.radians(36*i))) for i in range(10)]).buffer(-1.6).buffer(1.6, quad_segs=16)
+        b = U(*[ex(out(12.5-1.0+.2*k), .2*k, .2*k+.21) for k in range(5)], ex(out(12.5), 1.0, h))
+    else:
+        n, rc, deep, z0 = (12, 4.5, 1.1, 3.2) if kind == 'flute' else (20, 2.6, .8, 2.4)      # flutes, cutter radius, depth, where the flute starts above the face
+        b = U(*[ex(c(KR-1.2+.2*k), .2*k, .2*k+.21) for k in range(6)], ex(c(KR), 1.2, h))
+        d = KR + rc - deep; zc = z0 + math.sqrt(rc*rc - (d-KR)**2)                             # the ball end gives each flute its round top
+        for i in range(n):
+            t = 2*math.pi*(i+.5)/n; q = [d*math.cos(t), d*math.sin(t)]
+            b = D(b, U(cyl(rc, q+[zc], q+[h+1], 64), trimesh.creation.icosphere(subdivisions=3, radius=rc).apply_translation(q+[zc])))
+    dm = [cyl(1.0, [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h-.8], [7.6*math.sin(math.radians(a)), 7.6*math.cos(math.radians(a)), h+1], 32) for a in [(k-(dimples-1)/2)*24 for k in range(dimples)]]
+    b = D(b, ex(c(r, 32), tip, h+1), ex(c(r+.5, 32), h-1.7, h+1), ex(c(4.2, 32), h-1.2, h+1), *dm)
+    b = U(b, bx([-r-.4, -SLOT/2+.12, tip-.5], [r+.4, SLOT/2-.12, tip+2.8])); b.apply_translation([x, -40, 0]); return b
+styles = {'Knob fluted': knob_style('flute', 14.0, 2, 80), 'Knob fine flutes': knob_style('fine', 12.0, 3, 115), 'Knob ten-sided': knob_style('ten', 10.5, 4, 150)}
 def dot(x):
     m = U(ex(Point(0, 0).buffer(1.6, quad_segs=24), 0, .8), ex(Point(0, 0).buffer(1.35, quad_segs=24), .79, 1.0)); m.apply_translation([x, 40, 0]); return m
 screws = {}
@@ -207,7 +225,7 @@ def joint(g):
         o.append(bx([min(sd*28, sd*40), YJ, ZP+g], [max(sd*28, sd*40), YJ+TW/2+PW+g+.5, 90]))
     return U(*o)
 jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joint(.06)], engine='manifold')
-parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback}
+parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback, **styles}
 
 def write3mf(path, parts):
     import zipfile
