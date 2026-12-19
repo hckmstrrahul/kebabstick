@@ -229,7 +229,7 @@ jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joi
 # ---- optional legend base (Dec 20, user's request): a flat tray the case stands in. A low rim follows the ribs so the case drops into place;
 # the floor under the case carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it.
 LEGEND = [('KNOB', 1), ('TURN = SPEED', 0), ('HOLD AT 0 FOR 5 S = STOCK MODE', 0),
-          ('SIGNAL', 1), ('1 TWITCH + 3 FLICKERS = STOCK ON', 0), ('1 SHAKE + 2 BLINKS = NO WI-FI', 0), ('2 SHAKES + SWEEP = MARKET SHUT', 0),
+          ('SIGNAL', 1), ('1 TWITCH, 1 SWEEP = STOCK ON', 0), ('1 SHAKE, 1 BLINK = NO WI-FI', 0), ('2 SHAKES, 2 BLINKS = MARKET SHUT', 0),
           ('STOCK PRICE', 1), ('UP = MOTOR CLOCKWISE', 0), ('DOWN = MOTOR ANTICLOCKWISE', 0), ('BIG MOVE = FASTER', 0)]
 PREVIEW = {}
 ART = [('knob', 'SPEED', 0), ('zero', '0 FOR 5 S = STOCK', 0), ('go', 'STOCK MODE ON', 1), ('shake', 'NO WI-FI', 0), ('shake2', 'MARKET SHUT', 0),
@@ -259,11 +259,17 @@ def legend_base(x0, y0, flat_front=False, art=False):
     from matplotlib.font_manager import FontProperties
     from shapely.affinity import scale as sc
     fp = FontProperties(fname='/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf')
-    def word(t):
-        g = Polygon()
-        for loop in TextPath((0, 0), t, size=10, prop=fp).to_polygons(closed_only=True):
-            if len(loop) > 3: g = g.symmetric_difference(Polygon(loop).buffer(0))
-        return g
+    edge = lambda t: TextPath((0, 0), t + '|', size=10, prop=fp).vertices[:, 0].max(); adv = {}; TRACK = .6      # extra space after every letter, in tenths of the font size, so bold letters do not merge when printed
+    def word(t):                 # set letter by letter
+        g = []; x = 0.0
+        for ch in t:
+            for loop in TextPath((x, 0), ch, size=10, prop=fp).to_polygons(closed_only=True):
+                if len(loop) > 3: g.append(Polygon(loop).buffer(0))
+            if ch not in adv: adv[ch] = edge(ch) - edge('')
+            x += adv[ch] + TRACK
+        o = Polygon()
+        for q in g: o = o.symmetric_difference(q)
+        return o
     capH = word('H').bounds[3]; rows = [(word(t), h) for t, h in LEGEND]
     if art:      # pictures down the left, a few words beside each
         k = 3.6/capH; PITCH, GAP = 6.5, 3.0; out = []; y = (PITCH*(len(ART)-1) + GAP*sum(h for *_, h in ART))/2 - .5
@@ -272,8 +278,8 @@ def legend_base(x0, y0, flat_front=False, art=False):
             y -= GAP if gap else 0
             out += [translate(icon(kind), -21.5, y), translate(sc(word(t), k, k, origin=(0, 0)), -13, y - 1.8)]; y -= PITCH
         rows = []
-    CAP, PITCH, WIDE, GAP, BOLD = 3.6, 4.8, 55.6, 2.2, .07      # BOLD = every stroke thickened by twice this, so thin strokes get two full passes of a 0.4 mm nozzle      # GAP = extra space above the second and third headings
-    k = min(CAP/capH, WIDE/max([g.bounds[2] for g, _ in rows] + [1])); out = out if art else []; top = (PITCH*(len(rows)-1) + GAP*(sum(h for _, h in rows)-1))/2 - .5 - CAP/2; y = top + GAP
+    CAP, PITCH, WIDE, GAP, BOLD = 3.6, 4.8, 55.6, 2.2, .06      # BOLD = every stroke thickened by twice this, so thin strokes get two full passes of a 0.4 mm nozzle      # GAP = extra space above the second and third headings
+    k = min(CAP/capH, (WIDE+2.6)/max([g.bounds[2] for g, _ in rows] + [1])); out = out if art else []; top = (PITCH*(len(rows)-1) + GAP*(sum(h for _, h in rows)-1))/2 - .5 - CAP/2; y = top + GAP      # the long lines are in the middle, away from the round corners, so they may run 2.6 mm further right
     for i, (g, head) in enumerate(rows):
         y -= GAP if head else 0
         g = translate(sc(g, k, k, origin=(0, 0)), -WIDE/2, y); out.append(g)
@@ -281,8 +287,8 @@ def legend_base(x0, y0, flat_front=False, art=False):
         y -= PITCH
     thin = unary_union(out); text = thin.buffer(BOLD, quad_segs=4)
     holes = lambda g: sum(len(q.interiors) for q in (g.geoms if hasattr(g, 'geoms') else [g]))
+    print('legend: cap height %.2f mm, letters %d -> %d pieces, holes %d -> %d' % (capH*k, len(thin.geoms), len(text.geoms), holes(thin), holes(text)))
     assert holes(text) == holes(thin), 'bold closed up a letter'
-    print('legend: cap height %.2f mm, letters %d -> %d pieces' % (capH*k, len(thin.geoms), len(text.geoms)))
     foot = Polygon(p + nrm*(RIB*(wt if flat_front else amp(.8))*abs(np.sin(math.pi*N_RIBS*s))**.8)[:, None]).buffer(.35, quad_segs=8)                  # the case outline just above its bottom edge, plus clearance
     assert text.within(Polygon(p).buffer(-.8)), 'legend text too close to the rim'
     PREVIEW[(flat_front, art)] = text

@@ -6,9 +6,9 @@
 // Knob fully down = stopped.
 //
 // Stock mode: hold the knob at zero for 5 seconds. The board answers with a signal:
-//   one twitch forward, three fast flickers       price is live: stock mode starts, slowly
-//   one twitch forward and back, two slow blinks  no Wi-Fi: stays stopped
-//   two twitches forward and back, lights sweep   Wi-Fi but no live price (market shut): stays stopped
+//   1 twitch (a jerk forward), 1 sweep (one light runs across and back)   price is live: stock mode starts, slowly
+//   1 shake (a jerk forward and back), 1 blink                            no Wi-Fi: stays stopped
+//   2 shakes, 2 blinks                                                    Wi-Fi but no live price (market shut): stays stopped
 // In stock mode the candle turns clockwise (seen from above, the same way as knob mode) while the price is
 // above its last-minute average and anticlockwise while it is below, faster for bigger moves. Every new trade also gives a short push:
 // with the trend it speeds up for a couple of seconds, against the trend it slows. Turning the knob up takes over at once.
@@ -224,9 +224,12 @@ bool runSignal(uint32_t t) {
   if (sigStage < n && t >= (uint32_t)sigStage * 450) { burst = (sigStage & 1) ? -TWITCH : TWITCH; sigStage++; }
   if (t < (uint32_t)n * 450) { allLights(0); return false; }
   uint32_t l = t - n * 450;
-  if (sig == S_START)   { allLights((l / 70) % 2 == 0 && l < 420 ? SIGNAL_GLOW : 0); return l >= 420; }       // three fast flickers
-  if (sig == S_NO_WIFI) { allLights((l / 400) % 2 == 0 && l < 1600 ? SIGNAL_GLOW : 0); return l >= 1600; }    // two slow blinks
-  int i = l / 120, on = i < 4 ? i : 7 - i;                                                                    // one light runs across and back
+  if (sig != S_START) {                                                        // one blink for no Wi-Fi, two for no price
+    uint32_t end = sig == S_NO_WIFI ? 800 : 1600;
+    allLights((l / 400) % 2 == 0 && l < end ? SIGNAL_GLOW : 0);
+    return l >= end;
+  }
+  int i = l / 120, on = i < 4 ? i : 7 - i;                                     // start: one light runs across and back
   for (int k = 0; k < 4; k++) rest[k] = (i < 8 && k == on) ? SIGNAL_GLOW : 0;
   return i >= 8;
 }
