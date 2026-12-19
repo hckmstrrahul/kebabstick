@@ -85,12 +85,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Motor screws</th><td>2</td><td>5.6 × 6.8</td><td>Fix the motor to threads printed in the lid</td></tr>
 <tr><th>Light bar</th><td>1</td><td>29.7 × 10.4 × 10.4</td><td>Hollow, clear, with a 0.8 mm front</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr>
-<tr><th>Legend base (optional)</th><td>1</td><td>74.7 × 75.7 × 3</td><td>A tray under the case, with a cheat sheet on its floor</td></tr></tbody></table>
+<tr><th>Legend base (optional)</th><td>2 versions</td><td>74.7 × 75.7 × 3</td><td>A tray under the case, with a cheat sheet on its floor</td></tr></tbody></table>
 <p>Three fits matter most: 3.25 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
 <figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and our two names below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
 <h3 id="legend">The legend base</h3>
-<p>This optional tray sits under the case. A low rim follows the ribs, so the case drops into one place, and the whole thing stands 2 mm taller. The floor of the tray carries a short guide to the knob, the signals and stock mode, in letters 3.3 mm tall and raised 0.5 mm. The case covers it. Lift the Kebabstick off to read it. I have not printed it yet.</p>
-<figure style="max-width:440px"><img src="img/legend.webp" width="836" height="847" loading="lazy" alt="Top view of the legend base. Raised text in three groups. Knob: turn = speed, 1 to 7 rpm; zero for 5 s = ask for stock. Answer: 1 twitch, 3 flashes = live; 1 back and forth = no Wi-Fi; 2 back and forth = no price. Stock mode: up = usual way, down = reverse; big move = fast; knob up = manual again."><figcaption>Drawing of the legend base from above. It prints in one colour; the letters are shown lighter here so they can be read.</figcaption></figure>
+<p>This optional tray sits under the case. A low rim follows the ribs, so the case drops into one place, and the whole thing stands 2 mm taller. The floor of the tray carries a short guide to the knob, the signals and stock mode, in letters 3.3 mm tall and raised 0.5 mm. The letters are a separate part, set to print in Silver on the Galaxy Green tray. The case covers it. Lift the Kebabstick off to read it.</p>
+<p>The plate holds two versions. One fits the current case, with ribs on the front. The other has a flat front, for the first case in the photo. Print only the one you need: delete the other first. I have not printed either yet.</p>
+<figure class="m"><img src="img/legend.webp?v=2" width="1090" height="530" loading="lazy" alt="Top view of the two legend bases, one with a ribbed front edge and one with a flat front edge. Raised text in three groups. Knob: turn = speed, 1 to 7 rpm; zero for 5 s = ask for stock. Answer: 1 twitch, 3 flashes = live; 1 back and forth = no Wi-Fi; 2 back and forth = no price. Stock mode: up = usual way, down = reverse; big move = fast; knob up = manual again."><figcaption>Drawing of both versions from above: ribbed front on the left, flat front on the right.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
 <p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 6½ hours and 102 g of filament, going by Bambu Studio’s estimates. The optional jacket adds about 1½ hours and 10 g.</p>
@@ -99,7 +100,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Case</th><td>4</td><td>0.20 mm</td><td>15%</td><td>3 h 15 min</td><td>73 g</td></tr>
 <tr><th>Jacket (optional)</th><td>1</td><td>0.20 mm</td><td>15%</td><td>1 h 29 min</td><td>10 g</td></tr>
 <tr><th>Knob styles (optional)</th><td>1</td><td>0.24 mm</td><td>10%</td><td>43 min</td><td>15 g</td></tr>
-<tr><th>Legend base (optional)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>35 min</td><td>11 g</td></tr>
+<tr><th>Legend base (optional)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>about 40 min each</td><td>11 g each</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
@@ -539,7 +540,7 @@ void loop() {
 <h2 id="files">The files</h2>
 <p>The print files are Bambu Studio projects, already arranged one colour to a plate. Everything else is in the <a href="https://github.com/hckmstrrahul/kebabstick">GitHub repository</a>.</p>
 <div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 3.0 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
-<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>7 plates (three optional), 5.7 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
+<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>7 plates (three optional), 6.0 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf"><b>Nameplate</b><span>1 plate, 0.1 MB</span><code>Candlestick_nameplate_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>

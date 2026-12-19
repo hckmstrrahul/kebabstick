@@ -104,7 +104,7 @@ This address is not an official Groww service. It can change or stop without not
 
 ### Legend base
 
-Plate 7 of the case file is an optional tray that sits under the case. A low rim follows the ribs so the case drops into place, and the floor carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it. It prints in 35 minutes with 11 g and is not printed yet.
+Plate 7 of the case file is an optional tray that sits under the case. A low rim follows the ribs so the case drops into place, and the floor carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it. The letters are a separate part, set to Silver on a Galaxy Green tray. The plate holds two versions: one for the current case with ribs on the front, and one with a flat front for the first case. Delete the one you do not need. Each takes about 40 minutes and 11 g. Neither is printed yet.
 
 ## Project Structure
 
