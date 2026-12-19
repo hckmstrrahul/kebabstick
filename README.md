@@ -56,7 +56,7 @@ python3 -m http.server 8420 --directory docs
 
 ## Stock Mode
 
-Hold the knob at zero for 5 seconds. The board fetches the live price of one NSE share (default `GROWW`, set by `STOCK` at the top of the sketch) from Groww's website and answers with a signal. This mode is not tested on the real candle yet.
+Hold the knob at zero for 5 seconds. The board fetches the live price of one NSE share (default `GROWW`, set by `STOCK` at the top of the sketch) from Groww's website and answers with a signal. It is tested on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.
 
 | Signal | Meaning |
 |--------|---------|
@@ -64,7 +64,7 @@ Hold the knob at zero for 5 seconds. The board fetches the live price of one NSE
 | One twitch forward and back, two slow blinks | No Wi-Fi. The candle stays stopped. |
 | Two twitches forward and back, one light runs across and back | Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped. |
 
-In stock mode, a new price arrives every 5 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way; below it, the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm (`MOVE_FULL`). Turning the knob up takes over at once. To ask again, turn the knob up, then hold it at zero for 5 seconds.
+In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way; below it, the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm (`MOVE_FULL`). Every new trade also gives a short push: a tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it (`TICK_FULL`, `PUSH_FADE`). Turning the knob up takes over at once. To ask again, turn the knob up, then hold it at zero for 5 seconds.
 
 To try it when the market is shut, set `TEST_PRICES` to `true`: the board then uses made-up prices and needs no Wi-Fi.
 

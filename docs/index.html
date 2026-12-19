@@ -119,12 +119,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <figure class="sq"><div class="sc"><svg viewBox="0 0 660 212" role="img" aria-label="Eight half-steps. One or two of the four coils are on at each step, and the matching LEDs light with them."><text x="62" y="58" text-anchor="end">LED A</text><rect x="80" y="34" width="66" height="36" rx="4" fill="#e2502f"/><rect x="152" y="34" width="66" height="36" rx="4" fill="#e2502f"/><rect x="224" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="368" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="512" y="34" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="34" width="66" height="36" rx="4" fill="#e2502f"/><text x="62" y="102" text-anchor="end">LED B</text><rect x="80" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="224" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="296" y="78" width="66" height="36" rx="4" fill="#e2502f"/><rect x="368" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="512" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="78" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><text x="62" y="146" text-anchor="end">LED C</text><rect x="80" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="224" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="368" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="440" y="122" width="66" height="36" rx="4" fill="#e2502f"/><rect x="512" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="584" y="122" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><text x="62" y="190" text-anchor="end">LED D</text><rect x="80" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="152" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="224" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="296" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="368" y="166" width="66" height="36" rx="4" fill="currentColor" opacity=".1"/><rect x="440" y="166" width="66" height="36" rx="4" fill="#e2502f"/><rect x="512" y="166" width="66" height="36" rx="4" fill="#e2502f"/><rect x="584" y="166" width="66" height="36" rx="4" fill="#e2502f"/><text x="113" y="22" text-anchor="middle">1</text><text x="185" y="22" text-anchor="middle">2</text><text x="257" y="22" text-anchor="middle">3</text><text x="329" y="22" text-anchor="middle">4</text><text x="401" y="22" text-anchor="middle">5</text><text x="473" y="22" text-anchor="middle">6</text><text x="545" y="22" text-anchor="middle">7</text><text x="617" y="22" text-anchor="middle">8</text></svg></div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
 <h3 id="stock">Stock mode</h3>
-<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have not tested this mode on the real candle yet.</p>
+<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have tested it on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.</p>
 <table class="st"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
 <tr><th>One twitch forward, three fast flickers</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
 <tr><th>One twitch forward and back, two slow blinks</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
 <tr><th>Two twitches forward and back, one light runs across and back</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
-<p>In stock mode, a new price arrives every 5 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm. The lights flare each time the price changes.</p>
+<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm.</p>
+<p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
 <p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
 
 <h2 id="code">The code</h2>
@@ -142,7 +143,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 //   one twitch forward and back, two slow blinks  no Wi-Fi: stays stopped
 //   two twitches forward and back, lights sweep   Wi-Fi but no live price (market shut): stays stopped
 // In stock mode the candle turns the usual way while the price is above its last-minute average and
-// the other way while it is below, faster for bigger moves. Turning the knob up takes over at once.
+// the other way while it is below, faster for bigger moves. Every new trade also gives a short push:
+// with the trend it speeds up for a couple of seconds, against the trend it slows. Turning the knob up takes over at once.
 // To ask again, turn the knob up, then hold it at zero for 5 seconds.
 // Wi-Fi names and passwords go in secrets.h (copy secrets.example.h).
 //
@@ -189,9 +191,11 @@ const float IDLE_GLOW = 0.04;    // stopped-glow brightness. Keep at 0.05 or les
 const char* STOCK = "GROWW";     // NSE ticker, as written on groww.in
 const float STOCK_RPM = 2.0;     // speed while the price is flat
 const float MOVE_FULL = 0.15;    // price move against its last-minute average, in %, that gives MAX_RPM. Lower = livelier
-const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction and STOCK_RPM
+const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction
+const float TICK_FULL = 0.05;    // a jump between two prices, in %, that gives a full-size push. Lower = livelier
+const float PUSH_FADE = 2.0;     // seconds for a push to fade
 const uint32_t HOLD_MS = 5000;   // knob at zero this long asks for stock mode
-const uint32_t POLL_MS = 5000;   // new price this often
+const uint32_t POLL_MS = 3000;   // new price this often
 const uint32_t STALE_S = 180;    // a last trade older than this means the market is shut
 const uint32_t LOST_MS = 30000;  // in stock mode, no live price for this long = stop
 const int   TWITCH = 113;        // signal twitch in half steps, about 10 degrees
@@ -286,7 +290,9 @@ void fetchPrice() {
   uint32_t trade = 0;
   if (TEST_PRICES) {                               // a slow swing of 0.2% with small jumps on top
     float t = millis() / 1000.0f;
-    price = 240.0f * (1 + 0.002f * sinf(t / 25.0f)) + random(-5, 6) * 0.01f;
+    static float walk = 0;
+    walk = constrain(walk + random(-8, 9) * 0.01f, -0.4f, 0.4f);                    // jumps of up to 0.03%, like real trades
+    price = roundf((240.0f * (1 + 0.0015f * sinf(t / 25.0f)) + walk) * 100) / 100;
     trade = time(nullptr); ok = true;
   } else {
     web.setInsecure();                             // the price is public; the site's certificate is not checked
@@ -341,7 +347,7 @@ Sig sig = S_START;
 bool armed = true, sigRunning = false;
 int sigStage = 0;
 uint32_t zeroSince = 0, modeAt = 0, sigAt = 0, lastGood = 0, seen = 0;
-float avg = 0, movePct = 0, stockTarget = 0;
+float avg = 0, movePct = 0, lastPrice = 0, push = 0, stockDir = 1;
 
 void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunning = false; sigStage = 0; }
 
@@ -349,13 +355,12 @@ void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunni
 bool runSignal(uint32_t t) {
   int n = sig == S_START ? 1 : sig == S_NO_WIFI ? 2 : 4;
   if (sigStage &lt; n &amp;&amp; t &gt;= (uint32_t)sigStage * 450) { burst = (sigStage &amp; 1) ? -TWITCH : TWITCH; sigStage++; }
-  allLights(0);
-  if (t &lt; (uint32_t)n * 450) return false;
+  if (t &lt; (uint32_t)n * 450) { allLights(0); return false; }
   uint32_t l = t - n * 450;
-  if (sig == S_START)   { if ((l / 70) % 2 == 0) allLights(SIGNAL_GLOW); return l &gt;= 420; }      // three fast flickers
-  if (sig == S_NO_WIFI) { if ((l / 400) % 2 == 0) allLights(SIGNAL_GLOW); return l &gt;= 1600; }    // two slow blinks
-  int i = l / 120;                                                                               // one light runs across and back
-  if (i &lt; 8) rest[i &lt; 4 ? i : 7 - i] = SIGNAL_GLOW;
+  if (sig == S_START)   { allLights((l / 70) % 2 == 0 &amp;&amp; l &lt; 420 ? SIGNAL_GLOW : 0); return l &gt;= 420; }       // three fast flickers
+  if (sig == S_NO_WIFI) { allLights((l / 400) % 2 == 0 &amp;&amp; l &lt; 1600 ? SIGNAL_GLOW : 0); return l &gt;= 1600; }    // two slow blinks
+  int i = l / 120, on = i &lt; 4 ? i : 7 - i;                                                                    // one light runs across and back
+  for (int k = 0; k &lt; 4; k++) rest[k] = (i &lt; 8 &amp;&amp; k == on) ? SIGNAL_GLOW : 0;
   return i &gt;= 8;
 }
 
@@ -363,14 +368,20 @@ void newPrice() {                // stock mode, once for every answer
   if (!live()) return;
   float p = gotPrice;
   lastGood = millis();
-  if (avg &lt;= 0) avg = p;
-  float before = movePct;
+  if (avg &lt;= 0) avg = lastPrice = p;
   avg += (p - avg) * (POLL_MS / 60000.0f);               // average of about the last minute
   movePct = (p - avg) / avg * 100;
-  if (movePct != before) flare = 0.6f;
-  float size = fabsf(movePct);
-  if (size &lt; MOVE_DEAD) stockTarget = stockTarget &lt; 0 ? -STOCK_RPM : STOCK_RPM;
-  else stockTarget = (movePct &gt; 0 ? 1 : -1) * (STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, (size - MOVE_DEAD) / (MOVE_FULL - MOVE_DEAD)));
+  if (p != lastPrice) {                                  // a new trade: flare, and a push that fades
+    flare = 0.6f;
+    push = constrain(push + (p - lastPrice) / lastPrice * 100 / TICK_FULL, -1.0f, 1.0f);
+    lastPrice = p;
+  }
+  if (fabsf(movePct) &gt;= MOVE_DEAD) stockDir = movePct &gt; 0 ? 1 : -1;
+}
+float stockSpeed() {             // 100 times a second. Direction from the trend; speed from the trend plus the latest pushes
+  push *= 1 - 0.01f / PUSH_FADE;
+  float a = min(1.0f, fabsf(movePct) / MOVE_FULL) + stockDir * push;      // a tick with the trend speeds it up, one against slows it
+  return stockDir * max(MIN_RPM, STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, a));
 }
 
 void setup() {
@@ -413,7 +424,7 @@ void loop() {
     switch (mode) {
       case BY_KNOB:
         target = k &lt; 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
-        if (!up &amp;&amp; armed &amp;&amp; !loose &amp;&amp; r == 0 &amp;&amp; ms - zeroSince &gt;= HOLD_MS) {
+        if (!up &amp;&amp; armed &amp;&amp; r == 0 &amp;&amp; ms - zeroSince &gt;= HOLD_MS) {   // also with a loose knob wire, as long as it last read zero
           armed = false; mode = ASKING; modeAt = ms; seen = gotCount;
           if (online()) fetchNow = true;
         }
@@ -429,7 +440,7 @@ void loop() {
         break;
       case BY_STOCK:
         if (gotCount != seen) { seen = gotCount; newPrice(); }
-        target = stockTarget;
+        target = stockSpeed();
         if (ms - lastGood &gt; LOST_MS) startSignal(online() ? S_NO_PRICE : S_NO_WIFI);
         break;
     }
@@ -438,14 +449,14 @@ void loop() {
     rpm = r;
     if (fabsf(knob - settled) &gt; 200) { settled = knob; flare = 1.0f; }   // the knob really moved
     flare *= 0.96f;                                                     // gone in about a second
-    updateChase();
-    if (r == 0) {                // stopped: the lights are free
+    if (r != 0) updateChase();   // (never both: the step timer could show the chase for an instant in between)
+    else {                       // stopped: the lights are free
       float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
       if (mode == ASKING) { w = 0.5f + 0.5f * sinf(ms * 0.02f); allLights(0.12f * w); }      // quick pulse: thinking
       else if (mode == SIGNAL) {
         if (!sigRunning) { sigRunning = true; sigAt = ms; }
         if (runSignal(ms - sigAt)) {
-          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = gotPrice; movePct = 0; stockTarget = STOCK_RPM; lastGood = ms; seen = gotCount; }
+          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = lastPrice = gotPrice; movePct = 0; push = 0; stockDir = 1; lastGood = ms; seen = gotCount; }
           else mode = BY_KNOB;   // stays stopped until the knob is turned
         }
       }

@@ -10,7 +10,8 @@
 //   one twitch forward and back, two slow blinks  no Wi-Fi: stays stopped
 //   two twitches forward and back, lights sweep   Wi-Fi but no live price (market shut): stays stopped
 // In stock mode the candle turns the usual way while the price is above its last-minute average and
-// the other way while it is below, faster for bigger moves. Turning the knob up takes over at once.
+// the other way while it is below, faster for bigger moves. Every new trade also gives a short push:
+// with the trend it speeds up for a couple of seconds, against the trend it slows. Turning the knob up takes over at once.
 // To ask again, turn the knob up, then hold it at zero for 5 seconds.
 // Wi-Fi names and passwords go in secrets.h (copy secrets.example.h).
 //
@@ -57,9 +58,11 @@ const float IDLE_GLOW = 0.04;    // stopped-glow brightness. Keep at 0.05 or les
 const char* STOCK = "GROWW";     // NSE ticker, as written on groww.in
 const float STOCK_RPM = 2.0;     // speed while the price is flat
 const float MOVE_FULL = 0.15;    // price move against its last-minute average, in %, that gives MAX_RPM. Lower = livelier
-const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction and STOCK_RPM
+const float MOVE_DEAD = 0.01;    // moves smaller than this keep the direction
+const float TICK_FULL = 0.05;    // a jump between two prices, in %, that gives a full-size push. Lower = livelier
+const float PUSH_FADE = 2.0;     // seconds for a push to fade
 const uint32_t HOLD_MS = 5000;   // knob at zero this long asks for stock mode
-const uint32_t POLL_MS = 5000;   // new price this often
+const uint32_t POLL_MS = 3000;   // new price this often
 const uint32_t STALE_S = 180;    // a last trade older than this means the market is shut
 const uint32_t LOST_MS = 30000;  // in stock mode, no live price for this long = stop
 const int   TWITCH = 113;        // signal twitch in half steps, about 10 degrees
@@ -154,7 +157,9 @@ void fetchPrice() {
   uint32_t trade = 0;
   if (TEST_PRICES) {                               // a slow swing of 0.2% with small jumps on top
     float t = millis() / 1000.0f;
-    price = 240.0f * (1 + 0.002f * sinf(t / 25.0f)) + random(-5, 6) * 0.01f;
+    static float walk = 0;
+    walk = constrain(walk + random(-8, 9) * 0.01f, -0.4f, 0.4f);                    // jumps of up to 0.03%, like real trades
+    price = roundf((240.0f * (1 + 0.0015f * sinf(t / 25.0f)) + walk) * 100) / 100;
     trade = time(nullptr); ok = true;
   } else {
     web.setInsecure();                             // the price is public; the site's certificate is not checked
@@ -209,7 +214,7 @@ Sig sig = S_START;
 bool armed = true, sigRunning = false;
 int sigStage = 0;
 uint32_t zeroSince = 0, modeAt = 0, sigAt = 0, lastGood = 0, seen = 0;
-float avg = 0, movePct = 0, stockTarget = 0;
+float avg = 0, movePct = 0, lastPrice = 0, push = 0, stockDir = 1;
 
 void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunning = false; sigStage = 0; }
 
@@ -230,14 +235,20 @@ void newPrice() {                // stock mode, once for every answer
   if (!live()) return;
   float p = gotPrice;
   lastGood = millis();
-  if (avg <= 0) avg = p;
-  float before = movePct;
+  if (avg <= 0) avg = lastPrice = p;
   avg += (p - avg) * (POLL_MS / 60000.0f);               // average of about the last minute
   movePct = (p - avg) / avg * 100;
-  if (movePct != before) flare = 0.6f;
-  float size = fabsf(movePct);
-  if (size < MOVE_DEAD) stockTarget = stockTarget < 0 ? -STOCK_RPM : STOCK_RPM;
-  else stockTarget = (movePct > 0 ? 1 : -1) * (STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, (size - MOVE_DEAD) / (MOVE_FULL - MOVE_DEAD)));
+  if (p != lastPrice) {                                  // a new trade: flare, and a push that fades
+    flare = 0.6f;
+    push = constrain(push + (p - lastPrice) / lastPrice * 100 / TICK_FULL, -1.0f, 1.0f);
+    lastPrice = p;
+  }
+  if (fabsf(movePct) >= MOVE_DEAD) stockDir = movePct > 0 ? 1 : -1;
+}
+float stockSpeed() {             // 100 times a second. Direction from the trend; speed from the trend plus the latest pushes
+  push *= 1 - 0.01f / PUSH_FADE;
+  float a = min(1.0f, fabsf(movePct) / MOVE_FULL) + stockDir * push;      // a tick with the trend speeds it up, one against slows it
+  return stockDir * max(MIN_RPM, STOCK_RPM + (MAX_RPM - STOCK_RPM) * min(1.0f, a));
 }
 
 void setup() {
@@ -296,7 +307,7 @@ void loop() {
         break;
       case BY_STOCK:
         if (gotCount != seen) { seen = gotCount; newPrice(); }
-        target = stockTarget;
+        target = stockSpeed();
         if (ms - lastGood > LOST_MS) startSignal(online() ? S_NO_PRICE : S_NO_WIFI);
         break;
     }
@@ -312,7 +323,7 @@ void loop() {
       else if (mode == SIGNAL) {
         if (!sigRunning) { sigRunning = true; sigAt = ms; }
         if (runSignal(ms - sigAt)) {
-          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = gotPrice; movePct = 0; stockTarget = STOCK_RPM; lastGood = ms; seen = gotCount; }
+          if (sig == S_START) { mode = BY_STOCK; polling = true; avg = lastPrice = gotPrice; movePct = 0; push = 0; stockDir = 1; lastGood = ms; seen = gotCount; }
           else mode = BY_KNOB;   // stays stopped until the knob is turned
         }
       }

@@ -113,12 +113,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <figure class="sq"><div class="sc">%seq%</div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
 <h3 id="stock">Stock mode</h3>
-<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have not tested this mode on the real candle yet.</p>
+<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have tested it on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.</p>
 <table class="st"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
 <tr><th>One twitch forward, three fast flickers</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
 <tr><th>One twitch forward and back, two slow blinks</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
 <tr><th>Two twitches forward and back, one light runs across and back</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
-<p>In stock mode, a new price arrives every 5 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm. The lights flare each time the price changes.</p>
+<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm.</p>
+<p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
 <p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
 
 <h2 id="code">The code</h2>
