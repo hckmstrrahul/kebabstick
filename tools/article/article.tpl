@@ -28,6 +28,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 @media(max-width:760px){main>.two.o{grid-template-columns:minmax(0,1fr);gap:22px}main>.dl,.dl{grid-template-columns:minmax(0,1fr)}.dl code{overflow-wrap:anywhere}}
 :focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+@media(max-width:760px){.st thead{display:none}.st tr{display:block;border-top:1px solid var(--line);padding:11px 0 13px}.st th,.st td{display:block;border:0;padding:0}.st th{margin-bottom:3px}}
 </style></head><body>
 <header><div class="top"><a href="./"><b>Kebabstick</b></a><nav><a href="guide.html">3D build guide</a><a class="x" href="wiring.html">Wiring</a><a class="x" href="builder.html">Colours</a><a href="https://github.com/hckmstrrahul/kebabstick">GitHub</a></nav></div>
 <div class="h"><div><h1>Kebabstick</h1><p class="lead">A trading-chart candle, rebuilt as 49 printed beads threaded on a brass rod and turned slowly by a motor. This is how it was made.</p>
@@ -155,13 +156,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <h2 id="next">Upgrade ideas</h2>
 <p>The board inside has Wi-Fi and Bluetooth, and the code uses neither yet. None of the ideas below is built. All of them need only new code: the case stays shut and the wiring stays the same.</p>
 <h3>The knob controls other things</h3>
-<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Volume or media dial</th><td>The board pairs with a laptop or phone as a Bluetooth keyboard. Turning the knob changes the volume or moves through a video, and the candle speed follows as it does now.</td></tr>
 <tr><th>Scroll wheel or brush-size dial</th><td>The same pairing, sending scroll steps or shortcut keys instead.</td></tr>
 <tr><th>Smart light dimmer</th><td>Over Wi-Fi, the knob sets the brightness of a smart bulb or an LED strip, through WLED, Home Assistant or MQTT.</td></tr>
 <tr><th>A second gadget that follows it</th><td>Another ESP32 board (about $5) listens over ESP-NOW, a direct radio link between two boards. It could be a second Kebabstick turning in step, a desk fan, or a lamp that brightens as the candle speeds up.</td></tr></tbody></table>
 <h3>Other things control the Kebabstick</h3>
-<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Live market mode</th><td>The board fetches a price over Wi-Fi: Bitcoin, a stock or an index. Speed follows how much the price is moving, and the direction flips for up or down. This fits the candlestick best.</td></tr>
 <tr><th>Price alert</th><td>The candle stays still until a price crosses a level I set, then spins at full speed.</td></tr>
 <tr><th>Phone remote</th><td>A small web page served by the board, or a Bluetooth app, sets speed, direction and light effects.</td></tr>
@@ -170,12 +171,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Notifications</th><td>It spins up briefly for a calendar event, a finished print or a new message.</td></tr>
 <tr><th>Smart home device</th><td>It appears in Home Assistant, so voice assistants and automations can start and stop it.</td></tr></tbody></table>
 <h3>Worth adding first</h3>
-<table><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
+<table class="st"><thead><tr><th>Idea</th><th>How it would work</th></tr></thead><tbody>
 <tr><th>Wireless code updates</th><td>New code uploads over Wi-Fi, so the USB port is only needed for power.</td></tr>
 <tr><th>Settings page</th><td>Wi-Fi name, top speed and light effects are changed from a web page and saved on the board, with no upload.</td></tr>
 <tr><th>Reverse</th><td>The motor can turn either way. The code only ever turns it one way today.</td></tr></tbody></table>
 <h3>Limits to know</h3>
-<table><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody>
+<table class="st"><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody>
 <tr><th>Bluetooth type</th><td>The board has Bluetooth Low Energy only. It can act as a keyboard, a dial or a remote, but not as a speaker or headphones.</td></tr>
 <tr><th>Wi-Fi type</th><td>2.4 GHz networks only. The Wi-Fi name and password have to be stored on the board.</td></tr>
 <tr><th>The knob only turns</th><td>It has no push button and it stops at both ends. Changing modes needs a trick, such as a quick wiggle or holding it at zero. As a volume dial it sends up and down steps, so it can drift from the real volume.</td></tr>
