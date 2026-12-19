@@ -80,8 +80,8 @@ To see stock mode when the market is shut, set `TEST_PRICES` to `true`: the boar
 | Stopped, all four lights fading in and out together | The knob is at zero. |
 | Stopped, lights pulsing quickly | The knob has been at zero for 5 seconds and the board is fetching a price. |
 | One twitch forward, three fast flickers, then slow turning | Stock mode has started. |
-| Turning the usual way | Stock mode: the price is above its average of the last minute. |
-| Turning the other way, light spot running backwards | Stock mode: the price is below that average. |
+| Turning clockwise, seen from above (the same way as knob mode) | Stock mode: the price is above its average of the last minute. |
+| Turning anticlockwise, light spot running backwards | Stock mode: the price is below that average. |
 | Turning faster | Stock mode: the price is further from the average. A 0.15% gap gives full speed (`MOVE_FULL`). |
 | A short burst of speed, or a short slow-down | Stock mode: a trade just moved the price with the trend (burst) or against it (slow-down). Set by `TICK_FULL` and `PUSH_FADE`. |
 | A soft flare of all the lights | The knob was moved or, in stock mode, the price changed. |

@@ -228,9 +228,9 @@ def joint(g):
 jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joint(.06)], engine='manifold')
 # ---- optional legend base (Dec 20, user's request): a flat tray the case stands in. A low rim follows the ribs so the case drops into place;
 # the floor under the case carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it.
-LEGEND = [('KNOB', 1), ('TURN = SPEED', 0), ('HOLD AT 0 FOR 5 S = STOCK', 0),
+LEGEND = [('KNOB', 1), ('TURN = SPEED', 0), ('HOLD AT 0 FOR 5 S = STOCK MODE', 0),
           ('SIGNAL', 1), ('1 TWITCH = STOCK MODE ON', 0), ('1 SHAKE = NO WI-FI', 0), ('2 SHAKES = MARKET SHUT', 0),
-          ('STOCK PRICE', 1), ('UP = CLOCKWISE', 0), ('DOWN = ANTICLOCKWISE', 0), ('BIG MOVE = FASTER', 0)]
+          ('STOCK PRICE', 1), ('UP = MOTOR CLOCKWISE', 0), ('DOWN = MOTOR ANTICLOCKWISE', 0), ('BIG MOVE = FASTER', 0)]
 PREVIEW = {}
 ART = [('knob', 'SPEED', 0), ('zero', '0 FOR 5 S = STOCK', 0), ('go', 'STOCK MODE ON', 1), ('shake', 'NO WI-FI', 0), ('shake2', 'MARKET SHUT', 0),
        ('cw', 'PRICE UP', 1), ('ccw', 'PRICE DOWN', 0), ('fast', 'BIG MOVE = FASTER', 0)]      # line-art option: picture, words, new group

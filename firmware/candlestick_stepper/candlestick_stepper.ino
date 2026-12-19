@@ -9,8 +9,8 @@
 //   one twitch forward, three fast flickers       price is live: stock mode starts, slowly
 //   one twitch forward and back, two slow blinks  no Wi-Fi: stays stopped
 //   two twitches forward and back, lights sweep   Wi-Fi but no live price (market shut): stays stopped
-// In stock mode the candle turns the usual way while the price is above its last-minute average and
-// the other way while it is below, faster for bigger moves. Every new trade also gives a short push:
+// In stock mode the candle turns clockwise (seen from above, the same way as knob mode) while the price is
+// above its last-minute average and anticlockwise while it is below, faster for bigger moves. Every new trade also gives a short push:
 // with the trend it speeds up for a couple of seconds, against the trend it slows. Turning the knob up takes over at once.
 // To ask again, turn the knob up, then hold it at zero for 5 seconds.
 // Wi-Fi names and passwords go in secrets.h (copy secrets.example.h).
@@ -46,7 +46,7 @@
 // ---- Adjust these ----
 const float MIN_RPM = 1.0;
 const float MAX_RPM = 7.0;       // with the candle on, 10 rpm stalled after a few seconds (Dec 17)
-const bool  REVERSE = false;     // turn the other way
+const bool  REVERSE = false;     // false = clockwise seen from above in knob mode, and for a rising price
 const float DIM_LOW = 0.78;      // lowest coil power at MIN_RPM, 0..1. 0.40 stalled; 0.92 is proven
 const float DIM_HIGH = 0.92;     // and from half knob up. Raise these if the motor stalls; 1.0 = no chase
 const float RAMP = 3.0;          // speed change, rpm per second. Lower = gentler, less likely to slip

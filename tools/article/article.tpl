@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <h3 id="legend">The legend base</h3>
 <p>This optional tray sits under the case. A low rim follows the ribs, so the case drops into one place, and the whole thing stands 2 mm taller. The floor of the tray carries a short guide to the knob, the signals and stock mode, in letters 3.3 mm tall and raised 0.5 mm. The letters are a separate part, set to print in Silver on the Galaxy Green tray. The case covers it. Lift the Kebabstick off to read it.</p>
 <p>The plate holds two versions. One fits the current case, with ribs on the front. The other has a flat front, for the first case in the photo. Print only the one you need: delete the other first. I have not printed either yet.</p>
-<figure class="m"><img src="img/legend.webp?v=3" width="1090" height="530" loading="lazy" alt="Top view of the two legend bases, one with a ribbed front edge and one with a flat front edge. Raised text in three groups. Knob: turn = speed; hold at 0 for 5 s = stock. Signal: 1 twitch = stock mode on; 1 shake = no Wi-Fi; 2 shakes = market shut. Stock price: up = clockwise; down = anticlockwise; big move = faster."><figcaption>Drawing of both versions from above: ribbed front on the left, flat front on the right.</figcaption></figure>
+<figure class="m"><img src="img/legend.webp?v=4" width="1090" height="530" loading="lazy" alt="Top view of the two legend bases, one with a ribbed front edge and one with a flat front edge. Raised text in three groups. Knob: turn = speed; hold at 0 for 5 s = stock mode. Signal: 1 twitch = stock mode on; 1 shake = no Wi-Fi; 2 shakes = market shut. Stock price: up = motor clockwise; down = motor anticlockwise; big move = faster."><figcaption>Drawing of both versions from above: ribbed front on the left, flat front on the right.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
 <p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 6½ hours and 102 g of filament, going by Bambu Studio’s estimates. The optional jacket adds about 1½ hours and 10 g.</p>
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>One twitch forward, three fast flickers</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
 <tr><th>One twitch forward and back, two slow blinks</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
 <tr><th>Two twitches forward and back, one light runs across and back</th><td>Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped.</td></tr></tbody></table>
-<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way. Below it, the candle turns the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm.</p>
+<p>In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns clockwise, seen from above. That is also the way it turns in knob mode. Below the average, it turns anticlockwise. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm.</p>
 <p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
 <p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
 
@@ -134,8 +134,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Stopped, all four lights fading in and out together</th><td>The knob is at zero.</td></tr>
 <tr><th>Stopped, lights pulsing quickly</th><td>The knob has been at zero for 5 seconds and the board is fetching a price.</td></tr>
 <tr><th>One twitch forward, three fast flickers, then slow turning</th><td>Stock mode has started.</td></tr>
-<tr><th>Turning the usual way</th><td>Stock mode: the price is above its average of the last minute.</td></tr>
-<tr><th>Turning the other way, with the light spot running backwards</th><td>Stock mode: the price is below that average.</td></tr>
+<tr><th>Turning clockwise, seen from above</th><td>Stock mode: the price is above its average of the last minute.</td></tr>
+<tr><th>Turning anticlockwise, with the light spot running backwards</th><td>Stock mode: the price is below that average.</td></tr>
 <tr><th>Turning faster</th><td>Stock mode: the price is further from the average. A 0.15% gap gives full speed.</td></tr>
 <tr><th>A short burst of speed, or a short slow-down</th><td>Stock mode: a trade just moved the price with the trend (burst) or against it (slow-down).</td></tr>
 <tr><th>A soft flare of all the lights</th><td>The knob was moved or, in stock mode, the price changed.</td></tr>
