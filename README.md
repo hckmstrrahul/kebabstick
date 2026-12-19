@@ -27,7 +27,7 @@ The full story, with diagrams, the parts list and the code, is at **[kebabstick.
 
 You need a 3D printer, a Seeed XIAO ESP32-C3, a 28BYJ-48 stepper with its ULN2003 driver board, a 10k potentiometer and a 3 mm brass rod.
 
-1. **Print.** Open the three projects in `print/` in Bambu Studio. Each plate is one colour and nothing needs supports. The files are set to the colours in the photo: Galaxy Green case, Metallic Gold jacket, Silver knob, and beads in Metallic Green, Bronze, red, orange, blue and yellow. Together they take about 6½ hours and 102 g of filament, or about 8 hours and 113 g with the optional jacket. The current case file is revision 2 (the photo shows the first print): 10 mm taller, ribs on the front as well, a lid that clicks shut, pads that set the potentiometer depth, and 3.25 mm bead holes that slide onto the rod by hand. The gold jacket (case plate 5) is optional. Case plate 6 has three optional knob styles (wide flutes, fine flutes, ten-sided) with a plain face, each for a 5.5 mm and a 6 mm shaft; dimples on the back tell them apart.
+1. **Print.** Open the three projects in `print/` in Bambu Studio. Each plate is one colour and nothing needs supports. The files are set to the colours in the photo: Galaxy Green case, Metallic Gold jacket, Silver knob, and beads in Metallic Green, Bronze, red, orange, blue and yellow. Together they take about 6½ hours and 102 g of filament, or about 8 hours and 113 g with the optional jacket. The current case file is revision 2 (the photo shows the first print): 10 mm taller, ribs on the front as well, a lid that clicks shut, pads that set the potentiometer depth, and 3.25 mm bead holes that slide onto the rod by hand. The gold jacket (case plate 5) is optional. Case plate 6 has three optional knob styles (wide flutes, fine flutes, ten-sided) with a plain face, each for a 5.5 mm and a 6 mm shaft; dimples on the back tell them apart. Case plate 7 is an optional [legend base](#legend-base).
 2. **Wire.** Follow the [wiring diagram](https://kebabstick.vercel.app/wiring).
 
    | From | XIAO pad |
@@ -56,19 +56,55 @@ python3 -m http.server 8420 --directory docs
 
 ## Stock Mode
 
-Hold the knob at zero for 5 seconds. The board fetches the live price of one NSE share (default `GROWW`, set by `STOCK` at the top of the sketch) from Groww's website and answers with a signal. It is tested on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.
+Hold the knob at zero for 5 seconds. The board fetches the live price of one share and answers with a signal. The sample share is `GROWW`, the listed stock of the trading app Groww, which is also where the price comes from. Any NSE share works: change `STOCK` at the top of the sketch.
 
-| Signal | Meaning |
-|--------|---------|
-| One twitch forward, three fast flickers | The price is live. Stock mode starts at 2 rpm. |
-| One twitch forward and back, two slow blinks | No Wi-Fi. The candle stays stopped. |
-| Two twitches forward and back, one light runs across and back | Wi-Fi works but there is no live price, usually because the market is shut. The candle stays stopped. |
+It is tested on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.
 
-In stock mode, a new price arrives every 3 seconds and is compared with the average of the last minute. Above the average, the candle turns the usual way; below it, the other way. A flat price gives 2 rpm, and a move of 0.15% gives the full 7 rpm (`MOVE_FULL`). Every new trade also gives a short push: a tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it (`TICK_FULL`, `PUSH_FADE`). Turning the knob up takes over at once. To ask again, turn the knob up, then hold it at zero for 5 seconds.
+### Set up your own Wi-Fi and share
 
-To try it when the market is shut, set `TEST_PRICES` to `true`: the board then uses made-up prices and needs no Wi-Fi.
+The Wi-Fi name and password are not in this repository. They live in `secrets.h`, which git ignores.
 
-The price address is not an official Groww service, so it can change or stop without notice.
+1. In `firmware/candlestick_stepper`, copy `secrets.example.h` to `secrets.h`.
+2. Put your network name and password inside the quotes of `WIFI1_NAME` and `WIFI1_PASS`. A second network, such as a phone hotspot, goes in `WIFI2_NAME` and `WIFI2_PASS`, or leave both empty. The board joins whichever it finds.
+3. The network must be 2.4 GHz. On an iPhone hotspot, turn on Maximise Compatibility.
+4. To follow another share, change `STOCK = "GROWW"` to any NSE ticker as written on groww.in, such as `RELIANCE`.
+5. Upload the sketch again. Without `secrets.h`, everything except stock mode still works.
+
+To see stock mode when the market is shut, set `TEST_PRICES` to `true`: the board then uses made-up prices and needs no Wi-Fi.
+
+### How to read the candle
+
+| What you see | What it means |
+|--------------|---------------|
+| Steady turning, a bright spot travelling across the lights | Knob mode. The knob sets the speed, 1 to 7 rpm. |
+| Stopped, all four lights fading in and out together | The knob is at zero. |
+| Stopped, lights pulsing quickly | The knob has been at zero for 5 seconds and the board is fetching a price. |
+| One twitch forward, three fast flickers, then slow turning | Stock mode has started. |
+| Turning the usual way | Stock mode: the price is above its average of the last minute. |
+| Turning the other way, light spot running backwards | Stock mode: the price is below that average. |
+| Turning faster | Stock mode: the price is further from the average. A 0.15% gap gives full speed (`MOVE_FULL`). |
+| A short burst of speed, or a short slow-down | Stock mode: a trade just moved the price with the trend (burst) or against it (slow-down). Set by `TICK_FULL` and `PUSH_FADE`. |
+| A soft flare of all the lights | The knob was moved or, in stock mode, the price changed. |
+| The candle stops, then one twitch forward and back and two slow blinks | Wi-Fi is missing, or was lost for 30 seconds. |
+| The candle stops, then two twitches forward and back and a light running across and back | No live price for 30 seconds. The market has usually just shut. |
+
+Turning the knob up takes over at once, in any mode. To ask for stock mode again, turn the knob up, then hold it at zero for 5 seconds.
+
+### Where the price comes from
+
+Groww's website loads its prices from a web address that needs no login. Every 3 seconds the board sends an HTTPS request to the same address, with the ticker at the end:
+
+```
+https://groww.in/v1/api/stocks_data/v1/accord_points/exchange/NSE/segment/CASH/latest_prices_ohlc/GROWW
+```
+
+From the JSON answer the sketch reads `ltp` (last traded price) and `lastTradeTime`. The board sets its clock from an internet time server. If the last trade is more than 3 minutes old, the price counts as not live, which covers nights, weekends and holidays. The fetch runs in its own task and the motor steps come from a timer, so the candle does not pause while a price loads. Prices are only fetched after the 5-second hold and while stock mode is running.
+
+This address is not an official Groww service. It can change or stop without notice, and the sketch does not check the site's certificate. Only the ticker is sent.
+
+### Legend base
+
+Plate 7 of the case file is an optional tray that sits under the case. A low rim follows the ribs so the case drops into place, and the floor carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it. It prints in 35 minutes with 11 g and is not printed yet.
 
 ## Project Structure
 

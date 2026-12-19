@@ -226,7 +226,36 @@ def joint(g):
         o.append(bx([min(sd*28, sd*40), YJ, ZP+g], [max(sd*28, sd*40), YJ+TW/2+PW+g+.5, 90]))
     return U(*o)
 jfront = D(ringf, joint(-.06)); jback = trimesh.boolean.intersection([ringb, joint(.06)], engine='manifold')
-parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback, **styles}
+# ---- optional legend base (Dec 20, user's request): a flat tray the case stands in. A low rim follows the ribs so the case drops into place;
+# the floor under the case carries a raised cheat sheet for the knob, the signals and stock mode. Lift the Kebabstick off to read it.
+LEGEND = [('KNOB', 1), ('TURN = SPEED, 1 TO 7 RPM', 0), ('ZERO FOR 5 S = ASK FOR STOCK', 0),
+          ('ANSWER', 1), ('1 TWITCH, 3 FLASHES = LIVE', 0), ('1 BACK AND FORTH = NO WI-FI', 0), ('2 BACK AND FORTH = NO PRICE', 0),
+          ('STOCK MODE', 1), ('UP = USUAL WAY, DOWN = REVERSE', 0), ('BIG MOVE = FAST', 0), ('KNOB UP = MANUAL AGAIN', 0)]
+def legend_base(x0, y0):
+    from matplotlib.textpath import TextPath
+    from matplotlib.font_manager import FontProperties
+    from shapely.affinity import scale as sc
+    fp = FontProperties(fname='/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf')
+    def word(t):
+        g = Polygon()
+        for loop in TextPath((0, 0), t, size=10, prop=fp).to_polygons(closed_only=True):
+            if len(loop) > 3: g = g.symmetric_difference(Polygon(loop).buffer(0))
+        return g
+    capH = word('H').bounds[3]; rows = [(word(t), h) for t, h in LEGEND]
+    CAP, PITCH, WIDE = 3.3, 4.9, 57.0
+    k = min(CAP/capH, WIDE/max(g.bounds[2] for g, _ in rows)); out = []; top = PITCH*(len(rows)-1)/2 - .5 - CAP/2
+    for i, (g, head) in enumerate(rows):
+        g = translate(sc(g, k, k, origin=(0, 0)), -WIDE/2, top - PITCH*i); out.append(g)
+        if head: out.append(box(g.bounds[2]+1.6, top - PITCH*i + CAP*k/(CAP/capH)*.0 + 1.0, WIDE/2, top - PITCH*i + 1.6))      # a rule from the heading to the right edge
+    text = unary_union(out)
+    foot = Polygon(p + nrm*(RIB*amp(.8)*abs(np.sin(math.pi*N_RIBS*s))**.8)[:, None]).buffer(.35, quad_segs=8)                  # the case outline just above its bottom edge, plus clearance
+    outer = base.buffer(RIB+.35+2.4, quad_segs=32); FL, RIM, TXT = 1.6, 1.4, .48
+    m = U(ex(outer.buffer(-.4), 0, .21), ex(outer.buffer(-.2), .2, .41), ex(outer, .4, FL),
+          *[ex(g, FL-.01, FL+RIM-.4) for g in [outer.difference(foot)]], ex(outer.buffer(-.2).difference(foot), FL+RIM-.41, FL+RIM-.2), ex(outer.buffer(-.4).difference(foot), FL+RIM-.21, FL+RIM),
+          *[ex(g, FL-.01, FL+TXT) for g in (text.geoms if hasattr(text, 'geoms') else [text])])
+    m.apply_translation([x0, y0, 0]); return m
+legend = legend_base(0, -130)
+parts = {'Case': case, 'Lid': lid, 'Light bar': bar, 'Knob 5.5 mm': k1, 'Knob 6 mm spare': k2, **screws, 'Marker dot': dot(80), 'Marker dot spare 1': dot(88), 'Marker dot spare 2': dot(96), 'Jacket front': jfront, 'Jacket back': jback, **styles, 'Legend base': legend}
 
 def write3mf(path, parts):
     import zipfile

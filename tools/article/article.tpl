@@ -84,9 +84,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Marker dot</th><td>1</td><td>3.2 × 1</td><td>Shows where the knob points</td></tr>
 <tr><th>Motor screws</th><td>2</td><td>5.6 × 6.8</td><td>Fix the motor to threads printed in the lid</td></tr>
 <tr><th>Light bar</th><td>1</td><td>29.7 × 10.4 × 10.4</td><td>Hollow, clear, with a 0.8 mm front</td></tr>
-<tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr></tbody></table>
+<tr><th>Nameplate</th><td>1</td><td>32 × 20.4 × 1.2</td><td>Goes on the left side</td></tr>
+<tr><th>Legend base (optional)</th><td>1</td><td>74.7 × 75.7 × 3</td><td>A tray under the case, with a cheat sheet on its floor</td></tr></tbody></table>
 <p>Three fits matter most: 3.25 mm holes for the 3 mm rod, 0.15 mm of clearance on the motor shaft, and 0.7 mm of space around the knob.</p>
 <figure style="max-width:440px"><img src="img/nameplate.svg" alt="The nameplate: KEBABSTICK on a wavy ribbon, with NOV–DEC 2026 above and our two names below."><figcaption>The nameplate, with lettering raised 0.4 mm.</figcaption></figure>
+<h3 id="legend">The legend base</h3>
+<p>This optional tray sits under the case. A low rim follows the ribs, so the case drops into one place, and the whole thing stands 2 mm taller. The floor of the tray carries a short guide to the knob, the signals and stock mode, in letters 3.3 mm tall and raised 0.5 mm. The case covers it. Lift the Kebabstick off to read it. I have not printed it yet.</p>
+<figure style="max-width:440px"><img src="img/legend.webp" width="836" height="847" loading="lazy" alt="Top view of the legend base. Raised text in three groups. Knob: turn = speed, 1 to 7 rpm; zero for 5 s = ask for stock. Answer: 1 twitch, 3 flashes = live; 1 back and forth = no Wi-Fi; 2 back and forth = no price. Stock mode: up = usual way, down = reverse; big move = fast; knob up = manual again."><figcaption>Drawing of the legend base from above. It prints in one colour; the letters are shown lighter here so they can be read.</figcaption></figure>
 
 <h2 id="printer">Printer and settings</h2>
 <p>Everything was designed for a <a href="https://us.store.bambulab.com/products/x2d">Bambu Lab X2D Combo</a> with a 0.4 mm nozzle and the textured plate. No part needs supports. All three files together take about 6½ hours and 102 g of filament, going by Bambu Studio’s estimates. The optional jacket adds about 1½ hours and 10 g.</p>
@@ -95,6 +99,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <tr><th>Case</th><td>4</td><td>0.20 mm</td><td>15%</td><td>3 h 15 min</td><td>73 g</td></tr>
 <tr><th>Jacket (optional)</th><td>1</td><td>0.20 mm</td><td>15%</td><td>1 h 29 min</td><td>10 g</td></tr>
 <tr><th>Knob styles (optional)</th><td>1</td><td>0.24 mm</td><td>10%</td><td>43 min</td><td>15 g</td></tr>
+<tr><th>Legend base (optional)</th><td>1</td><td>0.12 mm</td><td>15%</td><td>35 min</td><td>11 g</td></tr>
 <tr><th>Nameplate</th><td>1</td><td>0.08 mm</td><td>100%</td><td>16 min</td><td>1.5 g</td></tr></tbody></table>
 
 <h2 id="colours">Filament colours</h2>
@@ -113,7 +118,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <figure class="sq"><div class="sc">%seq%</div><figcaption>One cycle of eight half-steps. Each LED is lit whenever its coil is on.</figcaption></figure>
 
 <h3 id="stock">Stock mode</h3>
-<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share from <a href="https://groww.in">Groww</a>, then answers with a signal. I have tested it on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.</p>
+<p>The board also has Wi-Fi. Hold the knob at zero for 5 seconds and it fetches the live price of one share, then answers with a signal. The sample share is <code>GROWW</code>, the listed stock of the trading app <a href="https://groww.in">Groww</a>, which is also where the price comes from. Any share on India’s NSE works: change one line. I have tested it on the real candle with made-up prices, and the trigger and signals with the market shut, but not yet through a live trading day.</p>
 <table class="st"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
 <tr><th>One twitch forward, three fast flickers</th><td>The price is live. Stock mode starts at 2 rpm.</td></tr>
 <tr><th>One twitch forward and back, two slow blinks</th><td>No Wi-Fi. The candle stays stopped.</td></tr>
@@ -122,9 +127,38 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <p>Every new trade also gives a short push, so the speed feels live. A tick with the trend speeds the candle up for a couple of seconds, and a tick against it slows it down. The lights flare each time the price changes.</p>
 <p>Turning the knob up takes over at once, in any mode. To ask again, turn the knob up, then hold it at zero for 5 seconds.</p>
 
+<h3 id="read">How to read the candle</h3>
+<table class="st"><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody>
+<tr><th>Steady turning, a bright spot travelling across the lights</th><td>Knob mode. The knob sets the speed, 1 to 7 rpm.</td></tr>
+<tr><th>Stopped, all four lights fading in and out together</th><td>The knob is at zero.</td></tr>
+<tr><th>Stopped, lights pulsing quickly</th><td>The knob has been at zero for 5 seconds and the board is fetching a price.</td></tr>
+<tr><th>One twitch forward, three fast flickers, then slow turning</th><td>Stock mode has started.</td></tr>
+<tr><th>Turning the usual way</th><td>Stock mode: the price is above its average of the last minute.</td></tr>
+<tr><th>Turning the other way, with the light spot running backwards</th><td>Stock mode: the price is below that average.</td></tr>
+<tr><th>Turning faster</th><td>Stock mode: the price is further from the average. A 0.15% gap gives full speed.</td></tr>
+<tr><th>A short burst of speed, or a short slow-down</th><td>Stock mode: a trade just moved the price with the trend (burst) or against it (slow-down).</td></tr>
+<tr><th>A soft flare of all the lights</th><td>The knob was moved or, in stock mode, the price changed.</td></tr>
+<tr><th>The candle stops, then one twitch forward and back and two slow blinks</th><td>Wi-Fi is missing, or was lost for 30 seconds.</td></tr>
+<tr><th>The candle stops, then two twitches forward and back and a light running across and back</th><td>No live price for 30 seconds. The market has usually just shut.</td></tr></tbody></table>
+
+<h3 id="fetch">Where the price comes from</h3>
+<p>Groww’s website loads its prices from a web address that needs no login. The board asks the same address over Wi-Fi every 3 seconds, with the share’s ticker at the end:</p>
+<div class="code"><pre tabindex="0"><code>https://groww.in/v1/api/stocks_data/v1/accord_points/exchange/NSE/segment/CASH/latest_prices_ohlc/GROWW</code></pre></div>
+<p>The answer is a short piece of text. The code reads two numbers from it: <code>ltp</code>, the last traded price, and <code>lastTradeTime</code>, when that trade happened. The board gets the real time from an internet clock. If the last trade is more than 3 minutes old, the price counts as not live. That one test covers nights, weekends and holidays.</p>
+<p>The fetch runs as its own task on the board, and the motor steps come from a timer, so the candle does not pause while a price loads. Prices are only fetched after the 5-second hold and while stock mode is running.</p>
+<p>This address is not an official Groww service. It can change or stop without notice, and the code does not check the website’s security certificate. Nothing private is sent: only the ticker.</p>
+
 <h2 id="code">The code</h2>
 <p>To upload it, install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a> and the <a href="https://github.com/espressif/arduino-esp32">ESP32 boards package</a>, choose <b>XIAO_ESP32C3</b> and press Upload. The speeds, the light effects and the share for stock mode are at the top, ready to adjust.</p>
-<p>For stock mode, copy <code>secrets.example.h</code> to <code>secrets.h</code> in the same folder and fill in up to two 2.4 GHz Wi-Fi networks, such as home and a phone hotspot. Without that file, everything else still works.</p>
+<h3 id="wifi">Set up your own Wi-Fi and share</h3>
+<p>The Wi-Fi name and password are not in the published code. They live in a file called <code>secrets.h</code>, which stays on your computer and is never uploaded to GitHub.</p>
+<table class="st"><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody>
+<tr><th>1. Make the file</th><td>In <code>firmware/candlestick_stepper</code>, copy <code>secrets.example.h</code> and name the copy <code>secrets.h</code>.</td></tr>
+<tr><th>2. Fill it in</th><td>Put your network name and password inside the quotes of <code>WIFI1_NAME</code> and <code>WIFI1_PASS</code>. A second network, such as a phone hotspot, goes in <code>WIFI2_NAME</code> and <code>WIFI2_PASS</code>, or leave both empty. The board joins whichever it finds.</td></tr>
+<tr><th>3. Check the network</th><td>It must be 2.4 GHz. On an iPhone hotspot, turn on Maximise Compatibility.</td></tr>
+<tr><th>4. Pick a share</th><td>Change <code>STOCK = "GROWW"</code> near the top of the code to any NSE ticker, written as it appears on groww.in, such as <code>RELIANCE</code>.</td></tr>
+<tr><th>5. Upload</th><td>Upload the code again. Without <code>secrets.h</code>, everything except stock mode still works.</td></tr></tbody></table>
+<p>To see stock mode when the market is shut, set <code>TEST_PRICES</code> to <code>true</code> and upload. The board then uses made-up prices and needs no Wi-Fi.</p>
 <div class="code"><div><code>candlestick_stepper.ino</code><button id="cp">Copy code</button></div><pre tabindex="0"><code id="src">%code%</code></pre></div>
 
 <h2 id="assembly">Put it together</h2>
@@ -161,7 +195,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}footer
 <h2 id="files">The files</h2>
 <p>The print files are Bambu Studio projects, already arranged one colour to a plate. Everything else is in the <a href="https://github.com/hckmstrrahul/kebabstick">GitHub repository</a>.</p>
 <div class="dl"><a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_120mm_beads_X2D.3mf"><b>Beads and pedestal</b><span>7 plates, 3.0 MB</span><code>Candlestick_120mm_beads_X2D.3mf</code></a>
-<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>6 plates (two optional), 5.3 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
+<a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_stepper_case_X2D.3mf"><b>Case, lid and knob</b><span>7 plates (three optional), 5.7 MB</span><code>Candlestick_stepper_case_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/print/Candlestick_nameplate_X2D.3mf"><b>Nameplate</b><span>1 plate, 0.1 MB</span><code>Candlestick_nameplate_X2D.3mf</code></a>
 <a href="https://github.com/hckmstrrahul/kebabstick/raw/main/firmware/candlestick_stepper/candlestick_stepper.ino"><b>Motor code</b><span>Arduino sketch for the XIAO ESP32-C3</span><code>candlestick_stepper.ino</code></a></div>
 <table><tbody><tr><th>Original artwork</th><td><a href="https://candlestick-art-1.vercel.app/option-4.html">Interactive candlestick</a></td></tr><tr><th>More pages</th><td><a href="guide.html">3D build guide</a>, <a href="wiring.html">wiring</a>, <a href="jacket.html">jacket</a>, <a href="nameplate.html">nameplate</a>, <a href="builder.html">colour builder</a></td></tr><tr><th>Model scripts</th><td><a href="https://github.com/hckmstrrahul/kebabstick/tree/main/tools"><code>tools/</code></a> on GitHub</td></tr></tbody></table>

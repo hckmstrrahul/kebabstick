@@ -38,7 +38,8 @@
   "3": "Marker dots - Metallic Green",
   "4": "Light bar - Clear PETG",
   "5": "OPTIONAL jacket - Metallic Gold",
-  "6": "OPTIONAL knob styles - Silver"
+  "6": "OPTIONAL knob styles - Silver",
+  "7": "OPTIONAL legend base - Galaxy Green"
  },
  "objects": [
   {
@@ -476,6 +477,22 @@
     "sparse_infill_density": "10%",
     "wall_loops": "2"
    }
+  },
+  {
+   "name": "Legend base",
+   "plate": 7,
+   "settings": {
+    "layer_height": "0.12"
+   },
+   "parts": [
+    {
+     "name": "Legend base",
+     "match": [
+      "Legend base"
+     ],
+     "extruder": 1
+    }
+   ]
   }
  ],
  "out": "/Users/rcb/Documents/dev-personal/kebabstick/print/Candlestick_stepper_case_X2D.3mf",
