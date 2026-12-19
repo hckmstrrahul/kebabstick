@@ -37,7 +37,8 @@
   "2": "Knobs + motor screws - Silver",
   "3": "Marker dots - Metallic Green",
   "4": "Light bar - Clear PETG",
-  "5": "OPTIONAL jacket - Metallic Gold"
+  "5": "OPTIONAL jacket - Metallic Gold",
+  "6": "OPTIONAL knob styles - Silver"
  },
  "objects": [
   {
@@ -366,6 +367,45 @@
      0,
      -1
     ]
+   ]
+  },
+  {
+   "name": "Knob fluted",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob fluted",
+     "match": [
+      "Knob fluted"
+     ],
+     "extruder": 2
+    }
+   ]
+  },
+  {
+   "name": "Knob fine flutes",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob fine flutes",
+     "match": [
+      "Knob fine flutes"
+     ],
+     "extruder": 2
+    }
+   ]
+  },
+  {
+   "name": "Knob ten-sided",
+   "plate": 6,
+   "parts": [
+    {
+     "name": "Knob ten-sided",
+     "match": [
+      "Knob ten-sided"
+     ],
+     "extruder": 2
+    }
    ]
   }
  ],
