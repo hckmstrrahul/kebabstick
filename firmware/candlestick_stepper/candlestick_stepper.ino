@@ -217,13 +217,12 @@ void startSignal(int s) { sig = (Sig)s; mode = SIGNAL; polling = false; sigRunni
 bool runSignal(uint32_t t) {
   int n = sig == S_START ? 1 : sig == S_NO_WIFI ? 2 : 4;
   if (sigStage < n && t >= (uint32_t)sigStage * 450) { burst = (sigStage & 1) ? -TWITCH : TWITCH; sigStage++; }
-  allLights(0);
-  if (t < (uint32_t)n * 450) return false;
+  if (t < (uint32_t)n * 450) { allLights(0); return false; }
   uint32_t l = t - n * 450;
-  if (sig == S_START)   { if ((l / 70) % 2 == 0) allLights(SIGNAL_GLOW); return l >= 420; }      // three fast flickers
-  if (sig == S_NO_WIFI) { if ((l / 400) % 2 == 0) allLights(SIGNAL_GLOW); return l >= 1600; }    // two slow blinks
-  int i = l / 120;                                                                               // one light runs across and back
-  if (i < 8) rest[i < 4 ? i : 7 - i] = SIGNAL_GLOW;
+  if (sig == S_START)   { allLights((l / 70) % 2 == 0 && l < 420 ? SIGNAL_GLOW : 0); return l >= 420; }       // three fast flickers
+  if (sig == S_NO_WIFI) { allLights((l / 400) % 2 == 0 && l < 1600 ? SIGNAL_GLOW : 0); return l >= 1600; }    // two slow blinks
+  int i = l / 120, on = i < 4 ? i : 7 - i;                                                                    // one light runs across and back
+  for (int k = 0; k < 4; k++) rest[k] = (i < 8 && k == on) ? SIGNAL_GLOW : 0;
   return i >= 8;
 }
 
@@ -281,7 +280,7 @@ void loop() {
     switch (mode) {
       case BY_KNOB:
         target = k < 0.04f ? 0 : MIN_RPM + (MAX_RPM - MIN_RPM) * (k - 0.04f) / 0.96f;
-        if (!up && armed && !loose && r == 0 && ms - zeroSince >= HOLD_MS) {
+        if (!up && armed && r == 0 && ms - zeroSince >= HOLD_MS) {   // also with a loose knob wire, as long as it last read zero
           armed = false; mode = ASKING; modeAt = ms; seen = gotCount;
           if (online()) fetchNow = true;
         }
@@ -306,8 +305,8 @@ void loop() {
     rpm = r;
     if (fabsf(knob - settled) > 200) { settled = knob; flare = 1.0f; }   // the knob really moved
     flare *= 0.96f;                                                     // gone in about a second
-    updateChase();
-    if (r == 0) {                // stopped: the lights are free
+    if (r != 0) updateChase();   // (never both: the step timer could show the chase for an instant in between)
+    else {                       // stopped: the lights are free
       float w = 0.5f + 0.5f * sinf(ms * 0.0022f);
       if (mode == ASKING) { w = 0.5f + 0.5f * sinf(ms * 0.02f); allLights(0.12f * w); }      // quick pulse: thinking
       else if (mode == SIGNAL) {
